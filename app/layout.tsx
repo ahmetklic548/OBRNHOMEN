@@ -166,8 +166,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </footer>
 
             <div className="site-widgets print-hidden">
-              <LiveChatWidget />
-              <CallButton />
               <ScrollToTop />
             </div>
             <NewsletterPopup />

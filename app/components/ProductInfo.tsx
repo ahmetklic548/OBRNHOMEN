@@ -11,7 +11,6 @@ import { salePrice, unitPriceFor, tierPct } from "@/lib/pricing";
 import WholesaleBox from "./WholesaleBox";
 import TrendyolBadge from "./TrendyolBadge";
 import DeliveryCheck, { TrustBlock } from "./DeliveryCheck";
-import { PHONE_DISPLAY, PHONE_HREF, WHATSAPP_URL } from "@/lib/storeNav";
 import AdminProductTools, { useIsAdmin } from "./AdminProductTools";
 import { useHiddenSlugs } from "@/lib/hidden";
 import { isPack, qtyText } from "@/lib/pack";
@@ -230,7 +229,7 @@ export default function ProductInfo({ product }: { product: Product }) {
             className="w-full py-4 text-[13px] tracking-[0.04em] uppercase font-medium text-white transition-opacity duration-200 hover:opacity-75"
             style={{ background: "#0a0a0a" }}
           >
-            Satın Al
+            Hemen Al
           </button>
           <button
             onClick={handleAdd}
@@ -263,24 +262,10 @@ export default function ProductInfo({ product }: { product: Product }) {
       {/* Mevlit/etkinlik tarihine yetişir mi */}
       <div className="mb-4"><DeliveryCheck productName={product.name} /></div>
 
-      {/* WhatsApp ile sipariş */}
-      <a
-        href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Merhaba, ${product.sku ? product.sku + " kodlu " : ""}"${product.name}" ürününden ${qty} ${pack ? "paket" : "adet"} sipariş vermek istiyorum.
-${typeof window !== "undefined" ? window.location.href : "https://www.obrnhomen.com/products/" + product.slug}`)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mb-3 flex items-center justify-center gap-2 rounded-md bg-[#25D366] py-3 text-[15px] font-medium text-white hover:opacity-90"
-      >
-        <span aria-hidden="true">💬</span> WhatsApp ile sipariş ver
-      </a>
-
-      {/* Telefonla sipariş */}
-      <a
-        href={PHONE_HREF}
-        className="mb-6 flex items-center justify-center gap-2 rounded-md border-2 border-stone-300 py-3 text-[15px] font-medium text-stone-800 hover:border-stone-900"
-      >
-        <span aria-hidden="true">📞</span> Telefonla sipariş ver: <strong>{PHONE_DISPLAY}</strong>
-      </a>
+      {/* Güven satırı — yazmaya gerek yok, sipariş sitede tamamlanır */}
+      <p className="mb-6 rounded-md bg-[#f6f4ef] px-4 py-3 text-center text-[13px] leading-relaxed text-stone-700">
+        🔒 WhatsApp&apos;a yazmanıza gerek yok: &quot;Hemen Al&quot;a basın, adresinizi girin, kartla veya kapıda ödeyin. 2 dakikada tamam.
+      </p>
 
       {/* Paylaş */}
       <button

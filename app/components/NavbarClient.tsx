@@ -9,7 +9,7 @@ import MobileNav from "./MobileNav";
 import SearchBar from "./SearchBar";
 import FontSizeToggle from "./FontSizeToggle";
 import KaabaMark from "./KaabaMark";
-import { INSTAGRAM_URL, WHATSAPP_URL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/storeNav";
+import { INSTAGRAM_URL } from "@/lib/storeNav";
 import { NAV_GROUPS, categoryHref } from "@/lib/categories";
 
 const navItem = "block py-3 text-[14px] tracking-[0.02em] transition-colors hover:text-[#b8902e]";
@@ -54,19 +54,6 @@ export default function NavbarClient() {
               <circle cx="12" cy="12" r="2.6" fill="none" stroke="#fff" strokeWidth="1.5" />
               <circle cx="15.3" cy="8.7" r=".8" fill="#fff" />
             </svg>
-          </a>
-          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="hidden md:block">
-            <svg width="26" height="26" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="12" fill="#25d366" />
-              <path
-                fill="#fff"
-                d="M12 5.6a6.3 6.3 0 00-5.4 9.6l-.8 2.9 3-.8A6.3 6.3 0 1012 5.6zm3.1 8.8c-.1.4-.8.7-1.1.8-.3 0-.6.1-2-.5a7 7 0 01-2.7-2.4c-.2-.3-.7-1-.7-1.8s.4-1.2.6-1.4c.1-.2.3-.2.4-.2h.3c.1 0 .2 0 .4.3l.5 1.3c0 .1.1.2 0 .3l-.2.3-.3.3c-.1.1-.2.2 0 .4.1.2.5.9 1.1 1.4.8.7 1.4.9 1.6 1 .2.1.3 0 .4 0l.5-.6c.1-.2.2-.2.4-.1l1.2.6c.2.1.3.1.4.2 0 .1 0 .5-.2.9z"
-              />
-            </svg>
-          </a>
-          <a href={PHONE_HREF} className="hidden items-center gap-2 rounded-full border border-stone-300 px-3 py-1.5 text-[14px] text-stone-800 hover:border-[#9a7a2c] lg:flex" aria-label={`Telefonla sipariş: ${PHONE_DISPLAY}`}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
-            <span><span className="block text-[11px] leading-none text-stone-500">Telefonla sipariş</span><span className="font-semibold">{PHONE_DISPLAY}</span></span>
           </a>
         </div>
 

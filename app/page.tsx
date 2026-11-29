@@ -186,22 +186,27 @@ export default function Home() {
       <section className="bg-[#1a1208] text-white">
         <div className="mx-auto flex max-w-[1500px] flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.35em] text-[#e9d48f]">Toptan sipariş</p>
+            <p className="text-[10px] uppercase tracking-[0.35em] text-[#e9d48f]">Hac · Umre · Mevlüt hediyelikleri</p>
             <p className="mt-1 text-[15px] md:text-lg" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
-              Hac/umre kafilesi, mevlüt, cami/dernek veya mağaza mısınız?
+              Seç, sepete ekle, kartla güvenle öde. Ertesi gün kargoda.
             </p>
           </div>
           <ol className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-white/80">
-            <li><span className="text-[#e9d48f]">①</span> Ürünleri tek tek seçin</li>
-            <li><span className="text-[#e9d48f]">②</span> Adetleri yazın</li>
-            <li><span className="text-[#e9d48f]">③</span> WhatsApp&apos;tan fiyat alın</li>
+            <li><span className="text-[#e9d48f]">①</span> Ürünü seçin</li>
+            <li><span className="text-[#e9d48f]">②</span> Sepete ekleyin</li>
+            <li><span className="text-[#e9d48f]">③</span> Kartla ödeyin</li>
           </ol>
-          <Link
-            href="/toptan"
-            className="self-start bg-[#e9d48f] px-6 py-2.5 text-[12px] uppercase tracking-[0.15em] text-black transition-colors hover:bg-white md:self-auto"
-          >
-            Toptan Sipariş Ver
-          </Link>
+          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
+            <Link
+              href="/koleksiyon"
+              className="bg-[#e9d48f] px-6 py-2.5 text-[12px] uppercase tracking-[0.15em] text-black transition-colors hover:bg-white"
+            >
+              Alışverişe Başla
+            </Link>
+            <Link href="/toptan" className="text-[12px] text-white/70 underline underline-offset-4 hover:text-white">
+              Toptan alım
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -251,7 +256,7 @@ export default function Home() {
             <span className="text-[#e9d48f]">Obrnhomen</span>
           </h2>
           <p className="mt-5 max-w-md text-sm text-white/80">
-            Farklı ürünleri istediğiniz adette seçin, listenizi gönderin, size özel toptan fiyatı WhatsApp&apos;tan iletelim.
+            Farklı ürünleri istediğiniz adette seçin, listenizi gönderin, size özel toptan fiyat iletelim.
             <span className="mt-1 block text-[12px] text-white/60">Minimum liste tutarı {WHOLESALE_MIN_TOTAL.toLocaleString("tr-TR")} ₺</span>
           </p>
           <Link

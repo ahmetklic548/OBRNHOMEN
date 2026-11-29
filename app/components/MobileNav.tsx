@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { UTILITY_LINKS, WHATSAPP_URL } from "@/lib/storeNav";
+import { UTILITY_LINKS } from "@/lib/storeNav";
 import { NAV_GROUPS } from "@/lib/categories";
 
 export default function MobileNav() {
@@ -13,10 +13,10 @@ export default function MobileNav() {
 
   return (
     <>
-      <button onClick={() => setOpen(true)} className="flex flex-col gap-[5px] p-1 md:hidden" aria-label="Menü">
-        <span className="block h-px w-5 bg-black" />
-        <span className="block h-px w-5 bg-black" />
-        <span className="block h-px w-5 bg-black" />
+      <button onClick={() => setOpen(true)} className="flex flex-col gap-[6px] p-2 md:hidden" aria-label="Kategoriler menüsü">
+        <span className="block h-[2.5px] w-7 rounded bg-stone-900" />
+        <span className="block h-[2.5px] w-7 rounded bg-stone-900" />
+        <span className="block h-[2.5px] w-7 rounded bg-stone-900" />
       </button>
 
       <AnimatePresence>
@@ -82,14 +82,6 @@ export default function MobileNav() {
                   </Link>
                 ))}
               </div>
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="m-5 rounded-full bg-[#25d366] py-3 text-center text-sm font-medium text-white"
-              >
-                WhatsApp&apos;tan Yazın
-              </a>
             </motion.aside>
           </>
         )}
