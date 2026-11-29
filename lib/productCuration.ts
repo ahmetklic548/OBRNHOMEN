@@ -46,4 +46,6 @@ export const TEXT_FIXES: Record<string, (s: string) => string> = Object.fromEntr
  */
 export const PRICE_OVERRIDES: Record<string, number> = {
   "OBR-HED-0047": 947.37,
+  // 15'li: 180 ₺/adet × 15 = 2.700 ₺ gösterilen → baz 2842,11
+  "OBR-HED-0048": 2842.11,
 };
