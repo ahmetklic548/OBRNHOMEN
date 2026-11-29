@@ -9,7 +9,8 @@ import { CONTACT_EMAIL, PHONE_DISPLAY, WHATSAPP_URL } from "@/lib/storeNav";
  */
 
 const FROM = `OBRNHOMEN <${CONTACT_EMAIL}>`;
-const NOTIFY_TO = process.env.ORDER_NOTIFY_EMAIL || "obrnhomen.destek@gmail.com";
+// Her sipariş hem destek kutusuna hem patronun kişisel Gmail'ine gider (ikisi de aynıysa tek kez)
+const NOTIFY_TO = Array.from(new Set([process.env.ORDER_NOTIFY_EMAIL || "obrnhomen.destek@gmail.com", "ahmet.klic548@gmail.com"]));
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.obrnhomen.com";
 
 export interface OrderEmailData {
@@ -37,7 +38,7 @@ const esc = (s: unknown) =>
 const tl = (n: number) => n.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ₺";
 const validEmail = (e?: string) => !!e && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
-async function send(payload: { to: string; subject: string; html: string; reply_to?: string }) {
+async function send(payload: { to: string | string[]; subject: string; html: string; reply_to?: string }) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return false;
   try {
