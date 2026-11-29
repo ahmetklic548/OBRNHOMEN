@@ -9,7 +9,7 @@ import MobileNav from "./MobileNav";
 import SearchBar from "./SearchBar";
 import FontSizeToggle from "./FontSizeToggle";
 import KaabaMark from "./KaabaMark";
-import { INSTAGRAM_URL } from "@/lib/storeNav";
+import { INSTAGRAM_URL, WHATSAPP_URL, PHONE_DISPLAY, PHONE_HREF } from "@/lib/storeNav";
 import { NAV_GROUPS, categoryHref } from "@/lib/categories";
 
 const navItem = "block py-3 text-[14px] tracking-[0.02em] transition-colors hover:text-[#b8902e]";
@@ -55,6 +55,17 @@ export default function NavbarClient() {
               <circle cx="15.3" cy="8.7" r=".8" fill="#fff" />
             </svg>
           </a>
+          {/* Toptan sayfalarında telefon + WhatsApp görünür (toptan alıcı yazmak/aramak ister) */}
+          {pathname.startsWith("/toptan") && (
+            <>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="flex items-center gap-1.5 rounded-full bg-[#25d366] px-3 py-1.5 text-[13px] font-medium text-white">
+                WhatsApp
+              </a>
+              <a href={PHONE_HREF} className="hidden items-center gap-2 rounded-full border border-stone-300 px-3 py-1.5 text-[14px] text-stone-800 hover:border-[#9a7a2c] sm:flex" aria-label={`Telefonla sipariş: ${PHONE_DISPLAY}`}>
+                <span><span className="block text-[11px] leading-none text-stone-500">Toptan için arayın</span><span className="font-semibold">{PHONE_DISPLAY}</span></span>
+              </a>
+            </>
+          )}
         </div>
 
         {/* Orta: logo */}
