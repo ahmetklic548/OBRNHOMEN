@@ -39,3 +39,11 @@ function jelatinToTul(s: string): string {
 export const TEXT_FIXES: Record<string, (s: string) => string> = Object.fromEntries(
   TUL_KESE_SKUS.map((sku) => [sku, jelatinToTul]),
 );
+
+/**
+ * Elle fiyat düzeltmesi (SKU → baz fiyat ₺). sync-trendyol products.json'ı ezdiği için burada tutulur.
+ * OBR-HED-0047: sitede gösterilen (%5 indirimli) fiyat 900 ₺ olsun → baz 947,37 (kullanıcı, 2026-11-29).
+ */
+export const PRICE_OVERRIDES: Record<string, number> = {
+  "OBR-HED-0047": 947.37,
+};

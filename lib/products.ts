@@ -1,5 +1,5 @@
 import productsData from "@/data/products.json";
-import { HIDDEN_SLUGS, COVER_IMAGE_INDEX, TEXT_FIXES } from "@/lib/productCuration";
+import { HIDDEN_SLUGS, COVER_IMAGE_INDEX, TEXT_FIXES, PRICE_OVERRIDES } from "@/lib/productCuration";
 import { CATEGORIES } from "@/lib/categories";
 import { HEDIYE_POSETI } from "@/lib/hediyePoseti";
 
@@ -43,7 +43,12 @@ function withTextFix(p: Product): Product {
 }
 
 /** Tüm ürünler — ürün sayfaları gizli ürünlerde de açılsın diye */
-const allProducts = [...(productsData as Product[]), HEDIYE_POSETI].map(withCover).map(withTextFix);
+function withPriceFix(p: Product): Product {
+  const price = p.sku ? PRICE_OVERRIDES[p.sku] : undefined;
+  return price ? { ...p, price } : p;
+}
+
+const allProducts = [...(productsData as Product[]), HEDIYE_POSETI].map(withCover).map(withTextFix).map(withPriceFix);
 /** Vitrinde görünenler — listeler, arama, sitemap, feed */
 const products = allProducts.filter((p) => !HIDDEN_SLUGS.has(p.slug));
 
