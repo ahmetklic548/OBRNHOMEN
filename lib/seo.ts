@@ -27,18 +27,51 @@ export function cleanText(raw: string): string {
     .replace(/^[.\s]+/, "");
 }
 
-export function productSeoTitle(p: { name: string; category: string }): string {
+const SLUG_COLORS = ["acik-vizon","acik-pembe","bebe-mavi","bebe-pembe","beyaz","siyah","gold","gumus","bordo","fusya","pembe","mavi","lacivert","yesil","kirmizi","mor","gri","kahverengi","krem","ekru","turkuaz","turuncu","sari","haki","bej","antrasit","vizon","taba","murdum","altin","lila","somon"];
+const TR_FIX: Record<string, string> = { gumus: "Gümüş", yesil: "Yeşil", kirmizi: "Kırmızı", murdum: "Mürdüm", fusya: "Fuşya", sari: "Sarı", altin: "Altın", "acik-vizon": "Açık Vizon", "acik-pembe": "Açık Pembe", "bebe-mavi": "Bebe Mavi", "bebe-pembe": "Bebe Pembe", gold: "Gold" };
+
+/** Renk alanı boşsa slug sonundaki renk adını çıkarır (ör. ...-meali-beyaz → Beyaz). */
+function slugColor(slug?: string): string {
+  if (!slug) return "";
+  const base = slug.replace(/-[0-9]+$/, "");
+  for (const c of SLUG_COLORS) {
+    if (base.endsWith("-" + c)) {
+      return TR_FIX[c] || c.charAt(0).toUpperCase() + c.slice(1);
+    }
+  }
+  return "";
+}
+
+/** Varyant ayırt edici: renk/ölçü (adda zaten geçiyorsa tekrar etmez). */
+function variantLabel(p: { slug?: string; color?: string | null; size?: string | null }, shown: string): string {
+  const name = shown.toLowerCase();
+  const color = p.color && p.color !== "null" ? p.color : slugColor(p.slug);
+  return [color, p.size]
+    .map((v) => (v || "").toString().trim())
+    .filter((v) => v && !/^(null|normal boy|cep boyu)$/i.test(v) && !name.includes(v.toLowerCase()))
+    .join(" ");
+}
+
+export function productSeoTitle(p: { name: string; category: string; slug?: string; color?: string | null; size?: string | null }): string {
   // "Ad | ek bilgi | ek bilgi" biçimindeki ilan adlarında ilk parça asıl ürün adıdır
   const main = p.name.split(" | ")[0].replace(/\s+/g, " ").trim();
-  const short = cutAtWord(main, TITLE_MAX);
+  let short = cutAtWord(main, TITLE_MAX);
   if (short.length < 34 && !short.toLowerCase().includes(p.category.toLowerCase().split(" ")[0])) {
-    return cutAtWord(`${short} – ${p.category}`, TITLE_MAX);
+    short = cutAtWord(`${short} – ${p.category}`, TITLE_MAX);
   }
+  // Renk varyantları aynı başlığa düşüp "kopya" sayılmasın
+  const v = variantLabel(p, short);
+  if (v) short = `${cutAtWord(short, Math.max(30, TITLE_MAX + 8 - 3 - v.length))} – ${v}`;
   return short;
 }
 
-export function productSeoDescription(p: { name: string; metaDescription?: string; inStock?: boolean }): string {
-  const body = cutAtWord(cleanText(p.metaDescription || p.name), 92);
+export function productSeoDescription(p: { name: string; slug?: string; metaDescription?: string; inStock?: boolean; color?: string | null; size?: string | null }): string {
+  let raw = cleanText(p.metaDescription || "");
+  // ".." / "1" gibi bozuk açıklamalarda ürün adına düş
+  if (raw.replace(/[^\p{L}\p{N}]/gu, "").length < 20) raw = p.name.split(" | ")[0];
+  const v = variantLabel(p, raw);
+  const prefix = v ? `${v} seçeneği. ` : "";
+  const body = cutAtWord(raw, Math.max(60, 92 - prefix.length));
   const tail = `Toptan fiyat, ${FREE_SHIPPING_OVER.toLocaleString("tr-TR")} ₺ üzeri ücretsiz kargo, 14 gün iade.`;
-  return `${body.replace(/[.\s]+$/, "")}. ${tail}`;
+  return `${prefix}${body.replace(/[.\s]+$/, "")}. ${tail}`;
 }
