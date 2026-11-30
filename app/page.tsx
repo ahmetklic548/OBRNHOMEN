@@ -60,12 +60,20 @@ const jsonLd = [
       postalCode: "34116",
       addressCountry: "TR",
     },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      opens: "09:00",
-      closes: "21:00",
-    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        opens: "07:00",
+        closes: "19:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Sunday"],
+        opens: "10:00",
+        closes: "19:00",
+      },
+    ],
     sameAs: ["https://www.trendyol.com/sr?mid=639975"],
   },
   {
@@ -303,7 +311,7 @@ function TrustBar() {
     { t: "Ücretsiz Kargo", d: "2000 ₺ üzeri siparişlerde" },
     { t: "14 Gün İade", d: "İade garantisi" },
     { t: "Güvenli Ödeme", d: "PayTR altyapısı ile" },
-    { t: "WhatsApp Destek", d: "Pzt–Cmt 09:00–21:00" },
+    { t: "WhatsApp Destek", d: "Her gün 07:00–19:00 (Pazar 10:00–19:00)" },
   ];
   return (
     <section className="border-b border-stone-200 bg-white">

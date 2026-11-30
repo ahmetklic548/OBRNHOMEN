@@ -147,7 +147,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                         Mağaza (Eminönü): {STORE_ADDRESS.line1}, {STORE_ADDRESS.line2}
                       </a>
                     </li>
-                    <li>Pzt–Cmt 09:00 – 21:00</li>
+                    <li>Her gün 07:00 – 19:00 · Pazar 10:00 – 19:00</li>
                     <li>Toplu hediyelik siparişleriniz için bize yazın.</li>
                   </ul>
                 </div>
