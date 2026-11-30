@@ -18,6 +18,10 @@ const KATALOG = {
   fr: [["fr-catalogue-2027.pdf", "OBRNHOMEN-Collection-Ramadan-Hajj-2027-FR.pdf"]],
 } as const;
 
+// Karar (11-30): tüm yabancı müşterilere (FR sayfasından gelenler dahil) İngilizce mail + İngilizce katalog gider.
+// Fransızcaya dönmek için MAIL_DIL = dil yap (fr-catalogue-2027.pdf ve METIN.fr hazır duruyor).
+const MAIL_DIL = "en" as const;
+
 const METIN = {
   en: {
     subject: "Your OBRNHOMEN wholesale catalogue",
@@ -86,7 +90,7 @@ export async function POST(req: NextRequest) {
   let ekler: { filename: string; content: string }[];
   try {
     ekler = await Promise.all(
-      KATALOG[dil].map(async ([dosya, ad]) => ({
+      KATALOG[MAIL_DIL].map(async ([dosya, ad]) => ({
         filename: ad,
         content: (await readFile(path.join(process.cwd(), "data", "katalog", dosya))).toString("base64"),
       })),
@@ -99,8 +103,8 @@ export async function POST(req: NextRequest) {
   const alici = await resend(key, {
     to: eposta,
     reply_to: CONTACT_EMAIL,
-    subject: METIN[dil].subject,
-    html: METIN[dil].body(esc(ad)),
+    subject: METIN[MAIL_DIL].subject,
+    html: METIN[MAIL_DIL].body(esc(ad)),
     attachments: ekler,
   });
 
