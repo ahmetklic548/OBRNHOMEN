@@ -188,7 +188,7 @@ export default function Home() {
           <div>
             <p className="text-[10px] uppercase tracking-[0.35em] text-[#e9d48f]">Hac · Umre · Mevlüt hediyelikleri</p>
             <p className="mt-1 text-[15px] md:text-lg" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
-              Seç, sepete ekle, kartla güvenle öde. Ertesi gün kargoda.
+              Seç, sepete ekle, kartla güvenle öde. 1–2 günde kargoda, çoğu sipariş 2–3 günde elinizde.
             </p>
           </div>
           <ol className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-white/80">

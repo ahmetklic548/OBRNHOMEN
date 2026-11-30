@@ -36,5 +36,20 @@ export default function ToptanPage() {
       packQty: p.quantity ?? 1,
     }));
 
-  return <ToptanClient products={products} categories={getAllCategories()} />;
+  return (
+    <>
+      <ToptanClient products={products} categories={getAllCategories()} />
+      <section className="mx-auto max-w-4xl px-6 pb-16">
+        <h2 className="text-xl font-semibold text-stone-900">Toptan alımda sık sorulanlar</h2>
+        <dl className="mt-4 grid gap-4 text-[14px] leading-relaxed text-stone-600 md:grid-cols-2">
+          <div><dt className="font-semibold text-stone-900">Minimum sipariş</dt><dd>Liste tutarı en az {WHOLESALE_MIN_TOTAL.toLocaleString("tr-TR")} ₺. Karışık ürün seçebilirsiniz.</dd></div>
+          <div><dt className="font-semibold text-stone-900">Toplu alım indirimi</dt><dd>10 ve üzeri pakette %5, 50 ve üzeri pakette %15 kademeli indirim. Net fiyat, listeniz WhatsApp&apos;a ulaştığında size yazılı verilir.</dd></div>
+          <div><dt className="font-semibold text-stone-900">Numune</dt><dd>Karar vermeden önce ürün görmek isterseniz WhatsApp&apos;tan yazın; Eminönü mağazamızda ürünleri yerinde görebilirsiniz.</dd></div>
+          <div><dt className="font-semibold text-stone-900">Ödeme, fatura ve vade</dt><dd>Ödeme yöntemi, fatura ve vade koşulları teklifle birlikte yazılı olarak netleştirilir.</dd></div>
+          <div><dt className="font-semibold text-stone-900">Teslimat</dt><dd>Toptan siparişler İstanbul içinde sizin belirttiğiniz adrese veya kargo firmasına teslim edilir. Sonrasındaki kargo, vergi ve gümrük süreci alıcıya aittir.</dd></div>
+          <div><dt className="font-semibold text-stone-900">Yurt dışı</dt><dd>English and French pages are available. Write to us on WhatsApp for export quotes; goods are handed over in Istanbul.</dd></div>
+        </dl>
+      </section>
+    </>
+  );
 }

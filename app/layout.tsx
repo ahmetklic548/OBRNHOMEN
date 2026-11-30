@@ -13,7 +13,7 @@ import NewsletterPopup from "@/app/components/NewsletterPopup";
 import ScrollToTop from "@/app/components/ScrollToTop";
 import RefCapture from "@/app/components/RefCapture";
 import CookieConsent from "@/app/components/CookieConsent";
-import { LEGAL_LINKS } from "@/lib/legal";
+import { LEGAL_LINKS, SELLER } from "@/lib/legal";
 import { CATEGORY_LINKS, UTILITY_LINKS, WHATSAPP_URL, INSTAGRAM_URL, STORE_ADDRESS, CONTACT_EMAIL } from "@/lib/storeNav";
 import "./globals.css";
 
@@ -154,7 +154,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
               <div className="border-t border-stone-200">
                 <div className="mx-auto flex max-w-[1500px] flex-col items-center justify-between gap-2 px-4 py-5 text-[12px] text-stone-500 md:flex-row md:px-6">
-                  <span>© {new Date().getFullYear()} OBRNHOMEN. Tüm hakları saklıdır.</span>
+                  <span>© {new Date().getFullYear()} {SELLER.marka} · Satıcı: {SELLER.unvan} (şahıs işletmesi) · Trendyol&apos;da 4 yıldır mağaza (9,2 puan)</span>
                   <nav aria-label="Yasal" className="flex flex-wrap justify-center gap-x-4 gap-y-1">
                     {LEGAL_LINKS.map(({ href, label }) => (
                       <Link key={href} href={href} className="hover:text-[#b8902e] hover:underline">{label}</Link>

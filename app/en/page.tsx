@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: URL, languages: { "tr-TR": "https://www.obrnhomen.com", en: URL, "x-default": "https://www.obrnhomen.com" } },
   openGraph: {
     title: "Islamic Gifts from Istanbul – OBRNHOMEN",
-    description: "Prayer rugs, tasbih, Quran and Hajj & Umrah gift sets. Retail & wholesale, shipped worldwide.",
+    description: "Prayer rugs, tasbih, Quran and Hajj & Umrah gift sets. Retail & wholesale from Istanbul.",
     url: URL,
     locale: "en_US",
     type: "website",
@@ -89,7 +89,7 @@ export default function EnglishPage() {
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-[16px] leading-relaxed text-stone-600">
           600+ products from our Istanbul store: Turkish prayer rugs, tasbih, Quran, ihram, miswak and ready gift sets.
-          Retail and wholesale orders, shipped worldwide. Tell us what you need and get a full quote — shipping included — on WhatsApp.
+          Retail and wholesale orders. Wholesale goods are handed over in Istanbul to the address or cargo company you choose; shipping, taxes and customs after that are arranged by the buyer. Tell us what you need and get a quote on WhatsApp.
         </p>
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <a
