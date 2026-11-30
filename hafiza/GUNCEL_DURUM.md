@@ -27,3 +27,27 @@
 2. **Search bar test** — Vercel build başarılı mı, arama çalışıyor mu
 3. **Anthropic API kredisi** — sosyal medya üreteci için `console.anthropic.com`
 4. **Search Console** — `sitemap.xml` submit et
+
+## 2026-10-28 oturum özeti
+- 10'lu kutulu kadife Yasin 11 renk geri (849 TL), 5'li 499 TL, 50'li beyaz geri (OBR-HED-0077)
+- Paketli ilanlarda sayaç "paket" sayar, her yerde "5 paket (50 adet)" ([[tasks]])
+- Menüde Toptan Sipariş çerçeveli düğme, yatay kaydırma çubuğu inceltildi
+- Merchant Center kuruldu (5891264654): feed /api/merchant-feed 644 ürün sorunsuz, ücretsiz iade
+- /returns: ücretsiz iade (iade kodu, anlaşmalı kargo), 7 gün geri ödeme
+- Yasin+tesbih 9 ilan (OBR-HED-0002..0010) jelatin → tül kese: lib/productCuration.ts TEXT_FIXES, canlıda ([[tasks]]); Trendyol'da da düzeltilecek
+- Yarın: Merchant onay kontrolü, Meta katalog, kargo firma adı, IBAN
+
+## Oturum özeti — 16-17 Kasım 2026 (kafile + güvenlik)
+- [[Yol 1]] ödeme kuralı: kapora %50, kalan mal hazır olunca (koli ödemeden sonra), hazırlık başlayınca kapora iadesiz. Site/admin/teklif PDF/Rehber güncel.
+- Yol 1 + Yol 2 uçtan uca test edildi, test kayıtları silindi. Yeni: "Kafileye umreci listesi (PDF)" (kim ne istedi + tahsilat), Yol 1 koli kartında kafile adı/no.
+- Kafilelere 12 düzeltme + 14 ilk mesaj gitti (16.11). Cevap: Marka Tur + Mabsut (teklif gitti), Mebrur (red), Hac Umre İstanbul hoca → HACUMRE10 (%10/%10, komisyon kalsın), Sevr/Beyt otomatik cevap.
+- GÜVENLİK: NEXT_PUBLIC_ADMIN_SECRET açıktaydı → admin API'leri Firebase ID token (lib/adminAuth.ts); send-sms iç anahtar; IP sınırı (lib/rateLimit.ts); Firestore kuralları yayınlandı (firestore.rules kopyası repoda).
+- [[Kafile paneli]] /kafile-panel?k=… canlı (Ortak Kodları → "Panel linki"). Veri admin Ortak Kodları açıldıkça güncellenir.
+- Sırada: Sevr'e mesaj, 19.11 hatırlatma (20 kafile), 20.11 Marka/Mabsut takip, 17 kafile arama — hepsi Masaüstü/OBRNHOMEN Kafile ve Influencer/19 Kasim Hatirlatma ve Arama Listesi.txt. Vercel'de NEXT_PUBLIC_ADMIN_SECRET/ADMIN_SECRET silinebilir.
+
+## 2026-11-30 — Search Console / SEO
+- GSC: 736 dizinde değil (584 keşfedildi-taranmadı, 98 tarandı-dizinde değil); 404'ler eski `_next/static` chunk'ları (zararsız); yönlendirme hataları (apex→www) düzelmiş.
+- 644 ürünün hepsine koleksiyon sayfalarından iç link zaten var.
+- `lib/seo.ts` (8e7bc28, CANLI): başlık+açıklamaya renk/ölçü varyantı eklendi (renk boşsa slug sonundan), bozuk açıklamalar ürün adına düşer.
+- Dizin isteği gönderilen 6 ürün: ihram 1250gr, Delâilü'l Hayrât, vakumlu misvak, 12'li zikirmatik, yetişkin ihramı, motivasyon ajandası. Günlük kota ~10.
+- Sonraki: 1-2 hafta sonra GSC "kopya" ve "keşfedildi" sayılarını karşılaştır.
