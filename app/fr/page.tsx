@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const ADIMLAR = [
-  ["Recevez les catalogues", "Remplissez le formulaire — nos catalogues Coffrets et Articles à l'unité arrivent dans votre boîte mail."],
+  ["Recevez les catalogues", "Remplissez le formulaire — notre catalogue 2027 avec prix export arrive dans votre boîte mail."],
   ["Envoyez codes et quantités", "ex. A-01 x 5, C-02 x 20 sur WhatsApp ou par e-mail. Commandes mixtes bienvenues."],
   ["Recevez votre proforma", "Prix en EUR ou USD sous 24 heures, avec une estimation de livraison vers votre pays."],
   ["Acompte de 50 %", "Nous préparons votre commande dès réception de l'acompte."],
@@ -36,7 +36,7 @@ const CATS = [
 ];
 
 const SSS: [string, string][] = [
-  ["Y a-t-il un minimum de commande ?", "Pas de minimum total. Le minimum est d'un lot par article (les articles à l'unité se commandent à la pièce) : une petite commande d'essai est la bienvenue."],
+  ["Y a-t-il un minimum de commande ?", "Les commandes mixtes sont les bienvenues, avec des minimums flexibles : une petite commande d'essai est la bienvenue."],
   ["Envoyez-vous des échantillons ?", "Nous n'envoyons pas d'échantillons gratuits – commencez plutôt par une petite commande d'essai, qui fonctionne comme une commande normale."],
   ["Devises et paiement ?", "Devis en EUR ou USD. Paiement par virement bancaire international : 50 % d'acompte, solde avant expédition."],
   ["Comment livrez-vous ?", "Par transporteur express porte-à-porte, prix selon le poids de la commande – ou remise à votre transitaire à Istanbul (EXW). Les droits et la TVA à l'import sont à la charge de l'acheteur."],
@@ -100,7 +100,7 @@ export default function FrenchPage() {
       <section id="catalogue" className="border-y border-stone-200 bg-white px-6 py-12">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl text-stone-900" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>Recevez nos catalogues grossiste</h2>
-          <p className="mb-6 mt-2 text-[15px] text-stone-600">Deux catalogues PDF en français — <b>Coffrets</b> et <b>Articles à l&apos;unité</b> — envoyés à votre e-mail en une minute. <Link href="/en/wholesale#catalogue" className="underline">English version</Link></p>
+          <p className="mb-6 mt-2 text-[15px] text-stone-600">Notre catalogue PDF 2027 en français avec <b>prix export</b>, envoyé à votre e-mail en une minute. <Link href="/en/wholesale#catalogue" className="underline">English version</Link></p>
           <WholesaleLeadForm dil="fr" />
         </div>
       </section>

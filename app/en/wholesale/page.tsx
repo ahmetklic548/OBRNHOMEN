@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const ADIMLAR = [
-  ["Get the catalogues", "Fill in the form — our Gift Sets and Single Items catalogues arrive in your inbox."],
+  ["Get the catalogues", "Fill in the form — our 2027 catalogue with export prices arrives in your inbox."],
   ["Send codes & quantities", "e.g. A-01 x 5, C-02 x 20 on WhatsApp or e-mail. Mixed orders welcome."],
   ["Receive your proforma", "Prices in USD or EUR within 24 hours, with a shipping estimate to your country."],
   ["50% deposit", "We start preparing your order as soon as the deposit arrives."],
@@ -27,7 +27,7 @@ const ADIMLAR = [
 ];
 
 const SSS: [string, string][] = [
-  ["Is there a minimum order?", "No minimum total. The minimum is one pack per item (single items can be ordered one by one), so a small trial order is welcome."],
+  ["Is there a minimum order?", "Mixed orders are welcome with flexible minimums, so a small trial order is welcome."],
   ["Do you send samples?", "We don't send free samples — instead, start with a small trial order. It works exactly like a normal order."],
   ["Which currencies and payment methods?", "We quote in USD or EUR. Payment is by international bank transfer: 50% deposit, balance before shipment."],
   ["How do you ship?", "Door-to-door express courier, priced by the weight of your order — or we hand the goods to your own forwarder in Istanbul (EXW). Import duties and VAT in your country are paid by the buyer."],
@@ -81,7 +81,7 @@ export default function WholesalePage() {
       <section id="catalogue" className="border-y border-stone-200 bg-white px-6 py-12">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl text-stone-900" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>Get our wholesale catalogues</h2>
-          <p className="mb-6 mt-2 text-[15px] text-stone-600">Two PDF catalogues — <b>Gift Sets</b> and <b>Single Items</b> — sent to your e-mail in a minute. <Link href="/fr#catalogue" className="underline">Version française</Link></p>
+          <p className="mb-6 mt-2 text-[15px] text-stone-600">Our 2027 PDF catalogue with <b>export prices</b> sent to your e-mail in a minute. <Link href="/fr#catalogue" className="underline">Version française</Link></p>
           <WholesaleLeadForm dil="en" />
         </div>
       </section>

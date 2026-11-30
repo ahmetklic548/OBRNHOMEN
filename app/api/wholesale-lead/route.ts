@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, PHONE_HREF } from "@/lib/storeNav";
 
 /**
  * Yurt dışı toptan katalog talebi (/en/wholesale, /fr/grossiste):
- * 1) alıcıya seçtiği dilde 2 katalog PDF'i e-posta eki olarak gider (PDF'ler herkese açık değil: data/katalog),
+ * 1) alıcıya seçtiği dilde 2027 katalog PDF'i (fiyatlı, ~8 MB, sıkıştırılmış) e-posta eki olarak gider (PDF'ler herkese açık değil: data/katalog),
  * 2) mağazaya (merhaba@ → Gmail) "yeni yurt dışı müşteri" bildirimi gider.
  */
 
@@ -14,32 +14,24 @@ const FROM = `OBRNHOMEN <${CONTACT_EMAIL}>`;
 const WA = PHONE_HREF.replace("tel:+", "https://wa.me/");
 
 const KATALOG = {
-  en: [
-    ["en-gift-sets.pdf", "OBRNHOMEN-Gift-Sets-Catalogue-2026.pdf"],
-    ["en-single-items.pdf", "OBRNHOMEN-Single-Items-Catalogue-2026.pdf"],
-  ],
-  fr: [
-    ["fr-coffrets.pdf", "OBRNHOMEN-Catalogue-Coffrets-2026.pdf"],
-    ["fr-articles-unite.pdf", "OBRNHOMEN-Catalogue-Articles-Unite-2026.pdf"],
-  ],
+  en: [["en-catalogue-2027.pdf", "OBRNHOMEN-Ramadan-Hajj-Collection-2027.pdf"]],
+  fr: [["fr-catalogue-2027.pdf", "OBRNHOMEN-Collection-Ramadan-Hajj-2027-FR.pdf"]],
 } as const;
 
 const METIN = {
   en: {
-    subject: "Your OBRNHOMEN wholesale catalogues",
+    subject: "Your OBRNHOMEN wholesale catalogue",
     body: (ad: string) => `<p>Hello ${ad},</p>
-<p>Thank you for your interest in OBRNHOMEN. Our two wholesale catalogues are attached:</p>
-<ul><li><b>Gift Sets</b> – ready Ramadan, Eid, Hajj &amp; Umrah gift sets and boxes</li><li><b>Single Items</b> – prayer mats, tasbih, Qurans, attar, ihram and more</li></ul>
-<p><b>How to order:</b> send us the product codes and quantities (e.g. A-01 x 5, C-02 x 20) and we reply with a quotation within 24 hours. No minimum total – the minimum is one pack per item.</p>
+<p>Thank you for your interest in OBRNHOMEN. Our 2027 wholesale catalogue is attached: prayer mats, tasbih, Qurans, Hajj &amp; Umrah and Ramadan gift sets, ihram, attar and more, with product codes, photos and export prices in USD and EUR (ex-works Istanbul).</p>
+<p><b>How to order:</b> send us the product codes and quantities (e.g. A-01 x 5, C-02 x 20) and we reply with a quotation within 24 hours. Mixed orders are welcome, with flexible minimums.</p>
 <p>Fastest reply on WhatsApp: <a href="${WA}">${WA.replace("https://", "")}</a></p>
 <p>Best regards,<br>OBRNHOMEN – Istanbul<br><a href="https://www.obrnhomen.com/en">www.obrnhomen.com/en</a></p>`,
   },
   fr: {
-    subject: "Vos catalogues grossiste OBRNHOMEN",
+    subject: "Votre catalogue grossiste OBRNHOMEN",
     body: (ad: string) => `<p>Bonjour ${ad},</p>
-<p>Merci pour votre intérêt pour OBRNHOMEN. Vous trouverez nos deux catalogues grossiste en pièce jointe :</p>
-<ul><li><b>Coffrets</b> – coffrets cadeaux Ramadan, Aïd, Hajj &amp; Omra</li><li><b>Articles à l'unité</b> – tapis de prière, tasbihs, Corans, parfums, ihram et plus</li></ul>
-<p><b>Pour commander :</b> envoyez-nous les codes produits et les quantités (ex. A-01 x 5, C-02 x 20) et nous vous répondons avec un devis sous 24 heures. Pas de minimum total – le minimum est d'un lot par article.</p>
+<p>Merci pour votre intérêt pour OBRNHOMEN. Vous trouverez notre catalogue grossiste 2027 en pièce jointe : tapis de prière, tasbihs, Corans, coffrets cadeaux Hajj, Omra et Ramadan, ihram, parfums et plus, avec codes produits, photos et prix export en USD et EUR (départ Istanbul).</p>
+<p><b>Pour commander :</b> envoyez-nous les codes produits et les quantités (ex. A-01 x 5, C-02 x 20) et nous vous répondons avec un devis sous 24 heures. Les commandes mixtes sont les bienvenues, avec des minimums flexibles.</p>
 <p>Réponse la plus rapide sur WhatsApp : <a href="${WA}">${WA.replace("https://", "")}</a></p>
 <p>Cordialement,<br>OBRNHOMEN – Istanbul<br><a href="https://www.obrnhomen.com/fr">www.obrnhomen.com/fr</a></p>`,
   },

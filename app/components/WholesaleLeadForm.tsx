@@ -7,20 +7,20 @@ type Dil = "en" | "fr";
 
 const T = {
   en: {
-    ad: "Your name *", firma: "Company / shop name", ulke: "Country *", eposta: "E-mail (catalogues are sent here) *",
+    ad: "Your name *", firma: "Company / shop name", ulke: "Country *", eposta: "E-mail (the catalogue is sent here) *",
     whatsapp: "WhatsApp number", tur: "Type of business", mesaj: "What are you looking for? (optional)",
     turler: ["Shop / store", "Online store", "Hajj & Umrah agency", "Mosque / association", "Company gifts", "Other"],
-    gonder: "Send me the catalogues", gonderiliyor: "Sending…",
-    ok: "Done! The catalogues are on their way to your inbox (check spam too). Send us the codes you like on WhatsApp for prices within 24 hours.",
+    gonder: "Send me the catalogue", gonderiliyor: "Sending…",
+    ok: "Done! The catalogue is on its way to your inbox (check spam too). Send us the codes you like on WhatsApp for prices within 24 hours.",
     wa: "Message us on WhatsApp", not: "We only use your details to reply to your request.",
     hata: "Something went wrong. Please contact us on WhatsApp.",
   },
   fr: {
-    ad: "Votre nom *", firma: "Société / boutique", ulke: "Pays *", eposta: "E-mail (les catalogues sont envoyés ici) *",
+    ad: "Votre nom *", firma: "Société / boutique", ulke: "Pays *", eposta: "E-mail (le catalogue est envoyé ici) *",
     whatsapp: "Numéro WhatsApp", tur: "Type d'activité", mesaj: "Que recherchez-vous ? (facultatif)",
     turler: ["Boutique", "Boutique en ligne", "Agence Hajj & Omra", "Mosquée / association", "Cadeaux d'entreprise", "Autre"],
-    gonder: "Recevoir les catalogues", gonderiliyor: "Envoi…",
-    ok: "C'est fait ! Les catalogues arrivent dans votre boîte mail (vérifiez aussi les spams). Envoyez-nous les codes choisis sur WhatsApp pour un devis sous 24 heures.",
+    gonder: "Recevoir le catalogue", gonderiliyor: "Envoi…",
+    ok: "C'est fait ! Le catalogue arrive dans votre boîte mail (vérifiez aussi les spams). Envoyez-nous les codes choisis sur WhatsApp pour un devis sous 24 heures.",
     wa: "Écrire sur WhatsApp", not: "Vos données servent uniquement à répondre à votre demande.",
     hata: "Une erreur est survenue. Contactez-nous sur WhatsApp.",
   },
