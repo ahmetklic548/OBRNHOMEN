@@ -134,7 +134,7 @@ export default async function ProductPage({
       </div>
 
       {/* Ürün yorumları */}
-      <ProductReviews slug={product.slug} />
+      <ProductReviews slug={product.slug} name={product.name} />
 
       {/* Recently viewed */}
       <RecentlyViewed currentSlug={product.slug} />

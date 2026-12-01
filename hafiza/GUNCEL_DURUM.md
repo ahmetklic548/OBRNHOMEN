@@ -51,3 +51,11 @@
 - `lib/seo.ts` (8e7bc28, CANLI): başlık+açıklamaya renk/ölçü varyantı eklendi (renk boşsa slug sonundan), bozuk açıklamalar ürün adına düşer.
 - Dizin isteği gönderilen 6 ürün: ihram 1250gr, Delâilü'l Hayrât, vakumlu misvak, 12'li zikirmatik, yetişkin ihramı, motivasyon ajandası. Günlük kota ~10.
 - Sonraki: 1-2 hafta sonra GSC "kopya" ve "keşfedildi" sayılarını karşılaştır.
+
+## 2026-11-30 — Güven + fiyat işleri (CANLIDA: 2026-12-01 deploy obrnhomen-rucd-8gn03xtfs; blog koleksiyon linkleri slug olarak düzeltildi)
+- Site indirimi %5 → %0 (DISCOUNT_PERCENT=0): site fiyatı = Trendyol fiyatı. OBR-HED-0047/0048 override 900 / 2700 (gösterilen fiyat aynı kaldı).
+- Adet kademeleri (lib/pricing.ts WHOLESALE_TIERS): 2→%2, 3→%3, 5→%4, 10→%5, 25→%10, 50→%15, 100→%20.
+- Ürün sayfasında paketli ürünlerde "Adet fiyatı".
+- Yorum sistemi: sahte localStorage yorumları kaldırıldı. Yorumlar data/reviews.json'dan (Trendyol + onaylı site yorumu), JSON-LD aggregateRating sadece gerçek yorum varsa. Admin > Siparişler > teslim edilmiş siparişleri seç > "Yorum isteği maili" → müşteriye imzalı /yorum bağlantısı (lib/yorum.ts HMAC, PAYTR_MERCHANT_KEY). Gelen yorum mağaza mailine düşer → onayla → reviews.json'a ekle → deploy.
+- EN sayfalar: "shipping included/worldwide" kaldırıldı, teslim İstanbul'da (ihracat kuralı).
+- AÇIK: HOSGELDIN10 "sadece ilk sipariş" sunucuda zorlanmıyor (siparişler anonim okunamaz); Trendyol yorumlarının içe aktarımı (satıcı API'sinde yorum yok → panel dışa aktarımı/elle); vergi no/unvan.

@@ -43,9 +43,9 @@ Hac veya umre hediyeliği seçerken şu noktalara dikkat etmek faydalıdır:
 Hac veya umre kafilesinden dönen biri için tüm gruba hediye almak istiyorsanız toplu sipariş seçeneği hem ekonomik hem de pratiktir. OBRNHOMEN olarak toplu siparişlerinizde özel fiyat sunmaktayız.
     `,
     related: [
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Seccade Koleksiyonu", href: "/koleksiyon/Seccade" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
     ],
   },
   "tesbih-cesitleri-ve-anlami": {
@@ -80,8 +80,8 @@ Kuka, Afrika'da yetişen bir ağacın tohumundan yapılır. Hafifliği ve doğal
 - **Hac umre hatırası için:** Kuka veya özel baskılı tesbih
     `,
     related: [
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
     ],
   },
   "mevlut-hediyesi-fikirleri": {
@@ -108,9 +108,9 @@ Mevlüt törenleri, doğum, ölüm yıl dönümü veya özel günlerde düzenlen
 50 adet ve üzeri siparişlerde özel fiyat ve ücretsiz kargo avantajından yararlanabilirsiniz. Mevlüt organizasyonunuzun tarihini ve ürün tercihlerinizi WhatsApp üzerinden iletmeniz yeterlidir.
     `,
     related: [
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Namaz Örtüsü", href: "/koleksiyon/Namaz Örtüsü" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Namaz Örtüsü", href: "/koleksiyon/esarp-yazma-ortu" },
     ],
   },
   "seccade-secerken-dikkat-edilmesi-gerekenler": {
@@ -143,8 +143,8 @@ Seccade, her Müslümanın günde en az beş kez kullandığı ve bu nedenle kal
 - Katlamak yerine rulo yaparak saklayın, bu şekil bozulmasını önler
     `,
     related: [
-      { label: "Seccade Koleksiyonu", href: "/koleksiyon/Seccade" },
-      { label: "Namaz Örtüsü", href: "/koleksiyon/Namaz Örtüsü" },
+      { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
+      { label: "Namaz Örtüsü", href: "/koleksiyon/esarp-yazma-ortu" },
     ],
   },
   "ihram-nedir-nasil-kullanilir": {
@@ -180,8 +180,8 @@ En yaygın yöntemde izar bele dolanarak tutturulur, rida ise sol omuzun altınd
 Hac veya umre ibadeti tamamlandığında ihramdan çıkılır ve tıraş (hilak) veya saç kısaltma işlemi yapılır. OBRNHOMEN'de saf pamuklu, nefes alabilir ihram setleri mevcuttur; hac ve umre hazırlığınız için koleksiyonumuzu inceleyebilirsiniz.
     `,
     related: [
-      { label: "İhram Koleksiyonu", href: "/koleksiyon/İhram" },
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
+      { label: "İhram Koleksiyonu", href: "/koleksiyon/ihram-hac-malzemeleri" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
     ],
   },
   "namaz-ortusu-secim-rehberi": {
@@ -215,9 +215,9 @@ Namaz kılarken başı ve boynu örten namaz örtüsü, namazın farzlarından b
 Namaz örtüsü hac, umre ve mevlüt törenleri için anlamlı bir hediye seçeneğidir. Kutulu setler, tesbih veya misvak ile kombine edilerek daha kapsamlı hediyeler hazırlanabilir. OBRNHOMEN koleksiyonunda farklı renk ve malzemelerde namaz örtüleri bulabilirsiniz.
     `,
     related: [
-      { label: "Namaz Örtüsü", href: "/koleksiyon/Namaz Örtüsü" },
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
+      { label: "Namaz Örtüsü", href: "/koleksiyon/esarp-yazma-ortu" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
     ],
   },
   "ramazan-hediyesi-fikirleri": {
@@ -254,9 +254,9 @@ Sünneti yaşatmak isteyenler için misvak, mütevazı ama değerli bir Ramazan 
 Toplu Ramazan hediyeliği için OBRNHOMEN olarak özel fiyat ve paketleme imkânı sunuyoruz. Detaylar için WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Seccade Koleksiyonu", href: "/koleksiyon/Seccade" },
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
     ],
   },
   "toplu-hediyelik-siparis-rehberi": {
@@ -294,9 +294,9 @@ Toplu hediyelik genellikle şu durumlar için tercih edilir:
 50 adet ve üzeri siparişlerde **ücretsiz kargo** ve **özel fiyat** uygulanmaktadır. OBRNHOMEN WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Seccade Koleksiyonu", href: "/koleksiyon/Seccade" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
     ],
   },
   "dugun-nisanda-hediyelik-onerileri": {
@@ -335,9 +335,9 @@ Nişan organizasyonlarında genellikle daha küçük ve sembolik hediyeler terci
 50 adet ve üzeri toplu siparişlerde özel paketleme ve fiyat avantajı sunulmaktadır. Detaylar için WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Seccade Koleksiyonu", href: "/koleksiyon/Seccade" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
     ],
   },
   "ceyizlik-tesbih-seti-nasil-hazirlanir": {
@@ -372,9 +372,9 @@ Tesbih, namaz ve zikir için kullanılan bir ibadet aracı olmasının yanı sı
 OBRNHOMEN koleksiyonunda özelleştirilebilir çeyizlik tesbih ve seccade setleri mevcuttur. İstenilen renk, boyut ve ambalaj kombinasyonları için WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Seccade Koleksiyonu", href: "/koleksiyon/Seccade" },
-      { label: "Namaz Örtüsü", href: "/koleksiyon/Namaz Örtüsü" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
+      { label: "Namaz Örtüsü", href: "/koleksiyon/esarp-yazma-ortu" },
     ],
   },
   "misvak-nedir-faydalari": {
@@ -412,8 +412,8 @@ Misvak kullanımı İslamiyet'ten çok önce Orta Doğu ve Afrika'da yaygındı.
 Misvak; hac, umre ve mevlüt törenleri için anlamlı, kullanışlı ve uygun maliyetli bir hediye seçeneğidir. Toplu hediyeliklerde de sıkça tercih edilir. OBRNHOMEN'de doğal arak ağacından üretilen misvak setleri mevcuttur.
     `,
     related: [
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
     ],
   },
   "din-kitabi-secimi-rehberi": {
@@ -455,8 +455,8 @@ Kuran-ı Kerim, tefsirler ve İslami bilgi kitapları; hac, umre, mevlüt ve dü
 OBRNHOMEN koleksiyonunda kaliteli din kitabı seçenekleri mevcuttur. Hediye paketleme için WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
     ],
   },
 
@@ -490,9 +490,9 @@ Bayramlar, aile ve dostlarla bir araya gelme, sevinç paylaşma ve sevgi göster
 Bayram ziyaretlerinizde misafir olduğunuz her eve ayrı hediye götürmek için toplu sipariş seçeneğini değerlendirebilirsiniz. OBRNHOMEN'de 10 adet ve üzeri siparişlerde özel fiyat uygulanmaktadır. Detaylar için WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Seccade Koleksiyonu", href: "/koleksiyon/Seccade" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
     ],
   },
 
@@ -528,8 +528,8 @@ Sünnet törenlerinde misafirlere dağıtılan hediyelikler genellikle şunlar o
 Davetli sayısına göre hesaplama yapın ve %10 fazladan sipariş verin; son dakika davetliler için yedek bulundurmak önemlidir. OBRNHOMEN'de 50 adet ve üzeri siparişlerde ücretsiz kargo ve özel fiyat uygulanmaktadır. WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
     ],
   },
 
@@ -565,9 +565,9 @@ Ziyarette bebeğe özel hediye götürmek isteyenler için:
 Davetli sayısını belirleyin ve %15 fazladan sipariş verin. OBRNHOMEN'de bebek mevlüdü için özel renk ve ambalaj seçenekleri mevcuttur. WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Namaz Örtüsü", href: "/koleksiyon/Namaz Örtüsü" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Namaz Örtüsü", href: "/koleksiyon/esarp-yazma-ortu" },
     ],
   },
 
@@ -604,8 +604,8 @@ Bir yakınını kaybeden aileye yapılan taziye ziyareti, insani ve dini bir sor
 OBRNHOMEN'de taziye için uygun sade tesbih ve Kuran-ı Kerim seçenekleri mevcuttur. WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
     ],
   },
 
@@ -645,9 +645,9 @@ Bayramlar, sevdiklerimizle hasret giderme ve sevgi gösterme zamanlarıdır. Ram
 Hediyenin sunumu en az içeriği kadar önemlidir. Özel bayramlık ambalaj ve kurdele seçimi, hediyenizi çok daha anlamlı kılar. OBRNHOMEN'de tüm siparişlerde özel hediye ambalajı seçeneği mevcuttur. Detaylar için WhatsApp: +90 531 955 68 30
     `,
     related: [
-      { label: "Hediyelik Setler", href: "/koleksiyon/Hediyelik Set" },
-      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/Tesbih" },
-      { label: "Seccade Koleksiyonu", href: "/koleksiyon/Seccade" },
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
     ],
   },
 };

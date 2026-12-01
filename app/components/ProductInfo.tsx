@@ -173,6 +173,11 @@ export default function ProductInfo({ product }: { product: Product }) {
         <p className="mt-2 text-[13px] text-stone-500">
           KDV dahil{product.quantity && product.quantity > 1 ? ` · paket fiyatı (${product.quantity} adet)` : ""} · 2.000 ₺ üzeri kargo bedava
         </p>
+        {product.quantity && product.quantity > 1 && (
+          <p className="mt-1 text-[14px] font-medium text-stone-700">
+            Adet fiyatı: {(salePrice(product.price, product.slug) / product.quantity).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺
+          </p>
+        )}
       </div>
 
       {/* Özellikler */}

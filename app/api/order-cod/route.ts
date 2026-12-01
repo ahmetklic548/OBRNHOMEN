@@ -3,6 +3,7 @@ import { sinirAsildi, COK_ISTEK } from "@/lib/rateLimit";
 import { setDocRest } from "@/lib/firestoreRest";
 import { computeOrder, readCustomer } from "@/lib/order";
 import { sendOrderEmails } from "@/lib/orderEmail";
+import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuKullanildi, ilkSiparisKuponuIsaretle, KUPON_KULLANILDI_MESAJI } from "@/lib/kuponKullanim";
 
 /**
  * Kapıda ödemeli sipariş. Tutar sunucuda hesaplanır (+70 ₺ kapıda ödeme bedeli).
@@ -21,6 +22,11 @@ export async function POST(req: NextRequest) {
     const order = await computeOrder(body.items, body.coupon, true);
     if ("error" in order) return NextResponse.json({ error: order.error }, { status: 400 });
 
+    /* HOSGELDIN10 sadece ilk sipariş: bu e-posta/telefonla daha önce kullanıldıysa reddet */
+    if (order.coupon === ILK_SIPARIS_KUPONU && (await ilkSiparisKuponuKullanildi(customer.email, customer.phone))) {
+      return NextResponse.json({ error: KUPON_KULLANILDI_MESAJI }, { status: 400 });
+    }
+
     const orderId = `KO${Date.now()}`;
     const saved = await setDocRest(`siparisler/${orderId}`, {
           orderId,
@@ -36,6 +42,8 @@ export async function POST(req: NextRequest) {
           status: "kapida-odeme",
           paidAt: Date.now(),
     });
+
+    if (order.coupon === ILK_SIPARIS_KUPONU && saved) await ilkSiparisKuponuIsaretle(customer.email, customer.phone, orderId);
 
     await sendOrderEmails({
       orderId,

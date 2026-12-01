@@ -46,7 +46,7 @@ export default function WholesaleBox({
       <div className="border" style={{ borderColor: "#efefef", background: "#fff" }}>
         <p className="flex items-center px-4 pt-3 pb-2 text-[14px] font-medium text-stone-700">
           Çok alana indirim
-          <Hint>Aynı üründen 10 veya daha fazla{isPack(item.packQty) ? " paket" : ""} alırsanız fiyat sepette kendiliğinden düşer, bir şey yapmanıza gerek yok. Satıra tıklayınca o adet seçilir.</Hint>
+          <Hint>Aynı üründen 2 veya daha fazla{isPack(item.packQty) ? " paket" : ""} alırsanız fiyat sepette kendiliğinden düşer, bir şey yapmanıza gerek yok. 100 ve üzeri en düşük fiyattır. Satıra tıklayınca o adet seçilir.</Hint>
         </p>
         {rows.map(({ min, max, pct }) => {
           const on = pct === active;

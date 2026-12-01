@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { setDocRest } from "@/lib/firestoreRest";
 import { computeOrder, readCustomer, type ComputedOrder } from "@/lib/order";
 import { isAdmin } from "@/lib/adminAuth";
+import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuKullanildi, KUPON_KULLANILDI_MESAJI } from "@/lib/kuponKullanim";
 
 export async function POST(req: NextRequest) {
   if (sinirAsildi(req, "paytr-token", 15, 10 * 60_000)) return NextResponse.json(COK_ISTEK, { status: 429 });
@@ -22,6 +23,11 @@ export async function POST(req: NextRequest) {
     }
     if ("error" in order) return NextResponse.json({ error: order.error }, { status: 400 });
     const { lines: valid, coupon, discountRate, shipping, total, ortak } = order;
+
+    /* HOSGELDIN10 sadece ilk sipariş: bu e-posta/telefonla daha önce kullanıldıysa reddet */
+    if (coupon === ILK_SIPARIS_KUPONU && body.adminTest !== true && (await ilkSiparisKuponuKullanildi(email, phone))) {
+      return NextResponse.json({ error: KUPON_KULLANILDI_MESAJI }, { status: 400 });
+    }
 
     /* PayTR sepeti — kupon indirimi satır fiyatlarına yansıtılır */
     const items = [

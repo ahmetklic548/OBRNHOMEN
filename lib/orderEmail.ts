@@ -149,3 +149,29 @@ export async function sendOrderEmails(o: OrderEmailData): Promise<{ magaza: bool
 export async function sendStoreNotice(subject: string, html: string): Promise<boolean> {
   return send({ to: NOTIFY_TO, subject, html });
 }
+
+/** Teslimattan sonra müşteriye yorum isteği (admin panelindeki düğmeyle, tek tek tetiklenir). */
+export async function sendReviewRequest(o: {
+  email: string;
+  name: string;
+  orderId: string;
+  urunler: { name: string; link: string }[];
+}): Promise<boolean> {
+  if (!validEmail(o.email) || !o.urunler.length) return false;
+  const ilk = esc(o.name.split(" ")[0] || "");
+  const satirlar = o.urunler
+    .map((u) => `<p style="margin:8px 0"><a href="${esc(u.link)}" style="display:inline-block;background:#111;color:#fff;padding:10px 16px;text-decoration:none">${esc(u.name)} — yorum yaz</a></p>`)
+    .join("");
+  return send({
+    to: o.email,
+    reply_to: CONTACT_EMAIL,
+    subject: "Ürünlerimizi nasıl buldunuz? — OBRNHOMEN",
+    html: kutu(`
+      <h2 style="margin:0 0 8px;font-size:18px">Merhaba${ilk ? ` ${ilk}` : ""} 🌙</h2>
+      <p style="margin:0 0 12px">${esc(o.orderId)} numaralı siparişiniz elinize ulaştı umarız. Düşünceniz bizim için çok değerli:
+        birkaç saniyenizi ayırıp ürünü puanlarsanız, diğer müşterilerimiz de gönül rahatlığıyla sipariş verebilir.</p>
+      ${satirlar}
+      <p style="color:#888;font-size:13px;margin-top:16px">Bir sorun yaşadıysanız bu e-postayı yanıtlayın ya da WhatsApp'tan (${esc(PHONE_DISPLAY)}) yazın, hemen çözelim.</p>
+    `),
+  });
+}

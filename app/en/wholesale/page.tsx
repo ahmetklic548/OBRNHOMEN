@@ -21,9 +21,9 @@ export const metadata: Metadata = {
 const ADIMLAR = [
   ["Get the catalogues", "Fill in the form — our 2027 catalogue with export prices arrives in your inbox."],
   ["Send codes & quantities", "e.g. A-01 x 5, C-02 x 20 on WhatsApp or e-mail. Mixed orders welcome."],
-  ["Receive your proforma", "Prices in USD or EUR within 24 hours, with a shipping estimate to your country."],
+  ["Receive your proforma", "Prices in USD or EUR within 24 hours. Goods are handed over in Istanbul."],
   ["50% deposit", "We start preparing your order as soon as the deposit arrives."],
-  ["Photos, balance, shipping", "You see photos/videos of your goods, pay the balance, and we ship with tracking."],
+  ["Photos, balance, handover", "You see photos/videos of your goods, pay the balance, and we hand them over in Istanbul to your cargo company or address."],
 ];
 
 const SSS: [string, string][] = [

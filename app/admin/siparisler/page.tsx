@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { collection, deleteDoc, doc, getDocs, orderBy, query, updateDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { qtyText } from "@/lib/pack";
+import { adminHeaders } from "@/lib/adminClient";
 import { toplamaListesi, paketFisleri, hediyeKartlari, koliBilgiKartlari, kartIsmiNottan, type HazirlikListe } from "@/lib/hazirlikCikti";
 
 interface FOrder {
@@ -67,6 +68,25 @@ export default function AdminSiparisler() {
       setHata("Güncellenemedi: " + (e as Error).message);
     }
   };
+  const yorumIste = async () => {
+    const adaylar = secilenler.filter((o) => o.teslim && o.email);
+    if (!adaylar.length) { setHata("Yorum isteği için teslim edilmiş ve e-postası olan sipariş seçin."); return; }
+    if (!window.confirm(`${adaylar.length} müşteriye yorum isteği e-postası gönderilecek:\n${adaylar.map((o) => o.name).join(", ")}\n\nDevam?`)) return;
+    setHata("");
+    try {
+      const r = await fetch("/api/admin/yorum-istegi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(await adminHeaders()) },
+        body: JSON.stringify({ orders: adaylar.map((o) => ({ orderId: o.orderId, email: o.email, name: o.name, items: (o.items ?? []).map((i) => ({ slug: i.slug, name: i.name })) })) }),
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || r.status);
+      const ok = Object.values(d.sonuc as Record<string, boolean>).filter(Boolean).length;
+      setHata(`Yorum isteği: ${ok}/${adaylar.length} e-posta gönderildi.`);
+    } catch (e) {
+      setHata("Gönderilemedi: " + (e as Error).message);
+    }
+  };
   const sil = async () => {
     const ids = secilenler.map((o) => o.orderId || o.id).join(", ");
     if (!window.confirm(`${secilenler.length} sipariş KALICI olarak silinecek:
@@ -103,6 +123,7 @@ Sadece test/hatalı kayıtlar için kullanın. Emin misiniz?`)) return;
         <button disabled={!secilenler.length} onClick={() => koliBilgiKartlari(secilenler.map(hazirlik))} className={sbtn + " disabled:opacity-40"}>Koli bilgi kartları</button>
         <button disabled={!secilenler.length} onClick={() => teslimEt(true)} className={sbtn + " disabled:opacity-40"} style={{ color: "#16a34a" }}>Teslim edildi ✓</button>
         <button disabled={!secilenler.length} onClick={() => teslimEt(false)} className={sbtn + " disabled:opacity-40"}>Teslimi geri al</button>
+        <button disabled={!secilenler.length} onClick={yorumIste} className={sbtn + " disabled:opacity-40"}>Yorum isteği maili</button>
         <button disabled={!secilenler.length} onClick={sil} className={sbtn + " disabled:opacity-40"} style={{ color: "#dc2626" }}>Sil</button>
       </div>
       {hata && <p className="text-sm mb-3" style={{ color: "#dc2626" }}>{hata}</p>}

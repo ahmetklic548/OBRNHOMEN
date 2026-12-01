@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { getDocRest, setDocRest, deleteDocRest } from "@/lib/firestoreRest";
 import { sendOrderEmails } from "@/lib/orderEmail";
 import { smsIcAnahtar } from "@/lib/icAnahtar";
+import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuIsaretle } from "@/lib/kuponKullanim";
 
 export async function POST(req: NextRequest) {
   try {
@@ -85,6 +86,11 @@ export async function POST(req: NextRequest) {
               status: "success",
               paidAt: Date.now(),
             });
+          }
+
+          // HOSGELDIN10 kullanıldıysa işaretle (sadece ödeme BAŞARILI olunca; terk edilen ödeme kuponu yakmaz)
+          if (info?.coupon === ILK_SIPARIS_KUPONU) {
+            await ilkSiparisKuponuIsaretle(info.email ?? "", info.phone ?? "", merchant_oid);
           }
 
           // E-posta: mağazaya bildirim + müşteriye onay. info yoksa (PayTR bildirimi tekrarı) gönderilmez.

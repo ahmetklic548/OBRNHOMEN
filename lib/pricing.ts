@@ -1,5 +1,5 @@
 /** Sitedeki tüm ürünlere uygulanan indirim oranı (0.10 = %10). */
-export const DISCOUNT_PERCENT = 5;
+export const DISCOUNT_PERCENT = 0;
 
 import { POSET_SLUG } from "@/lib/hediyePoseti";
 
@@ -21,9 +21,13 @@ export function salePrice(price: number, slug?: string): number {
 
 /** Toptan kademe — aynı üründen alınan adete göre site fiyatının ÜSTÜNE ek indirim. */
 export const WHOLESALE_TIERS = [
+  { min: 2, pct: 2 },
+  { min: 3, pct: 3 },
+  { min: 5, pct: 4 },
   { min: 10, pct: 5 },
   { min: 25, pct: 10 },
   { min: 50, pct: 15 },
+  { min: 100, pct: 20 },
 ];
 /** Bu adetten itibaren "daha iyi fiyat için teklif iste" önerilir */
 export const QUOTE_FROM_QTY = 50;

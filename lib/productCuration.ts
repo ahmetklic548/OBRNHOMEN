@@ -42,10 +42,10 @@ export const TEXT_FIXES: Record<string, (s: string) => string> = Object.fromEntr
 
 /**
  * Elle fiyat düzeltmesi (SKU → baz fiyat ₺). sync-trendyol products.json'ı ezdiği için burada tutulur.
- * OBR-HED-0047: sitede gösterilen (%5 indirimli) fiyat 900 ₺ olsun → baz 947,37 (kullanıcı, 2026-11-29).
+ * OBR-HED-0047: sitede gösterilen fiyat 900 ₺ (11-30: site indirimi %0 oldu, baz = gösterilen) (kullanıcı, 2026-11-29).
  */
 export const PRICE_OVERRIDES: Record<string, number> = {
-  "OBR-HED-0047": 947.37,
-  // 15'li: 180 ₺/adet × 15 = 2.700 ₺ gösterilen → baz 2842,11
-  "OBR-HED-0048": 2842.11,
+  "OBR-HED-0047": 900,
+  // 15'li: 180 ₺/adet × 15 = 2.700 ₺ gösterilen
+  "OBR-HED-0048": 2700,
 };

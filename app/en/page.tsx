@@ -12,7 +12,7 @@ const URL = "https://www.obrnhomen.com/en";
 export const metadata: Metadata = {
   title: { absolute: "Islamic Gifts from Istanbul | Prayer Rugs, Tasbih & Hajj Umrah Gift Sets – OBRNHOMEN" },
   description:
-    "Buy Islamic gifts directly from Istanbul: prayer rugs, tasbih prayer beads, Quran, ihram, miswak and Hajj & Umrah gift sets. Retail and wholesale, international shipping — get a quote on WhatsApp.",
+    "Buy Islamic gifts directly from Istanbul: prayer rugs, tasbih prayer beads, Quran, ihram, miswak and Hajj & Umrah gift sets. Retail and wholesale for buyers worldwide, handed over in Istanbul — get a quote on WhatsApp.",
   keywords: [
     "islamic gifts from turkey", "prayer rug wholesale turkey", "turkish prayer rug", "tasbih wholesale",
     "prayer beads turkey", "hajj umrah gift sets", "umrah gifts wholesale", "ihram towel", "miswak wholesale",
@@ -42,7 +42,7 @@ const EN: Record<string, { name: string; text: string }> = {
 };
 
 const waText = encodeURIComponent(
-  "Hello OBRNHOMEN, I'm writing from abroad. I'd like a quote (products, quantities and shipping to my country):\n\nCountry:\nProducts:\nQuantity:"
+  "Hello OBRNHOMEN, I'm writing from abroad. I'd like a quote (products, quantities and handover in Istanbul):\n\nCountry:\nProducts:\nQuantity:"
 );
 
 export default function EnglishPage() {
@@ -58,7 +58,7 @@ export default function EnglishPage() {
     "@type": "Store",
     name: "OBRNHOMEN",
     url: URL,
-    description: "Islamic gifts, prayer rugs, tasbih and Hajj & Umrah gift sets from Istanbul. Retail, wholesale and international shipping.",
+    description: "Islamic gifts, prayer rugs, tasbih and Hajj & Umrah gift sets from Istanbul. Retail and wholesale for buyers worldwide, handed over in Istanbul.",
     email: CONTACT_EMAIL,
     telephone: "+905319556830",
     address: { "@type": "PostalAddress", streetAddress: STORE_ADDRESS.line1, addressLocality: "Fatih, Istanbul", addressCountry: "TR" },
@@ -66,7 +66,7 @@ export default function EnglishPage() {
   };
 
   const faqs = [
-    { q: "Do you ship outside Turkey?", a: "Yes. Send us your country and the products you want on WhatsApp; we reply with the total price including shipping before you pay." },
+    { q: "Do you sell to buyers outside Turkey?", a: "Yes. Send us your country and the products you want on WhatsApp; we reply with a quote for the goods. Goods are handed over in Istanbul to the address or cargo company you choose; shipping, taxes and customs after that are arranged by the buyer." },
     { q: "Can I order wholesale?", a: "Yes. We supply shops, mosques, associations and Hajj & Umrah travel agencies. Wholesale prices are quoted per order on WhatsApp." },
     { q: "How do I pay?", a: "We confirm payment options with your quote. Turkish customers can also pay by card on our Turkish website." },
     { q: "Where are you based?", a: "Our store is in the Grand Bazaar area of Istanbul (Mahmutpaşa, Fatih)." },
@@ -114,7 +114,7 @@ export default function EnglishPage() {
         <div className="grid gap-4 text-center sm:grid-cols-3">
           {[
             ["1", "Choose", "Browse the categories below and note the products and quantities you like."],
-            ["2", "Get a quote", "Message us on WhatsApp with your country. We send the total incl. shipping."],
+            ["2", "Get a quote", "Message us on WhatsApp with your country. We send the price of the goods, handed over in Istanbul."],
             ["3", "Receive", "We pack your order in Istanbul and ship it to your address."],
           ].map(([n, t, d]) => (
             <div key={n} className="rounded-2xl border border-stone-200 p-6">
