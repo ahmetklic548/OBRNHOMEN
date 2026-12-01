@@ -97,3 +97,50 @@ export async function deleteDocRest(path: string): Promise<boolean> {
     return false;
   }
 }
+
+/**
+ * Belgeyi SADECE yoksa oluştur (Firestore REST create: documentId + 409 ALREADY_EXISTS).
+ * Atomik: aynı kimliğe iki istek aynı anda gelirse biri "var" döner. Kupon rezervasyonu için.
+ * path = "koleksiyon/belgeKimligi".
+ */
+export async function createDocRest(path: string, data: Record<string, unknown>): Promise<"ok" | "var" | "hata"> {
+  try {
+    const i = path.indexOf("/");
+    const col = path.slice(0, i);
+    const id = path.slice(i + 1);
+    const q = `documentId=${encodeURIComponent(id)}${API_KEY ? `&key=${encodeURIComponent(API_KEY)}` : ""}`;
+    const r = await fetch(`${BASE}/${col}?${q}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: toFields(data) }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+      cache: "no-store",
+    });
+    if (r.ok) return "ok";
+    if (r.status === 409) return "var";
+    console.error(`Firestore REST create ${path}: ${r.status} ${(await r.text().catch(() => "")).slice(0, 200)}`);
+    return "hata";
+  } catch (err) {
+    console.error(`Firestore REST create ${path} hatası:`, err);
+    return "hata";
+  }
+}
+
+/** Belgeyi oku ve "yok" (404) ile "hata" (ağ/403/5xx) durumunu birbirinden ayır. */
+export async function getDocDurumRest(
+  path: string
+): Promise<{ durum: "var"; data: Record<string, unknown> } | { durum: "yok" } | { durum: "hata" }> {
+  try {
+    const r = await fetch(url(path), { signal: AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });
+    if (r.status === 404) return { durum: "yok" };
+    if (!r.ok) {
+      console.error(`Firestore REST okuma ${path}: ${r.status}`);
+      return { durum: "hata" };
+    }
+    const d = (await r.json()) as { fields?: Record<string, Record<string, unknown>> };
+    return { durum: "var", data: fromFields(d.fields ?? {}) };
+  } catch (err) {
+    console.error(`Firestore REST okuma ${path} hatası:`, err);
+    return { durum: "hata" };
+  }
+}

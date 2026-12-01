@@ -3,7 +3,7 @@ import crypto from "crypto";
 import { getDocRest, setDocRest, deleteDocRest } from "@/lib/firestoreRest";
 import { sendOrderEmails } from "@/lib/orderEmail";
 import { smsIcAnahtar } from "@/lib/icAnahtar";
-import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuIsaretle } from "@/lib/kuponKullanim";
+import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuKesinlestir, ilkSiparisKuponuBirak } from "@/lib/kuponKullanim";
 
 export async function POST(req: NextRequest) {
   try {
@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
 
           // HOSGELDIN10 kullanıldıysa işaretle (sadece ödeme BAŞARILI olunca; terk edilen ödeme kuponu yakmaz)
           if (info?.coupon === ILK_SIPARIS_KUPONU) {
-            await ilkSiparisKuponuIsaretle(info.email ?? "", info.phone ?? "", merchant_oid);
+            await ilkSiparisKuponuKesinlestir(info.email ?? "", info.phone ?? "", merchant_oid);
           }
 
           // E-posta: mağazaya bildirim + müşteriye onay. info yoksa (PayTR bildirimi tekrarı) gönderilmez.
@@ -136,6 +136,13 @@ export async function POST(req: NextRequest) {
       }
     } else {
       console.error(`PayTR ödeme başarısız: ${merchant_oid} — durum: ${status}`);
+      // Başarısız ödeme HOSGELDIN10 rezervasyonunu serbest bırakır (kupon yanmaz)
+      try {
+        const info = (await getDocRest(`siparisTakip/${merchant_oid}`)) as { email?: string; phone?: string; coupon?: string | null } | null;
+        if (info?.coupon === ILK_SIPARIS_KUPONU) await ilkSiparisKuponuBirak(info.email ?? "", info.phone ?? "");
+      } catch (err) {
+        console.error("Kupon rezervasyonu bırakılamadı:", err);
+      }
     }
 
     /* PayTR OK beklediğini söyler */

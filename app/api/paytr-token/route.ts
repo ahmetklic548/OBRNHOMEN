@@ -4,10 +4,11 @@ import crypto from "crypto";
 import { setDocRest } from "@/lib/firestoreRest";
 import { computeOrder, readCustomer, type ComputedOrder } from "@/lib/order";
 import { isAdmin } from "@/lib/adminAuth";
-import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuKullanildi, KUPON_KULLANILDI_MESAJI } from "@/lib/kuponKullanim";
+import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuAyir, ilkSiparisKuponuBirak, KUPON_MESAJLARI } from "@/lib/kuponKullanim";
 
 export async function POST(req: NextRequest) {
   if (sinirAsildi(req, "paytr-token", 15, 10 * 60_000)) return NextResponse.json(COK_ISTEK, { status: 429 });
+  let kuponAyrildi: { email: string; phone: string } | null = null;
   try {
     const body = await req.json();
     const { name, email, phone, address, giftWrap, giftNote } = readCustomer(body);
@@ -24,10 +25,6 @@ export async function POST(req: NextRequest) {
     if ("error" in order) return NextResponse.json({ error: order.error }, { status: 400 });
     const { lines: valid, coupon, discountRate, shipping, total, ortak } = order;
 
-    /* HOSGELDIN10 sadece ilk sipariş: bu e-posta/telefonla daha önce kullanıldıysa reddet */
-    if (coupon === ILK_SIPARIS_KUPONU && body.adminTest !== true && (await ilkSiparisKuponuKullanildi(email, phone))) {
-      return NextResponse.json({ error: KUPON_KULLANILDI_MESAJI }, { status: 400 });
-    }
 
     /* PayTR sepeti — kupon indirimi satır fiyatlarına yansıtılır */
     const items = [
@@ -47,6 +44,14 @@ export async function POST(req: NextRequest) {
     /* Benzersiz sipariş no */
     /* Rastgele ek: siparisTakip kaydı (müşteri adı/adres) numara tahmin edilerek okunamasın */
     const merchant_oid = `OBR${Date.now()}${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+
+    /* HOSGELDIN10 sadece ilk sipariş: önceki kullanımı kontrol et + rezervasyonu atomik al.
+       Ödeme başarısız/hata olursa aşağıda serbest bırakılır; başarılıysa paytr-notify kesinleştirir. */
+    if (coupon === ILK_SIPARIS_KUPONU && body.adminTest !== true) {
+      const durum = await ilkSiparisKuponuAyir(email, phone, merchant_oid);
+      if (durum !== "serbest") return NextResponse.json({ error: KUPON_MESAJLARI[durum] }, { status: 400 });
+      kuponAyrildi = { email, phone };
+    }
 
     /* Kullanıcı IP */
     const forwarded = req.headers.get("x-forwarded-for");
@@ -120,6 +125,7 @@ export async function POST(req: NextRequest) {
 
     if (data.status !== "success") {
       console.error("PayTR hata:", data);
+      if (kuponAyrildi) await ilkSiparisKuponuBirak(kuponAyrildi.email, kuponAyrildi.phone);
       return NextResponse.json({ error: data.reason ?? "Token alınamadı" }, { status: 400 });
     }
 
@@ -132,6 +138,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ token: data.token, merchant_oid, total });
   } catch (err) {
     console.error("PayTR token hatası:", err);
+    if (kuponAyrildi) await ilkSiparisKuponuBirak(kuponAyrildi.email, kuponAyrildi.phone);
     return NextResponse.json({ error: "Sunucu hatası" }, { status: 500 });
   }
 }

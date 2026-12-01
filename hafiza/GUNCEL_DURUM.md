@@ -52,7 +52,7 @@
 - Dizin isteği gönderilen 6 ürün: ihram 1250gr, Delâilü'l Hayrât, vakumlu misvak, 12'li zikirmatik, yetişkin ihramı, motivasyon ajandası. Günlük kota ~10.
 - Sonraki: 1-2 hafta sonra GSC "kopya" ve "keşfedildi" sayılarını karşılaştır.
 
-## 2026-11-30 — Güven + fiyat işleri (CANLIDA: 2026-12-01 deploy obrnhomen-rucd-8gn03xtfs; blog koleksiyon linkleri slug olarak düzeltildi)
+## 2026-11-30 — Güven + fiyat işleri (CANLIDA: 2026-12-01 deploy obrnhomen-rucd-2nmpwuuec, commit 07c4748; HOSGELDIN10 ilk-sipariş kuralı lib/kuponKullanim.ts siparisTakip defterinde (fail-open); blog koleksiyon linkleri slug olarak düzeltildi)
 - Site indirimi %5 → %0 (DISCOUNT_PERCENT=0): site fiyatı = Trendyol fiyatı. OBR-HED-0047/0048 override 900 / 2700 (gösterilen fiyat aynı kaldı).
 - Adet kademeleri (lib/pricing.ts WHOLESALE_TIERS): 2→%2, 3→%3, 5→%4, 10→%5, 25→%10, 50→%15, 100→%20.
 - Ürün sayfasında paketli ürünlerde "Adet fiyatı".
