@@ -59,3 +59,7 @@
 - Yorum sistemi: sahte localStorage yorumları kaldırıldı. Yorumlar data/reviews.json'dan (Trendyol + onaylı site yorumu), JSON-LD aggregateRating sadece gerçek yorum varsa. Admin > Siparişler > teslim edilmiş siparişleri seç > "Yorum isteği maili" → müşteriye imzalı /yorum bağlantısı (lib/yorum.ts HMAC, PAYTR_MERCHANT_KEY). Gelen yorum mağaza mailine düşer → onayla → reviews.json'a ekle → deploy.
 - EN sayfalar: "shipping included/worldwide" kaldırıldı, teslim İstanbul'da (ihracat kuralı).
 - AÇIK: HOSGELDIN10 "sadece ilk sipariş" sunucuda zorlanmıyor (siparişler anonim okunamaz); Trendyol yorumlarının içe aktarımı (satıcı API'sinde yorum yok → panel dışa aktarımı/elle); vergi no/unvan.
+
+## 2026-12-01 — Deploy bilgisi düzeltmesi
+- `git push origin main` Vercel Git bağlantısıyla OTOMATİK production build tetikliyor (CLAUDE.md "push deploy etmez" notu yanlış). Sonuç: push + `npx vercel --prod` = iki production deploy; biri hata verirse (ör. Google Fonts "lora" geçici indirme hatası) canlı alias eskisinde kalır, bozulmaz.
+- HOSGELDIN10 eski sha256 işaretleri (hg10-e-/hg10-t-) yalnızca ~15 dk canlıydı (13:05-13:20 TR); o aralıkta HOSGELDIN10 siparişi YOKTU (mail kontrol) → geçiş gerekmedi.
