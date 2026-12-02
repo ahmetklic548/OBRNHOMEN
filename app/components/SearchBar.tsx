@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { prepare, searchProducts, fold } from "@/lib/search";
+import { prepare, searchProducts, fold, LIST_FILTER_EVENT, type ListFilter } from "@/lib/search";
 import { WHATSAPP_URL } from "@/lib/storeNav";
 import { categoryHref } from "@/lib/categories";
 import { useHiddenSlugs } from "@/lib/hidden";
@@ -113,18 +113,25 @@ export default function SearchBar() {
     router.push(`/products/${result.slug}`);
   };
 
+  const filterOpenList = (detail: ListFilter) =>
+    window.dispatchEvent(new CustomEvent<ListFilter>(LIST_FILTER_EVENT, { detail }));
+
   const goAll = (term = query) => {
     const t = term.trim();
     if (!t) return;
     saveHistory(t);
     close();
+    filterOpenList({ q: t });
     router.push(`/koleksiyon?q=${encodeURIComponent(t)}`);
   };
 
   const goGroup = (cat: string, sub: string) => {
     saveHistory(query.trim());
     close();
-    router.push(categoryHref(cat, sub));
+    // yalnız aynı kategori sayfası açıksa dinleyen uygular; başka sayfaya geçişte URL yeter
+    const href = categoryHref(cat, sub);
+    if (window.location.pathname === href.split("?")[0]) filterOpenList({ alt: sub });
+    router.push(href);
   };
 
   const pick = (term: string) => {

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useWishlist } from "./WishlistContext";
 import type { Product } from "@/lib/products";
 import { salePrice } from "@/lib/pricing";
-import { prepare, searchProducts } from "@/lib/search";
+import { prepare, searchProducts, LIST_FILTER_EVENT, type ListFilter } from "@/lib/search";
 import ProductCard from "./store/ProductCard";
 import { useHiddenSlugs } from "@/lib/hidden";
 
@@ -43,6 +43,16 @@ export default function ProductGrid({
     // eslint-disable-next-line react-hooks/set-state-in-effect -- URL yalnızca istemcide okunabilir
     if (q) setSearch(q);
     if (alt) setSub(alt);
+
+    const onFilter = (e: Event) => {
+      const { q, alt } = (e as CustomEvent<ListFilter>).detail;
+      setActive(null);
+      setSub(alt || null);
+      setSearch(q ?? "");
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener(LIST_FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(LIST_FILTER_EVENT, onFilter);
   }, []);
 
   const prepared = useMemo(() => prepare(products), [products]);

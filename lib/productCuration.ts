@@ -45,7 +45,7 @@ export const TEXT_FIXES: Record<string, (s: string) => string> = Object.fromEntr
  * 11-30: site indirimi %0 oldu, baz = gösterilen fiyat.
  */
 export const PRICE_OVERRIDES: Record<string, number> = {
-  "OBR-HED-0047": 1200, // 5li başörtü seti (kullanıcı, 2026-12-02)
+  "OBR-HED-0059": 1200, // 5li başörtü seti (kullanıcı, 2026-12-02)
   // Welsoft düz peluş seccade (gri/mor/zümrüt): tek fiyat 747 ₺ (kullanıcı, 2026-12-02)
   "OBR-SEC-0006": 747,
   "OBR-SEC-0007": 747,
@@ -105,5 +105,5 @@ export const PRICE_OVERRIDES: Record<string, number> = {
   "OBR-CEY-0070": 1999,
   "OBR-CEY-0071": 1999,
   // 15'li: 180 ₺/adet × 15 = 2.700 ₺ gösterilen
-  "OBR-HED-0048": 2700,
+  "OBR-HED-0060": 2700,
 };

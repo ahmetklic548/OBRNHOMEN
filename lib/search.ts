@@ -4,6 +4,7 @@
  * - Eş anlamlılar (tespih→tesbih, namazlık→seccade, başörtü→eşarp …)
  * - Çok kelimeli arama: her kelime ürünün bir yerinde geçmeli (yoksa en çok eşleşen gösterilir)
  * - Küçük yazım hataları (5+ harfli kelimede 1 harf farkı)
+ * - Ürün kodu: "OBR-KUR-0019", "kur 19", "obrkur19" aynı ürünü bulur
  */
 
 export interface Searchable {
@@ -14,7 +15,12 @@ export interface Searchable {
   size?: string | null;
   brand?: string;
   id?: string;
+  sku?: string;
 }
+
+/** Üst arama çubuğu → açık olan liste sayfası (aynı sayfada URL değişince liste yeniden kurulmaz) */
+export const LIST_FILTER_EVENT = "obr:liste-filtre";
+export interface ListFilter { q?: string; alt?: string }
 
 export function fold(s: string): string {
   return s
@@ -76,15 +82,17 @@ function near(a: string, b: string): boolean {
   return diff + (a.length - i) + (b.length - j) <= 1;
 }
 
-interface Prepared<T> { item: T; name: string; meta: string; cat: string; sub: string; words: string[] }
+interface Prepared<T> { item: T; code: string; name: string; meta: string; cat: string; sub: string; words: string[] }
 
 export function prepare<T extends Searchable>(items: T[]): Prepared<T>[] {
   return items.map((item) => {
     const name = fold(item.name);
-    const meta = fold([item.category, item.subcategory, item.color, item.size, item.brand, item.id].filter(Boolean).join(" "));
+    const meta = fold([item.category, item.subcategory, item.color, item.size, item.brand, item.sku ?? item.id].filter(Boolean).join(" "));
     const cat = fold(item.category);
     const sub = fold(item.subcategory ?? "");
-    return { item, name, meta, cat, sub, words: `${name} ${meta}`.split(" ") };
+    // Ürün kodu: koleksiyon sayfasında sku alanında, arama dizini ve toptanda id alanında gelir
+    const code = fold(item.sku ?? item.id ?? "").replace(/ /g, "");
+    return { item, code, name, meta, cat, sub, words: `${name} ${meta}`.split(" ") };
   });
 }
 
@@ -104,15 +112,37 @@ function tokenScore(p: Prepared<unknown>, token: string): number {
       return stems(token).some((s) => ws.some((w) => w.startsWith(s))) || (token.length >= 5 && ws.some((w) => near(w, token)));
     };
     if (hits(p.sub)) best += 2.5;
-    else if (hits(p.cat)) best += 1;
+    // Kategorisi de aranan şeyse (ör. "seccade" → Seccade, set kategorilerinden önce)
+    if (hits(p.cat)) best += 3;
   }
   return best;
+}
+
+const CODE = /^obr([a-z]+)(\d{4})$/;
+
+/**
+ * Sorgu ürün kodu gibiyse eşleşen ürünler, değilse null.
+ * Boşluk/tire ve baştaki sıfırlar önemsiz; yalnız önek ("obr kur") o grubun tamamını sırayla verir.
+ */
+function byCode<T>(prepared: Prepared<T>[], query: string): T[] | null {
+  const m = fold(query).replace(/ /g, "").match(/^(obr)?([a-z]{3,5})(\d*)$/);
+  if (!m) return null;
+  const [, obr, prefix, digits] = m;
+  if (!digits && !obr) return null; // "kit", "tes" tek başına normal arama
+  const group = prepared.filter((p) => p.code.match(CODE)?.[1] === prefix);
+  if (!group.length) return null;
+  return group
+    .filter((p) => !digits || Number(p.code.match(CODE)![2]) === Number(digits))
+    .sort((a, b) => a.code.localeCompare(b.code))
+    .map((p) => p.item);
 }
 
 /** Sonuçlar alaka sırasına göre; her kelimeyi içerenler önce. */
 export function searchProducts<T extends Searchable>(prepared: Prepared<T>[], query: string, limit = Infinity): T[] {
   const tokens = fold(query).split(" ").filter((t) => t.length >= 2 || /\d/.test(t));
   if (!tokens.length) return [];
+  const coded = byCode(prepared, query);
+  if (coded) return coded.slice(0, limit);
   const scored = prepared
     .map((p, idx) => {
       const scores = tokens.map((t) => tokenScore(p, t));
@@ -124,8 +154,8 @@ export function searchProducts<T extends Searchable>(prepared: Prepared<T>[], qu
   const all = scored.filter((r) => r.hits === tokens.length);
   const pool = all.length ? all : scored.filter((r) => r.hits >= Math.max(1, tokens.length - 1));
   return pool
-    // eşit puanda kısa (daha öz) ad ve katalog sırası önce
-    .sort((a, b) => b.score - a.score || a.p.name.length - b.p.name.length || a.idx - b.idx)
+    // eşit puanda katalog sırası: renk/model kardeşleri ve ürün kodları yan yana kalır
+    .sort((a, b) => b.score - a.score || a.idx - b.idx)
     .slice(0, limit)
     .map((r) => r.p.item);
 }
