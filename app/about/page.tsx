@@ -79,7 +79,7 @@ export default function AboutPage() {
           <div className="pt-10 border-t" style={{ borderColor: "#efefef" }}>
             <div className="grid grid-cols-3 gap-8 text-center">
               {[
-                { value: "198+", label: "Ürün" },
+                { value: "600+", label: "Ürün" },
                 { value: "%100", label: "Yerli Üretim" },
                 { value: "5+", label: "Kategori" },
               ].map(({ value, label }) => (

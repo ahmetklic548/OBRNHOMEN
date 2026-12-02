@@ -42,10 +42,68 @@ export const TEXT_FIXES: Record<string, (s: string) => string> = Object.fromEntr
 
 /**
  * Elle fiyat düzeltmesi (SKU → baz fiyat ₺). sync-trendyol products.json'ı ezdiği için burada tutulur.
- * OBR-HED-0047: sitede gösterilen fiyat 900 ₺ (11-30: site indirimi %0 oldu, baz = gösterilen) (kullanıcı, 2026-11-29).
+ * 11-30: site indirimi %0 oldu, baz = gösterilen fiyat.
  */
 export const PRICE_OVERRIDES: Record<string, number> = {
-  "OBR-HED-0047": 900,
+  "OBR-HED-0047": 1200, // 5li başörtü seti (kullanıcı, 2026-12-02)
+  // Welsoft düz peluş seccade (gri/mor/zümrüt): tek fiyat 747 ₺ (kullanıcı, 2026-12-02)
+  "OBR-SEC-0006": 747,
+  "OBR-SEC-0007": 747,
+  "OBR-SEC-0024": 747,
+  // Çeyizlik lüks seccade seti (kullanıcı, 2026-12-02)
+  "OBR-CEY-0036": 299,
+  "OBR-CEY-0037": 249,
+  "OBR-CEY-0038": 249,
+  // Damat bohçası (kullanıcı, 2026-12-02)
+  "OBR-CEY-0058": 399,
+  // Kadife Yasin seccade seti (beyaz 399, diğer renkler 429) (kullanıcı, 2026-12-02)
+  "OBR-CEY-0018": 429,
+  "OBR-CEY-0019": 429,
+  "OBR-CEY-0020": 399,
+  "OBR-CEY-0021": 429,
+  "OBR-CEY-0022": 429,
+  "OBR-CEY-0023": 429,
+  "OBR-CEY-0024": 429,
+  "OBR-CEY-0025": 429,
+  "OBR-CEY-0026": 429,
+  "OBR-CEY-0027": 429,
+  "OBR-CEY-0028": 429,
+  "OBR-CEY-0029": 429,
+  // Osmanlı tafta seccade seti (kullanıcı, 2026-12-02)
+  "OBR-CEY-0003": 299,
+  "OBR-CEY-0004": 299,
+  // 33lü çift arpa tesbih, kahverengi (kullanıcı, 2026-12-02)
+  "OBR-TES-0026": 150,
+  // Düz flamlı eşarp (kullanıcı, 2026-12-02)
+  "OBR-ESA-0002": 99,
+  "OBR-ESA-0004": 99,
+  "OBR-ESA-0005": 99,
+  // Cep seccadesi (kullanıcı, 2026-12-02)
+  "OBR-SEC-0040": 399,
+  "OBR-SEC-0041": 399,
+  "OBR-SEC-0042": 399,
+  "OBR-SEC-0043": 399,
+  "OBR-SEC-0044": 399,
+  "OBR-SEC-0045": 399,
+  // Simli goblen seccade (kullanıcı, 2026-12-02)
+  "OBR-SEC-0025": 149.99,
+  "OBR-SEC-0026": 149.99,
+  "OBR-SEC-0027": 149.99,
+  "OBR-SEC-0028": 149.99,
+  "OBR-SEC-0029": 149.99,
+  "OBR-SEC-0030": 149.99,
+  "OBR-SEC-0031": 149.99,
+  // 10lu mevlid seti (tülbent, tesbih, zikirmatik) (kullanıcı, 2026-12-02)
+  "OBR-CEY-0062": 1999,
+  "OBR-CEY-0063": 1999,
+  "OBR-CEY-0064": 1999,
+  "OBR-CEY-0065": 1999,
+  "OBR-CEY-0066": 1999,
+  "OBR-CEY-0067": 1999,
+  "OBR-CEY-0068": 1999,
+  "OBR-CEY-0069": 1999,
+  "OBR-CEY-0070": 1999,
+  "OBR-CEY-0071": 1999,
   // 15'li: 180 ₺/adet × 15 = 2.700 ₺ gösterilen
   "OBR-HED-0048": 2700,
 };

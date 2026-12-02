@@ -52,7 +52,7 @@ export function unitPriceFor(saleUnit: number, qty: number, slug?: string): numb
 export const SHIPPING_FEE       = 200;
 export const FREE_SHIPPING_OVER = 2000;
 /** Toptan Sipariş sayfasında WhatsApp fiyat talebi için minimum liste tutarı (site fiyatlarıyla) */
-export const WHOLESALE_MIN_TOTAL = 5000;
+export const WHOLESALE_MIN_TOTAL = 30000;
 export const VALID_COUPONS: Record<string, number> = { HOSGELDIN10: 10 };
 
 /** Sepet toplamı (indirimli fiyatlarla) → kupon indirimi, kargo, ödenecek tutar.
@@ -64,7 +64,7 @@ export const COD_FEE = 70;
  *  indirimsiz: ara toplamın indirim dışı kısmı (indirimsizTutar) — kupon ona uygulanmaz */
 export function orderTotals(subtotal: number, discountRate: number, cod = false, indirimsiz = 0) {
   const discountAmount = Math.round(Math.max(0, subtotal - indirimsiz) * discountRate / 100);
-  const shipping       = subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FEE;
+  const shipping       = subtotal <= 0 || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FEE;
   const codFee         = cod ? COD_FEE : 0;
   const grandTotal     = Math.round((subtotal - discountAmount + shipping + codFee) * 100) / 100;
   return { discountRate, discountAmount, shipping, codFee, grandTotal };
