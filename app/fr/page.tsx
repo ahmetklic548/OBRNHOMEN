@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const ADIMLAR = [
   ["Recevez les catalogues", "Remplissez le formulaire — notre catalogue 2027 avec prix export arrive dans votre boîte mail."],
   ["Envoyez codes et quantités", "ex. A-01 x 5, C-02 x 20 sur WhatsApp ou par e-mail. Commandes mixtes bienvenues."],
-  ["Recevez votre proforma", "Prix en EUR ou USD sous 24 heures, avec une estimation de livraison vers votre pays."],
+  ["Recevez votre proforma", "Prix en EUR ou USD sous 24 heures."],
   ["Acompte de 50 %", "Nous préparons votre commande dès réception de l'acompte."],
   ["Photos, solde, expédition", "Vous voyez photos/vidéos de vos produits, réglez le solde, et nous expédions avec suivi."],
 ];
@@ -37,9 +37,9 @@ const CATS = [
 
 const SSS: [string, string][] = [
   ["Y a-t-il un minimum de commande ?", "Les commandes mixtes sont les bienvenues, avec des minimums flexibles : une petite commande d'essai est la bienvenue."],
-  ["Envoyez-vous des échantillons ?", "Nous n'envoyons pas d'échantillons gratuits – commencez plutôt par une petite commande d'essai, qui fonctionne comme une commande normale."],
+  ["Envoyez-vous des échantillons ?", "Non, nous n'envoyons pas d'échantillons, ni gratuits ni payants à l'unité. Nous pouvons partager des photos et des vidéos des produits sur WhatsApp."],
   ["Devises et paiement ?", "Devis en EUR ou USD. Paiement par virement bancaire international : 50 % d'acompte, solde avant expédition."],
-  ["Comment livrez-vous ?", "Par transporteur express porte-à-porte, prix selon le poids de la commande – ou remise à votre transitaire à Istanbul (EXW). Les droits et la TVA à l'import sont à la charge de l'acheteur."],
+  ["Comment livrez-vous ?", "En général, nous remettons la marchandise à votre transitaire à Istanbul (EXW). Sur demande, nous pouvons aussi organiser l'expédition à l'étranger, facturée à part. Les droits et taxes à l'import sont à la charge de l'acheteur."],
   ["Pouvez-vous imprimer notre logo ou des prénoms ?", "Oui. Impression de prénoms ou de logo et emballage en marque blanche sont possibles pour les coffrets, boîtes et sachets."],
   ["Puis-je choisir les couleurs ?", "Les couleurs sont généralement assorties. Pour des couleurs précises, dites-le-nous et nous vérifions la disponibilité."],
   ["Quel délai de préparation ?", "Le stock disponible part en quelques jours ; les commandes plus grandes ou personnalisées prennent plus de temps. La date est confirmée sur votre proforma."],

@@ -26,6 +26,7 @@ interface FOrder {
   paymentMethod?: string;
   giftWrap?: boolean;
   giftNote?: string;
+  isimNotu?: string;
   codFee?: number;
   status: string;
   paidAt: number;
@@ -192,6 +193,7 @@ Sadece test/hatalı kayıtlar için kullanın. Emin misiniz?`)) return;
                         <p className="mb-2"><strong>Adres:</strong> {o.address || "-"}</p>
                         <p className="mb-2"><strong>E-posta:</strong> {o.email || "-"}</p>
                         {o.paymentMethod === "kapida-odeme" && <p className="mb-2"><strong>Ödeme:</strong> Kapıda ödeme (+{o.codFee ?? 70} ₺ dahil) — müşterinin WhatsApp onayını kontrol et</p>}
+                        {o.isimNotu && <p className="mb-2"><strong>Yazılacak isim:</strong> {o.isimNotu}</p>}
                         {o.giftWrap && <p className="mb-2"><strong>Hediye paketi:</strong> Evet{o.giftNote ? ` — Not: "${o.giftNote}"` : ""}</p>}
                         {o.beklenenTutar != null && (
                           <p className="mb-2">

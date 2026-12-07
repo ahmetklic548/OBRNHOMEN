@@ -18,6 +18,11 @@ export default function NavbarClient() {
   const [scrolled, setScrolled] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const pathname = usePathname();
+  const yabanci = /^\/(en|fr)(\/|$)/.test(pathname);
+  const enHref = pathname.replace(/^\/products\//, "/en/products/").replace(/^\/koleksiyon\//, "/en/collections/");
+  const toEn = enHref === pathname ? "/en" : enHref;
+  const trHref = pathname.replace(/^\/en\/products\//, "/products/").replace(/^\/en\/collections\//, "/koleksiyon/");
+  const toTr = trHref === pathname ? "/" : trHref;
 
   useEffect(() => {
     // Başlık küçülünce (~80px) sayfa kayıyor; tek eşik (40px) bu yüzden sürekli aç-kapa yapıp
@@ -33,13 +38,16 @@ export default function NavbarClient() {
   return (
     <header className={`bg-white transition-shadow ${scrolled ? "shadow-[0_2px_12px_rgba(0,0,0,0.06)]" : ""}`}>
       <div
-        className={`mx-auto grid max-w-[1500px] grid-cols-[1fr_auto_1fr] items-center px-4 transition-all duration-300 md:px-6 ${
+        className={`mx-auto grid max-w-[1500px] grid-cols-[1fr_auto_1fr] items-center px-2 sm:px-4 transition-all duration-300 md:px-6 ${
           scrolled ? "py-2" : "py-3 md:py-5"
         }`}
       >
         {/* Sol: mobil menü / sosyal */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1.5 sm:gap-3">
           <MobileNav />
+          <Link href={yabanci ? toTr : toEn} hrefLang={yabanci ? "tr" : "en"} aria-label={yabanci ? "Türkçe" : "English"} className="shrink-0 rounded-full border border-stone-400 px-2 py-1 text-[12px] font-semibold text-stone-800 md:hidden">
+            {yabanci ? "TR" : "EN"}
+          </Link>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hidden md:block">
             <svg width="26" height="26" viewBox="0 0 24 24">
               <defs>
@@ -74,7 +82,7 @@ export default function NavbarClient() {
             className={`text-[#b8902e] transition-all duration-300 ${scrolled ? "h-0 w-0 md:h-0" : "h-10 w-10 md:h-14 md:w-14"}`}
           />
           <span
-            className="mt-1 text-[15px] uppercase tracking-[0.2em] text-[#7a5c17] md:mr-[-0.32em] md:text-[26px] md:tracking-[0.32em]"
+            className="mt-1 text-[13px] uppercase tracking-[0.1em] sm:text-[15px] sm:tracking-[0.2em] text-[#7a5c17] md:mr-[-0.32em] md:text-[26px] md:tracking-[0.32em]"
             style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}
           >
             Obrnhomen
@@ -82,7 +90,11 @@ export default function NavbarClient() {
         </Link>
 
         {/* Sağ: arama, hesap, sepet */}
-        <div className="flex items-center justify-end gap-3 md:gap-5">
+        <div className="flex items-center justify-end gap-1.5 sm:gap-3 md:gap-5">
+          <div className="hidden shrink-0 overflow-hidden rounded-full border md:flex md:border border-stone-300 text-[12px] font-semibold" aria-label="Language">
+            <Link href={yabanci ? toTr : pathname} hrefLang="tr" className={`px-2 py-1 ${yabanci ? "text-stone-600 hover:bg-stone-100" : "bg-stone-900 text-white"}`}>TR</Link>
+            <Link href={yabanci ? pathname : toEn} hrefLang="en" className={`px-2 py-1 ${yabanci ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`}>EN</Link>
+          </div>
           <SearchBar />
           <FontSizeToggle />
           <AuthButton />
@@ -91,7 +103,16 @@ export default function NavbarClient() {
       </div>
 
       {/* Kategori menüsü — gruplar; çok kategorili grup üzerine gelince/tıklayınca açılır */}
-      <nav className="relative hidden border-y border-stone-200 bg-[#f1efea] md:block" onMouseLeave={() => setOpenGroup(null)}>
+      {yabanci && (
+        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 border-y border-stone-200 bg-[#f1efea] px-4 py-2.5 text-[14px] text-stone-800">
+          <Link href="/en" className="hover:text-[#b8902e]">Home</Link>
+          <Link href="/en/wholesale" className="hover:text-[#b8902e]">Wholesale</Link>
+          <Link href="/en#catalogue" className="font-semibold text-[#8a6a1c] hover:underline">Get the catalogue</Link>
+          <Link href="/fr" className="hover:text-[#b8902e]">Français</Link>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#b8902e]">WhatsApp</a>
+        </nav>
+      )}
+      {!yabanci && <nav className="relative hidden border-y border-stone-200 bg-[#f1efea] md:block" onMouseLeave={() => setOpenGroup(null)}>
         <ul className="mx-auto flex max-w-[1500px] items-center justify-center gap-x-6 px-6 lg:gap-x-8">
           <li>
             <Link href="/koleksiyon" className={`${navItem} ${pathname === "/koleksiyon" ? "text-[#b8902e]" : "text-stone-800"}`}>
@@ -165,7 +186,7 @@ export default function NavbarClient() {
             </Link>
           </li>
         </ul>
-      </nav>
+      </nav>}
     </header>
   );
 }

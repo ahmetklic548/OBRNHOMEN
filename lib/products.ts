@@ -1,4 +1,5 @@
 import productsData from "@/data/products.json";
+import priceMarkup from "@/data/price-markup.json";
 import { HIDDEN_SLUGS, COVER_IMAGE_INDEX, TEXT_FIXES, PRICE_OVERRIDES } from "@/lib/productCuration";
 import { CATEGORIES } from "@/lib/categories";
 import { HEDIYE_POSETI } from "@/lib/hediyePoseti";
@@ -44,11 +45,18 @@ function withTextFix(p: Product): Product {
 
 /** Tüm ürünler — ürün sayfaları gizli ürünlerde de açılsın diye */
 function withPriceFix(p: Product): Product {
-  const price = p.sku ? PRICE_OVERRIDES[p.sku] : undefined;
+  // Elle belirlenen fiyat önce; yoksa "Trendyol + %5" listesi (data/price-markup.json, 2026-12-07)
+  const price = p.sku ? PRICE_OVERRIDES[p.sku] ?? (priceMarkup as Record<string, number>)[p.sku] : undefined;
   return price ? { ...p, price } : p;
 }
 
-const allProducts = [...(productsData as Product[]), HEDIYE_POSETI].map(withCover).map(withTextFix).map(withPriceFix);
+/** Trendyol'dan gelen bozuk özellik satırları (resim linki, "Menşei: XL", "T08") gösterilmez */
+const BOZUK_OZELLIK = /https?:\/\/|^Menşei: (XS|S|M|L|XL|XXL|\d+)$|^T\d+$/;
+function withCleanFeatures(p: Product): Product {
+  return { ...p, features: p.features.filter((f) => !BOZUK_OZELLIK.test(f.trim())) };
+}
+
+const allProducts = [...(productsData as Product[]), HEDIYE_POSETI].map(withCleanFeatures).map(withCover).map(withTextFix).map(withPriceFix);
 /** Vitrinde görünenler — listeler, arama, sitemap, feed */
 const products = allProducts.filter((p) => !HIDDEN_SLUGS.has(p.slug));
 

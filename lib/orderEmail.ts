@@ -29,6 +29,7 @@ export interface OrderEmailData {
   total: number;
   giftWrap?: boolean;
   giftNote?: string;
+  isimNotu?: string;
   /** Kartlı ödemede PayTR tutarı ile sitenin hesabı uyuşmadıysa false */
   tutarUyumlu?: boolean | null;
 }
@@ -101,6 +102,7 @@ function magazaMaili(o: OrderEmailData) {
         ${validEmail(o.email) ? `E-posta: ${esc(o.email)}<br>` : ""}
         Adres: ${esc(o.address)}</p>
       ${o.giftWrap ? `<p>🎁 <b>Hediye paketi yapılsın</b>${o.giftNote ? `<br>Not: ${esc(o.giftNote)}` : ""}</p>` : ""}
+      ${o.isimNotu ? `<p>✍️ <b>Yazılacak isim:</b> ${esc(o.isimNotu)}</p>` : ""}
       ${o.ortak ? `<p>🤝 Ortak: <b>${esc(o.ortak.ad)}</b> — komisyon ${tl(o.ortak.komisyonTutari)}</p>` : ""}
       <p style="margin-top:20px"><a href="${SITE}/admin/siparisler" style="background:#111;color:#fff;padding:10px 16px;text-decoration:none">Admin'de aç</a></p>
     `),

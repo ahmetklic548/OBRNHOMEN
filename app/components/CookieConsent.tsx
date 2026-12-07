@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import MetaPixel from "@/app/components/MetaPixel";
 import { CONSENT_EVENT, CONSENT_KEY, type ConsentValue } from "@/lib/legal";
@@ -30,6 +31,7 @@ export function saveConsent(v: ConsentValue | null) {
  * Reddedilirse sonradan izin geri alınınca sayfa yenilenir (yüklenmiş script kaldırılamaz).
  */
 export default function CookieConsent() {
+  const en = /^\/(en|fr)(\/|$)/.test(usePathname());
   const [consent, setConsent] = useState<ConsentValue | null | undefined>(undefined);
 
   useEffect(() => {
@@ -62,12 +64,12 @@ export default function CookieConsent() {
         <div
           role="dialog"
           aria-live="polite"
-          aria-label="Çerez tercihi"
+          aria-label={en ? "Cookie preference" : "Çerez tercihi"}
           className="print-hidden fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-2xl rounded-xl border border-stone-200 bg-white p-4 shadow-xl sm:p-5"
         >
           <p className="text-[14px] leading-relaxed text-stone-700">
-            Sitemizi geliştirmek ve reklamlarımızı ölçmek için çerez kullanıyoruz. Sepet ve giriş gibi zorunlu çerezler her zaman açıktır.{" "}
-            <Link href="/gizlilik" className="underline underline-offset-2">Ayrıntılar</Link>
+            {en ? "We use cookies to improve our site and measure our ads. Essential cookies for the cart and sign-in are always on." : "Sitemizi geliştirmek ve reklamlarımızı ölçmek için çerez kullanıyoruz. Sepet ve giriş gibi zorunlu çerezler her zaman açıktır."}{" "}
+            <Link href="/gizlilik" className="underline underline-offset-2">{en ? "Details" : "Ayrıntılar"}</Link>
           </p>
           <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-end">
             <button
@@ -75,14 +77,14 @@ export default function CookieConsent() {
               onClick={() => saveConsent("zorunlu")}
               className="rounded-md border border-stone-300 px-4 py-2.5 text-[14px] font-medium text-stone-800 hover:bg-stone-50"
             >
-              Sadece zorunlu
+              {en ? "Essential only" : "Sadece zorunlu"}
             </button>
             <button
               type="button"
               onClick={() => saveConsent("hepsi")}
               className="rounded-md bg-black px-4 py-2.5 text-[14px] font-semibold text-white hover:opacity-85"
             >
-              Kabul et
+              {en ? "Accept" : "Kabul et"}
             </button>
           </div>
         </div>

@@ -17,7 +17,7 @@ function Stars({ rating }: { rating: number }) {
  * Gerçek yorumlar (data/reviews.json): Trendyol'daki aynı ürünün yorumları + siteden gelen doğrulanmış alıcı yorumları.
  * Tarayıcıda kendiliğinden yorum yazma yok — yorum bağlantısı teslimattan sonra sipariş sahibine e-postayla gider (/yorum).
  */
-export default function ProductReviews({ slug, name }: { slug: string; name?: string }) {
+export default function ProductReviews({ slug, name, trendyolUrl }: { slug: string; name?: string; trendyolUrl?: string }) {
   const reviews = getReviews(slug);
   const sum = reviewSummary(reviews);
 
@@ -37,7 +37,7 @@ export default function ProductReviews({ slug, name }: { slug: string; name?: st
           <p className="text-sm leading-relaxed" style={{ color: "#555" }}>
             Bu ürünün yorumları sitemize yeni taşınıyor. Aynı ürünü Trendyol mağazamızda binlerce siparişin ardından
             gelen müşteri değerlendirmeleriyle görebilirsiniz:{" "}
-            <a href={TRENDYOL_STORE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#9a7a2c" }}>
+            <a href={trendyolUrl || TRENDYOL_STORE_URL} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2" style={{ color: "#9a7a2c" }}>
               Trendyol&apos;daki yorumları gör →
             </a>
           </p>

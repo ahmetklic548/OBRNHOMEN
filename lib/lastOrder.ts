@@ -15,6 +15,7 @@ export interface LastOrder {
   customer: { name: string; phone: string; address: string };
   giftWrap: boolean;
   giftNote: string;
+  isimNotu?: string;
   createdAt: number;
 }
 
@@ -55,6 +56,7 @@ export function confirmMessage(o: LastOrder): string {
     `Adres: ${o.customer.address}`,
     o.giftWrap ? "🎁 Hediye paketi yapılsın" : null,
     o.giftNote ? `Hediye notu: ${o.giftNote}` : null,
+    o.isimNotu ? `Yazılacak isim: ${o.isimNotu}` : null,
   ].filter((l) => l !== null).join("\n");
 }
 

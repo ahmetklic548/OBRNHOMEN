@@ -41,6 +41,10 @@ export default function CheckoutPage() {
   const [payMethod, setPayMethod] = useState<"kart" | "kapida">("kart");
   const [giftWrap, setGiftWrap] = useState(false);
   const [giftNote, setGiftNote] = useState("");
+  const [isimNotu, setIsimNotu] = useState("");
+  const [isimsiz, setIsimsiz] = useState(false);
+  /** İsme özel / isimli ürün varsa isim alanı zorunlu */
+  const isimliUrunler = items.filter((i) => /isme özel|isimli/.test(i.name.toLocaleLowerCase("tr-TR").replace(/ısim/g, "isim")));
   const [sending, setSending] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [triedNoConsent, setTriedNoConsent] = useState(false);
@@ -129,7 +133,7 @@ export default function CheckoutPage() {
       lines: o.lines ?? items.map(i => ({ name: i.name, sku: i.code, qty: i.qty, price: unitPriceFor(i.price, i.qty, i.slug), pack: i.packQty })),
       shipping: o.shipping, codFee: o.codFee, discountAmount: o.discountAmount, total: o.total,
       customer: { name: form.name, phone: form.phone, address: form.address },
-      giftWrap, giftNote: giftNote.trim(), createdAt: Date.now(),
+      giftWrap, giftNote: giftNote.trim(), isimNotu: isimliUrunler.length ? (isimsiz ? "İsim istenmiyor" : isimNotu.trim()) : "", createdAt: Date.now(),
     });
   };
 
@@ -144,6 +148,7 @@ export default function CheckoutPage() {
       ...form,
       giftWrap,
       giftNote: giftNote.trim(),
+      isimNotu: isimliUrunler.length ? (isimsiz ? "İsim istenmiyor" : isimNotu.trim()) : "",
     };
     try {
       if (payMethod === "kapida") {
@@ -307,6 +312,30 @@ export default function CheckoutPage() {
                   style={{ borderColor: "#d6d3d1", color: "#0a0a0a" }}
                 />
               </div>
+
+              {isimliUrunler.length > 0 && (
+                <div>
+                  <label htmlFor="f-isim" className="mb-2 block text-[15px] font-medium text-stone-800">Ürüne yazılacak isim(ler) {isimsiz ? "" : "*"}</label>
+                  <label className="mb-2 flex cursor-pointer items-center gap-2 text-[15px] text-stone-800">
+                    <input type="checkbox" checked={isimsiz} onChange={e => setIsimsiz(e.target.checked)} className="h-5 w-5 accent-[#9a7a2c]" />
+                    İsim yazılmasını istemiyorum
+                  </label>
+                  <textarea
+                    id="f-isim"
+                    required={!isimsiz}
+                    disabled={isimsiz}
+                    rows={2}
+                    maxLength={600}
+                    value={isimNotu}
+                    onChange={e => setIsimNotu(e.target.value)}
+                    placeholder="Örn: Ayşe & Mehmet — 12.06.2027"
+                    className="w-full rounded-md border border-stone-300 bg-white px-3 py-2.5 text-[16px] focus:outline-none focus:border-black disabled:bg-stone-100 disabled:text-stone-400"
+                  />
+                  <p className="mt-1 text-[13px] text-stone-500">
+                    İsme özel ürün: {isimliUrunler.map(i => i.name).join(", ")}. Yazımı kontrol edin; isme özel hazırlanan ürün üretime alındıktan sonra iade edilemez.
+                  </p>
+                </div>
+              )}
 
               {/* Hediye paketi seçeneği ŞİMDİLİK KAPALI (2026-11-16) — geri açmak için false → true */}
               {false && <fieldset className="rounded-lg border border-stone-200 bg-white p-4">

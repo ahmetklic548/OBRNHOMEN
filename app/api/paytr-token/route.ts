@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
   let kuponAyrildi: { email: string; phone: string } | null = null;
   try {
     const body = await req.json();
-    const { name, email, phone, address, giftWrap, giftNote } = readCustomer(body);
+    const { name, email, phone, address, giftWrap, giftNote, isimNotu } = readCustomer(body);
 
     /* Fiyatlar sunucuda ürün verisinden (lib/order.ts) — istemci fiyatına güvenilmez */
     /* Admin ödeme testi (/admin/odeme-testi): sadece admin oturumuyla 1 ₺, kargosuz */
@@ -132,7 +132,7 @@ export async function POST(req: NextRequest) {
     // Bildirim (notify) webhook'u PayTR'den telefon/isim bilgisi almıyor,
     // bu yüzden SMS gönderebilmek için burada saklıyoruz.
     await setDocRest(`siparisTakip/${merchant_oid}`, {
-      name, phone, email, address, items, total, coupon, ortak, giftWrap, giftNote, paymentMethod: "kart", createdAt: Date.now(),
+      name, phone, email, address, items, total, coupon, ortak, giftWrap, giftNote, isimNotu, paymentMethod: "kart", createdAt: Date.now(),
     });
 
     return NextResponse.json({ token: data.token, merchant_oid, total });

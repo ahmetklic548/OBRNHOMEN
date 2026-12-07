@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getAllProducts, getAllCategories } from "@/lib/products";
-import { salePrice, WHOLESALE_MIN_TOTAL } from "@/lib/pricing";
+import { salePrice, WHOLESALE_MIN_TOTAL, WHOLESALE_TIERS } from "@/lib/pricing";
 import ToptanClient, { type ToptanProduct } from "./ToptanClient";
 
 export const metadata: Metadata = {
@@ -43,12 +43,12 @@ export default function ToptanPage() {
         <h2 className="text-xl font-semibold text-stone-900">Toptan alımda sık sorulanlar</h2>
         <dl className="mt-4 grid gap-4 text-[14px] leading-relaxed text-stone-600 md:grid-cols-2">
           <div><dt className="font-semibold text-stone-900">Minimum sipariş</dt><dd>Liste tutarı en az {WHOLESALE_MIN_TOTAL.toLocaleString("tr-TR")} ₺. Karışık ürün seçebilirsiniz.</dd></div>
-          <div><dt className="font-semibold text-stone-900">Toplu alım indirimi</dt><dd>10 ve üzeri pakette %5, 50 ve üzeri pakette %15 kademeli indirim. Net fiyat, listeniz WhatsApp&apos;a ulaştığında size yazılı verilir.</dd></div>
+          <div><dt className="font-semibold text-stone-900">Toplu alım indirimi</dt><dd>Aynı üründen alınan pakete göre kademeli indirim: {WHOLESALE_TIERS.map((t) => `${t.min}+ paket %${t.pct}`).join(", ")}. Net fiyat, listeniz WhatsApp&apos;a ulaştığında size yazılı verilir.</dd></div>
           <div><dt className="font-semibold text-stone-900">Numune</dt><dd>Karar vermeden önce ürün görmek isterseniz WhatsApp&apos;tan yazın; Eminönü mağazamızda ürünleri yerinde görebilirsiniz.</dd></div>
           <div><dt className="font-semibold text-stone-900">İsme özel / logolu baskı</dt><dd>Hediyelik set, kutu ve poşetlerde isim veya logo baskısı ile özel paketleme yapılır. İsim listesini ya da logonuzu WhatsApp'tan gönderin; adet, hazırlık süresi ve fiyat teklifte yazılı netleşir. İsme özel hazırlanan ürünler üretime alındıktan sonra iade edilemez.</dd></div>
           <div><dt className="font-semibold text-stone-900">Ödeme, fatura ve vade</dt><dd>Ödeme yöntemi, fatura ve vade koşulları teklifle birlikte yazılı olarak netleştirilir.</dd></div>
-          <div><dt className="font-semibold text-stone-900">Teslimat</dt><dd>Toptan siparişler İstanbul içinde sizin belirttiğiniz adrese veya kargo firmasına teslim edilir. Sonrasındaki kargo, vergi ve gümrük süreci alıcıya aittir.</dd></div>
-          <div><dt className="font-semibold text-stone-900">Yurt dışı</dt><dd>English and French pages are available. Write to us on WhatsApp for export quotes; goods are handed over in Istanbul.</dd></div>
+          <div><dt className="font-semibold text-stone-900">Teslimat</dt><dd>Türkiye içindeki toptan siparişlerde kargo bize aittir; ürünler belirttiğiniz adrese gönderilir.</dd></div>
+          <div><dt className="font-semibold text-stone-900">Yurt dışı</dt><dd>English and French pages are available. Write to us on WhatsApp for export quotes; goods are usually handed to your forwarder in Istanbul, and shipping abroad can be arranged on request.</dd></div>
         </dl>
       </section>
     </>

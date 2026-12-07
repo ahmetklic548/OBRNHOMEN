@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { EN_CATEGORIES } from "@/lib/en";
+import { CATEGORIES } from "@/lib/categories";
 import { motion, AnimatePresence } from "framer-motion";
 import { UTILITY_LINKS } from "@/lib/storeNav";
 import { NAV_GROUPS } from "@/lib/categories";
@@ -10,10 +13,17 @@ export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const [group, setGroup] = useState<string | null>(null);
   const close = () => { setOpen(false); setGroup(null); };
+  const pathname = usePathname();
+  const yabanci = pathname === "/en" || pathname === "/fr" || pathname.startsWith("/en/") || pathname.startsWith("/fr/");
+  const enLinks: [string, string][] = [
+    ["/en", "Home"], ["/en#catalogue", "Get the catalogue"], ["/en/wholesale", "How wholesale works"],
+    ...CATEGORIES.filter((c) => EN_CATEGORIES[c.slug]).map((c): [string, string] => [`/en/collections/${c.slug}`, EN_CATEGORIES[c.slug].name]),
+    ["/fr", "Français"], ["/", "Türkçe"],
+  ];
 
   return (
     <>
-      <button onClick={() => setOpen(true)} className="flex flex-col gap-[6px] p-2 md:hidden" aria-label="Kategoriler menüsü">
+      <button onClick={() => setOpen(true)} className="flex flex-col gap-[6px] p-2 md:hidden" aria-label={yabanci ? "Menu" : "Kategoriler menüsü"}>
         <span className="block h-[2.5px] w-7 rounded bg-stone-900" />
         <span className="block h-[2.5px] w-7 rounded bg-stone-900" />
         <span className="block h-[2.5px] w-7 rounded bg-stone-900" />
@@ -37,11 +47,17 @@ export default function MobileNav() {
               transition={{ duration: 0.25, ease: "easeOut" }}
             >
               <div className="flex items-center justify-between border-b border-stone-200 px-5 py-4">
-                <span className="text-sm uppercase tracking-[0.3em] text-[#7a5c17]">Menü</span>
-                <button onClick={close} aria-label="Kapat" className="text-2xl leading-none text-stone-500">
+                <span className="text-sm uppercase tracking-[0.3em] text-[#7a5c17]">{yabanci ? "Menu" : "Menü"}</span>
+                <button onClick={close} aria-label={yabanci ? "Close" : "Kapat"} className="text-2xl leading-none text-stone-500">
                   ×
                 </button>
               </div>
+              {yabanci && enLinks.map(([href, label]) => (
+                <Link key={href} href={href} onClick={close} className="flex items-center justify-between border-b border-stone-100 px-5 py-3.5 text-[15px] text-stone-800">
+                  {label} <span className="text-stone-400">›</span>
+                </Link>
+              ))}
+              {!yabanci && <>
               <Link href="/koleksiyon" onClick={close} className="flex items-center justify-between border-b border-stone-100 px-5 py-4 text-[15px] text-stone-800">
                 Tüm Ürünler <span className="text-stone-400">›</span>
               </Link>
@@ -82,6 +98,7 @@ export default function MobileNav() {
                   </Link>
                 ))}
               </div>
+              </>}
             </motion.aside>
           </>
         )}

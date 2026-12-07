@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { getAllSlugs, getProductBySlug, getProductsByCategory } from "@/lib/products";
 import StackedImages from "@/app/components/StackedImages";
 import ProductInfo from "@/app/components/ProductInfo";
+import productInfo from "@/data/product-info.json";
+import { TEXT_FIXES } from "@/lib/productCuration";
 import RecentlyViewed from "@/app/components/RecentlyViewed";
 import ProductReviews from "@/app/components/ProductReviews";
 import { salePrice } from "@/lib/pricing";
@@ -64,6 +66,10 @@ export default async function ProductPage({
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) notFound();
+
+  const ek = (productInfo as Record<string, { d: string; u: string }>)[product.slug];
+  const fix = product.sku ? TEXT_FIXES[product.sku] : undefined;
+  const aciklama = ek?.d ? (fix ? fix(ek.d) : ek.d) : undefined;
 
   const related = getProductsByCategory(product.category)
     .filter(p => p.slug !== product.slug && p.inStock && p.images[0])
@@ -128,13 +134,13 @@ export default async function ProductPage({
             <StackedImages images={product.images} name={product.name} />
           </div>
           <div className="lg:sticky lg:top-24">
-            <ProductInfo product={product} />
+            <ProductInfo product={product} aciklama={aciklama} />
           </div>
         </div>
       </div>
 
       {/* Ürün yorumları */}
-      <ProductReviews slug={product.slug} name={product.name} />
+      <ProductReviews slug={product.slug} name={product.name} trendyolUrl={ek?.u} />
 
       {/* Recently viewed */}
       <RecentlyViewed currentSlug={product.slug} />

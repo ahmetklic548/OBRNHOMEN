@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
       {
         try {
           const takipPath = `siparisTakip/${merchant_oid}`;
-          const info = (await getDocRest(takipPath)) as { name?: string; phone?: string; email?: string; address?: string; items?: unknown; total?: number; coupon?: string | null; ortak?: unknown; giftWrap?: boolean; giftNote?: string } | null;
+          const info = (await getDocRest(takipPath)) as { name?: string; phone?: string; email?: string; address?: string; items?: unknown; total?: number; coupon?: string | null; ortak?: unknown; giftWrap?: boolean; giftNote?: string; isimNotu?: string } | null;
 
           // Tutar kontrolü: sitenin hesapladığı (toptan kademe + kupon + kargo) tutar ile
           // PayTR'nin tahsil ettiği sipariş tutarı. payment_amount taksit farkı içermez;
@@ -82,6 +82,7 @@ export async function POST(req: NextRequest) {
               ortak: info?.ortak ?? null,
               giftWrap: info?.giftWrap ?? false,
               giftNote: info?.giftNote ?? "",
+              isimNotu: info?.isimNotu ?? "",
               paymentMethod: "kart",
               status: "success",
               paidAt: Date.now(),
@@ -112,6 +113,7 @@ export async function POST(req: NextRequest) {
               total: paid,
               giftWrap: info.giftWrap,
               giftNote: info.giftNote,
+              isimNotu: info.isimNotu,
               tutarUyumlu,
             });
           } else {

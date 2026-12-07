@@ -21,16 +21,16 @@ export const metadata: Metadata = {
 const ADIMLAR = [
   ["Get the catalogues", "Fill in the form — our 2027 catalogue with export prices arrives in your inbox."],
   ["Send codes & quantities", "e.g. A-01 x 5, C-02 x 20 on WhatsApp or e-mail. Mixed orders welcome."],
-  ["Receive your proforma", "Prices in USD or EUR within 24 hours. Goods are handed over in Istanbul."],
+  ["Receive your proforma", "Prices in USD or EUR within 24 hours."],
   ["50% deposit", "We start preparing your order as soon as the deposit arrives."],
-  ["Photos, balance, handover", "You see photos/videos of your goods, pay the balance, and we hand them over in Istanbul to your cargo company or address."],
+  ["Photos, balance, handover", "You see photos/videos of your goods, pay the balance, and we hand them to your forwarder in Istanbul, or ship them abroad if you ask us to."],
 ];
 
 const SSS: [string, string][] = [
   ["Is there a minimum order?", "Mixed orders are welcome with flexible minimums, so a small trial order is welcome."],
-  ["Do you send samples?", "We don't send free samples — instead, start with a small trial order. It works exactly like a normal order."],
+  ["Do you send samples?", "No, we don't send samples, either free or paid single pieces. We can share photos and videos of the products on WhatsApp."],
   ["Which currencies and payment methods?", "We quote in USD or EUR. Payment is by international bank transfer: 50% deposit, balance before shipment."],
-  ["How do you ship?", "Door-to-door express courier, priced by the weight of your order — or we hand the goods to your own forwarder in Istanbul (EXW). Import duties and VAT in your country are paid by the buyer."],
+  ["How do you ship?", "We usually hand the goods to your forwarder in Istanbul (EXW). On request we can also arrange shipping abroad, quoted separately. Import duties and taxes in your country are paid by the buyer."],
   ["Can you print our logo or names?", "Yes. Name or logo printing and private-label packaging are available for gift sets, boxes and bags."],
   ["Can I choose colours?", "Colours are usually mixed. If you need specific colours, tell us and we will check availability."],
   ["How long does preparation take?", "Ready stock ships within a few days; larger or personalised orders take longer. We confirm the date on your proforma."],

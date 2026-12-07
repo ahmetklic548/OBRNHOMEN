@@ -9,6 +9,9 @@ import CallButton from "@/app/components/CallButton";
 import { BIG_TEXT_PREPAINT } from "@/lib/bigText";
 import NavbarClient from "@/app/components/NavbarClient";
 import LiveChatWidget from "@/app/components/LiveChatWidget";
+import TurkceOnly from "./components/TurkceOnly";
+import YabanciOnly from "./components/YabanciOnly";
+import EnFooter from "./components/EnFooter";
 import NewsletterPopup from "@/app/components/NewsletterPopup";
 import ScrollToTop from "@/app/components/ScrollToTop";
 import RefCapture from "@/app/components/RefCapture";
@@ -67,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <AuthProvider>
 
             {/* Duyuru şeridi */}
+            <TurkceOnly>
             <div className="site-chrome print-hidden bg-gradient-to-r from-[#e9d48f] via-[#f3e3a6] to-[#e9d48f] text-[#3b2c08]">
               <div className="mx-auto flex max-w-[1500px] items-center justify-center gap-6 px-4 py-2 text-[13px] md:justify-between md:px-6">
                 {/* İki ayrı mesaj: kargo tüm siparişler için, toptan ayrı bölüm */}
@@ -90,6 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </nav>
               </div>
             </div>
+            </TurkceOnly>
 
             <div className="site-chrome sticky top-0 z-40">
               <NavbarClient />
@@ -97,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
             <main className="flex-1">{children}</main>
 
+            <TurkceOnly>
             <footer className="site-chrome border-t border-stone-200 bg-[#f6f4ef] text-stone-700">
               <div className="mx-auto grid max-w-[1500px] gap-10 px-4 py-14 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
                 <div>
@@ -164,12 +170,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
               </div>
             </footer>
+            </TurkceOnly>
+            <YabanciOnly><EnFooter /></YabanciOnly>
 
             <div className="site-widgets print-hidden">
-              <LiveChatWidget />
+              <TurkceOnly><LiveChatWidget /></TurkceOnly>
               <ScrollToTop />
             </div>
-            <NewsletterPopup />
+            <TurkceOnly><NewsletterPopup /></TurkceOnly>
             <RefCapture />
           </AuthProvider>
           </WholesaleListProvider>

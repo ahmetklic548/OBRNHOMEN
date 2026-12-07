@@ -82,7 +82,7 @@ function Accordion({ title, children }: { title: string; children: React.ReactNo
 }
 
 /* ── Main component ───────────────────────────────────────── */
-export default function ProductInfo({ product }: { product: Product }) {
+export default function ProductInfo({ product, aciklama }: { product: Product; aciklama?: string }) {
   const { add } = useCart();
   const router   = useRouter();
   const [added, setAdded] = useState(false);
@@ -171,7 +171,7 @@ export default function ProductInfo({ product }: { product: Product }) {
           {salePrice(product.price, product.slug).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺
         </p>
         <p className="mt-2 text-[13px] text-stone-500">
-          KDV dahil{product.quantity && product.quantity > 1 ? ` · paket fiyatı (${product.quantity} adet)` : ""} · 2.000 ₺ üzeri kargo bedava
+          KDV dahil{product.quantity && product.quantity > 1 ? ` · paket fiyatı (${product.quantity} adet)` : ""} · Kargo 200 ₺, 2.000 ₺ ve üzeri bedava
         </p>
         {product.quantity && product.quantity > 1 && (
           <p className="mt-1 text-[14px] font-medium text-stone-700">
@@ -199,7 +199,7 @@ export default function ProductInfo({ product }: { product: Product }) {
       </p>
 
       {/* Açıklama */}
-      {product.metaDescription && (
+      {!aciklama && product.metaDescription && (
         <p className="mb-6 text-[15px] leading-relaxed text-stone-600">{product.metaDescription}</p>
       )}
 
@@ -304,6 +304,12 @@ export default function ProductInfo({ product }: { product: Product }) {
 
       {/* Accordions */}
       <div>
+        {aciklama && (
+          <Accordion title="Ürün Açıklaması">
+            <p className="whitespace-pre-line">{aciklama.replace(/^\s*[Üü]rün [Aa]çıklaması:?\s*/, "")}</p>
+          </Accordion>
+        )}
+
         {product.features.length > 0 && (
           <Accordion title="Ürün Detayları">
             <ul className="space-y-2">

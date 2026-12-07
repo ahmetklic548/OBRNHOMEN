@@ -80,5 +80,6 @@ export function readCustomer(body: Record<string, unknown>) {
     address: str(body.address, 600),
     giftWrap: body.giftWrap === true,
     giftNote: str(body.giftNote, 300),
+    isimNotu: str(body.isimNotu, 600),
   };
 }
