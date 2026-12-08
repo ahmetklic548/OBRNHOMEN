@@ -25,7 +25,7 @@ export default async function EnCollectionPage({ params }: { params: Promise<{ s
     <div lang="en" className="mx-auto max-w-6xl px-6 py-8">
       <nav className="mb-3 text-[13px] text-stone-500"><Link href="/en" className="hover:text-black">Home</Link> › {en.name}</nav>
       <h1 className="text-3xl text-stone-900" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>{en.name}</h1>
-      <p className="mt-2 text-[15px] text-stone-600">{en.text} {items.length} products. <Link href="/en#catalogue" className="underline">Get the catalogue with export prices</Link>.</p>
+      <p className="mt-2 text-[15px] text-stone-600">{en.text} {items.length} products. <Link href="/en#catalogue" className="underline">Get the catalogue</Link>.</p>
       <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         {items.map((p) => (
           <Link key={p.slug} href={`/en/products/${p.slug}`} className="overflow-hidden rounded-xl border border-stone-200 bg-white hover:border-stone-900">

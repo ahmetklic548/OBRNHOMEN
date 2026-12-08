@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, PHONE_HREF } from "@/lib/storeNav";
 
 /**
  * Yurt dışı toptan katalog talebi (/en/wholesale, /fr/grossiste):
- * 1) alıcıya seçtiği dilde 2027 katalog PDF'i (fiyatlı, ~8 MB, sıkıştırılmış) e-posta eki olarak gider (PDF'ler herkese açık değil: data/katalog),
+ * 1) alıcıya seçtiği dilde 2027 katalog PDF'i (fiyatsız, ~13 MB, sıkıştırılmış) e-posta eki olarak gider (PDF'ler herkese açık değil: data/katalog),
  * 2) mağazaya (merhaba@ → Gmail) "yeni yurt dışı müşteri" bildirimi gider.
  */
 
@@ -26,7 +26,7 @@ const METIN = {
   en: {
     subject: "Your OBRNHOMEN wholesale catalogue",
     body: (ad: string) => `<p>Hello ${ad},</p>
-<p>Thank you for your interest in OBRNHOMEN. Our 2027 wholesale catalogue is attached: prayer mats, tasbih, Qurans, Hajj &amp; Umrah and Ramadan gift sets, ihram, attar and more, with product codes, photos and export prices in USD and EUR (ex-works Istanbul).</p>
+<p>Thank you for your interest in OBRNHOMEN. Our 2027 wholesale catalogue is attached: prayer mats, tasbih, Qurans, Hajj &amp; Umrah and Ramadan gift sets, ihram, attar and more, with product codes and photos. For prices, just send us the codes you are interested in.</p>
 <p><b>How to order:</b> send us the product codes and quantities (e.g. A-01 x 5, C-02 x 20) and we reply with a quotation within 24 hours. Mixed orders are welcome, with flexible minimums.</p>
 <p>Fastest reply on WhatsApp: <a href="${WA}">${WA.replace("https://", "")}</a></p>
 <p>Best regards,<br>OBRNHOMEN – Istanbul<br><a href="https://www.obrnhomen.com/en">www.obrnhomen.com/en</a></p>`,
@@ -34,7 +34,7 @@ const METIN = {
   fr: {
     subject: "Votre catalogue grossiste OBRNHOMEN",
     body: (ad: string) => `<p>Bonjour ${ad},</p>
-<p>Merci pour votre intérêt pour OBRNHOMEN. Vous trouverez notre catalogue grossiste 2027 en pièce jointe : tapis de prière, tasbihs, Corans, coffrets cadeaux Hajj, Omra et Ramadan, ihram, parfums et plus, avec codes produits, photos et prix export en USD et EUR (départ Istanbul).</p>
+<p>Merci pour votre intérêt pour OBRNHOMEN. Vous trouverez notre catalogue grossiste 2027 en pièce jointe : tapis de prière, tasbihs, Corans, coffrets cadeaux Hajj, Omra et Ramadan, ihram, parfums et plus, avec codes produits et photos. Pour les prix, envoyez-nous simplement les codes qui vous intéressent.</p>
 <p><b>Pour commander :</b> envoyez-nous les codes produits et les quantités (ex. A-01 x 5, C-02 x 20) et nous vous répondons avec un devis sous 24 heures. Les commandes mixtes sont les bienvenues, avec des minimums flexibles.</p>
 <p>Réponse la plus rapide sur WhatsApp : <a href="${WA}">${WA.replace("https://", "")}</a></p>
 <p>Cordialement,<br>OBRNHOMEN – Istanbul<br><a href="https://www.obrnhomen.com/fr">www.obrnhomen.com/fr</a></p>`,

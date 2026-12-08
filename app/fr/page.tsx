@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 const ADIMLAR = [
-  ["Recevez les catalogues", "Remplissez le formulaire — notre catalogue 2027 avec prix export arrive dans votre boîte mail."],
+  ["Recevez les catalogues", "Remplissez le formulaire — notre catalogue 2027 arrive dans votre boîte mail."],
   ["Envoyez codes et quantités", "ex. A-01 x 5, C-02 x 20 sur WhatsApp ou par e-mail. Commandes mixtes bienvenues."],
   ["Recevez votre proforma", "Prix en EUR ou USD sous 24 heures."],
   ["Acompte de 50 %", "Nous préparons votre commande dès réception de l'acompte."],
@@ -100,7 +100,7 @@ export default function FrenchPage() {
       <section id="catalogue" className="border-y border-stone-200 bg-white px-6 py-12">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl text-stone-900" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>Recevez nos catalogues grossiste</h2>
-          <p className="mb-6 mt-2 text-[15px] text-stone-600">Notre catalogue PDF 2027 en français avec <b>prix export</b>, envoyé à votre e-mail en une minute. <Link href="/en/wholesale#catalogue" className="underline">English version</Link></p>
+          <p className="mb-6 mt-2 text-[15px] text-stone-600">Notre catalogue PDF 2027 en français envoyé à votre e-mail en une minute. <b>Prix sur demande</b> sous 24 heures. <Link href="/en/wholesale#catalogue" className="underline">English version</Link></p>
           <WholesaleLeadForm dil="fr" />
         </div>
       </section>

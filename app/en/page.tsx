@@ -105,7 +105,7 @@ export default function EnglishPage() {
       <section id="catalogue" className="scroll-mt-32 border-b border-stone-200 bg-white px-6 py-12">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl text-stone-900" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>Get our wholesale catalogue</h2>
-          <p className="mb-6 mt-2 text-[15px] text-stone-600">Our 2027 PDF catalogue with <b>export prices</b>, sent to your e-mail in a minute. <Link href="/fr#catalogue" className="underline">Version française</Link></p>
+          <p className="mb-6 mt-2 text-[15px] text-stone-600">Our 2027 PDF catalogue, sent to your e-mail in a minute. <b>Prices on request</b> within 24 hours. <Link href="/fr#catalogue" className="underline">Version française</Link></p>
           <WholesaleLeadForm dil="en" />
         </div>
       </section>
