@@ -1,22 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { readFile } from "fs/promises";
-import path from "path";
 import { sinirAsildi } from "@/lib/rateLimit";
+import { katalogImza } from "@/lib/katalogLink";
 import { CONTACT_EMAIL, PHONE_HREF } from "@/lib/storeNav";
 
 /**
  * Yurt dışı toptan katalog talebi (/en/wholesale, /fr/grossiste):
- * 1) alıcıya seçtiği dilde 2027 katalog PDF'i (fiyatsız, ~13 MB, sıkıştırılmış) e-posta eki olarak gider (PDF'ler herkese açık değil: data/katalog),
+ * 1) alıcıya 2027 katalog PDF'i (fiyatsız, ~13 MB) imzalı indirme linkiyle gider (/api/katalog; PDF'ler data/katalog'ta, e-posta eki YOK),
  * 2) mağazaya (merhaba@ → Gmail) "yeni yurt dışı müşteri" bildirimi gider.
  */
 
 const FROM = `OBRNHOMEN <${CONTACT_EMAIL}>`;
 const WA = PHONE_HREF.replace("tel:+", "https://wa.me/");
-
-const KATALOG = {
-  en: [["en-catalogue-2027.pdf", "OBRNHOMEN-Ramadan-Hajj-Collection-2027.pdf"]],
-  fr: [["fr-catalogue-2027.pdf", "OBRNHOMEN-Collection-Ramadan-Hajj-2027-FR.pdf"]],
-} as const;
 
 // Karar (11-30): tüm yabancı müşterilere (FR sayfasından gelenler dahil) İngilizce mail + İngilizce katalog gider.
 // Fransızcaya dönmek için MAIL_DIL = dil yap (fr-catalogue-2027.pdf ve METIN.fr hazır duruyor).
@@ -25,16 +19,18 @@ const MAIL_DIL = "en" as const;
 const METIN = {
   en: {
     subject: "Your OBRNHOMEN wholesale catalogue",
-    body: (ad: string) => `<p>Hello ${ad},</p>
-<p>Thank you for your interest in OBRNHOMEN. Our 2027 wholesale catalogue is attached: prayer mats, tasbih, Qurans, Hajj &amp; Umrah and Ramadan gift sets, ihram, attar and more, with product codes and photos. For prices, just send us the codes you are interested in.</p>
+    body: (ad: string, link: string) => `<p>Hello ${ad},</p>
+<p>Thank you for your interest in OBRNHOMEN. Our 2027 wholesale catalogue is ready to download: prayer mats, tasbih, Qurans, Hajj &amp; Umrah and Ramadan gift sets, ihram, attar and more, with product codes and photos. For prices, just send us the codes you are interested in.</p>
+<p><a href="${link}" style="display:inline-block;background:#0f5132;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold">Download the catalogue (PDF)</a></p>
 <p><b>How to order:</b> send us the product codes and quantities (e.g. A-01 x 5, C-02 x 20) and we reply with a quotation within 24 hours. Mixed orders are welcome, with flexible minimums.</p>
 <p>Fastest reply on WhatsApp: <a href="${WA}">${WA.replace("https://", "")}</a></p>
 <p>Best regards,<br>OBRNHOMEN – Istanbul<br><a href="https://www.obrnhomen.com/en">www.obrnhomen.com/en</a></p>`,
   },
   fr: {
     subject: "Votre catalogue grossiste OBRNHOMEN",
-    body: (ad: string) => `<p>Bonjour ${ad},</p>
-<p>Merci pour votre intérêt pour OBRNHOMEN. Vous trouverez notre catalogue grossiste 2027 en pièce jointe : tapis de prière, tasbihs, Corans, coffrets cadeaux Hajj, Omra et Ramadan, ihram, parfums et plus, avec codes produits et photos. Pour les prix, envoyez-nous simplement les codes qui vous intéressent.</p>
+    body: (ad: string, link: string) => `<p>Bonjour ${ad},</p>
+<p>Merci pour votre intérêt pour OBRNHOMEN. Notre catalogue grossiste 2027 est prêt à télécharger : tapis de prière, tasbihs, Corans, coffrets cadeaux Hajj, Omra et Ramadan, ihram, parfums et plus, avec codes produits et photos. Pour les prix, envoyez-nous simplement les codes qui vous intéressent.</p>
+<p><a href="${link}" style="display:inline-block;background:#0f5132;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:bold">Télécharger le catalogue (PDF)</a></p>
 <p><b>Pour commander :</b> envoyez-nous les codes produits et les quantités (ex. A-01 x 5, C-02 x 20) et nous vous répondons avec un devis sous 24 heures. Les commandes mixtes sont les bienvenues, avec des minimums flexibles.</p>
 <p>Réponse la plus rapide sur WhatsApp : <a href="${WA}">${WA.replace("https://", "")}</a></p>
 <p>Cordialement,<br>OBRNHOMEN – Istanbul<br><a href="https://www.obrnhomen.com/fr">www.obrnhomen.com/fr</a></p>`,
@@ -91,25 +87,11 @@ export async function POST(req: NextRequest) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return NextResponse.json({ error: "E-mail service is not configured." }, { status: 500 });
 
-  let ekler: { filename: string; content: string }[];
-  try {
-    ekler = await Promise.all(
-      KATALOG[MAIL_DIL].map(async ([dosya, ad]) => ({
-        filename: ad,
-        content: (await readFile(path.join(process.cwd(), "data", "katalog", dosya))).toString("base64"),
-      })),
-    );
-  } catch (e) {
-    console.error("wholesale-lead katalog okunamadı:", e);
-    return NextResponse.json({ error: "Catalogue temporarily unavailable — please contact us on WhatsApp." }, { status: 500 });
-  }
-
   const alici = await resend(key, {
     to: eposta,
     reply_to: CONTACT_EMAIL,
     subject: METIN[MAIL_DIL].subject,
-    html: METIN[MAIL_DIL].body(esc(ad)),
-    attachments: ekler,
+    html: METIN[MAIL_DIL].body(esc(ad), `https://www.obrnhomen.com/api/katalog?d=${MAIL_DIL}&t=${katalogImza(MAIL_DIL)}`),
   });
 
   // Mağazaya bildirim (alıcı e-postası gitmese de gelsin)
