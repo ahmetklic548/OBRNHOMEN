@@ -138,3 +138,6 @@
 - [x] Admin Siparişler: seçili siparişi Sil (test kaydı KO1793723591047 için)
 - [ ] Şirket unvanı + vergi dairesi + vergi no → lib/legal.ts → build → deploy
 - [ ] RESEND_API_KEY geçersiz (11 karakter yer tutucu) → sipariş onay + bülten maili gitmiyor; RESEND_AUDIENCE_ID yok
+
+## 2026-12-08
+- [x] Sekme/telefon/Google ikonu hilalden Kâbe işaretine çevrildi, canlıda (9a52806)

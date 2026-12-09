@@ -63,3 +63,15 @@
 ## 2026-12-01 — Deploy bilgisi düzeltmesi
 - `git push origin main` Vercel Git bağlantısıyla OTOMATİK production build tetikliyor (CLAUDE.md "push deploy etmez" notu yanlış). Sonuç: push + `npx vercel --prod` = iki production deploy; biri hata verirse (ör. Google Fonts "lora" geçici indirme hatası) canlı alias eskisinde kalır, bozulmaz.
 - HOSGELDIN10 eski sha256 işaretleri (hg10-e-/hg10-t-) yalnızca ~15 dk canlıydı (13:05-13:20 TR); o aralıkta HOSGELDIN10 siparişi YOKTU (mail kontrol) → geçiş gerekmedi.
+
+## Oturum özeti — 2026-12-08
+- Site ikonu (sekme, telefon ana ekran, Google logo dosyası) Kâbe işaretine çevrildi, canlıda ([[tasks]])
+
+## 2026-12-09 — Toptan katalog
+- Sitenin maille yolladığı EN/FR katalog artık fiyatsız (commit 3018629); form sonrası Spam/Promotions uyarısı.
+
+## 2026-12-09 Merchant feed iyileştirmesi (CANLIDA, 3ce17d9)
+- /api/merchant-feed: renk varyantları `item_group_id` ile gruplandı (58 grup / 261 ürün; rengi dolu+farklı olanlar, boşsa addan çıkarılır), gruplu ürünlerde renk başlığa eklenir, başlık kelime sınırında kesilir.
+- `data/feed-titles.json`: 10 ürüne kısa feed başlığı (sadece feed, site sayfaları aynı).
+- Bulgu: Merchant Kasım 148 tıklama/72,6 bin gösterim (TO %0,2). Sesli seccade (2.499,99 ₺) ve gölgeli rahle Kur'an (1.299,99 ₺) piyasanın 2-4 katı; fiyat kararı patronda BEKLİYOR. Fotoğraflar Trendyol CDN'den (dsmcdn), değişim için yeni foto lazım.
+- Takip: 1-2 hafta sonra Merchant Center'da tıklama/TO ve "onaylanmamış" ürün sayısını karşılaştır.
