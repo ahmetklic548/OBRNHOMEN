@@ -52,8 +52,12 @@ async function resend(key: string, payload: Record<string, unknown>) {
     body: JSON.stringify({ from: FROM, ...payload }),
     signal: AbortSignal.timeout(25000),
   });
-  if (!r.ok) console.error("wholesale-lead Resend:", r.status, await r.text().catch(() => ""));
-  return r.ok;
+  if (!r.ok) {
+    console.error("wholesale-lead Resend:", r.status, await r.text().catch(() => ""));
+    return null;
+  }
+  const j = (await r.json().catch(() => ({}))) as { id?: string };
+  return j.id ?? "kabul-edildi";
 }
 
 export async function POST(req: NextRequest) {
@@ -114,7 +118,7 @@ export async function POST(req: NextRequest) {
     to: CONTACT_EMAIL,
     reply_to: eposta,
     subject: `🌍 Yeni yurt dışı toptan müşteri: ${firma || ad} (${ulke})`,
-    html: `<p>Siteden katalog istendi (${dil.toUpperCase()}). Katalog e-postası: <b>${alici ? "gönderildi ✅" : "GÖNDERİLEMEDİ ❌ — elle gönder"}</b></p>
+    html: `<p>Siteden katalog istendi (${dil.toUpperCase()}). Katalog e-postası: <b>${alici ? "Resend'e iletildi ⏳ (teslim doğrulanmadı; bounce olursa Resend panelinde görünür, müşteri 1-2 gün içinde yazmazsa WhatsApp'tan sor)" : "GÖNDERİLEMEDİ ❌ — elle gönder"}</b>${alici ? ` · Resend id: ${esc(alici)}` : ""}</p>
 <table>${satir("Ad", ad)}${satir("Firma", firma)}${satir("Ülke", ulke)}${satir("E-posta", eposta)}${satir("WhatsApp", whatsapp)}${satir("İş türü", tur)}${satir("Mesaj", mesaj)}</table>
 <p>Takip: admin › Yurt Dışı'nda proforma aç · şablonlar: Masaüstü › Yurt Dışı Toptan › WhatsApp-Cevap-Sablonlari.txt</p>`,
   });
