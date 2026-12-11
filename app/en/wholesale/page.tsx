@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "ramadan gift box wholesale", "eid gift sets wholesale", "hajj umrah gifts wholesale", "islamic products supplier turkey",
     "muslim gift wholesale europe", "private label prayer mat",
   ],
-  alternates: { canonical: URL, languages: { en: URL, fr: "https://www.obrnhomen.com/fr", "tr-TR": "https://www.obrnhomen.com/toptan", "x-default": URL } },
+  alternates: { canonical: URL, languages: { en: URL, ar: "https://www.obrnhomen.com/ar/wholesale", fr: "https://www.obrnhomen.com/fr", "tr-TR": "https://www.obrnhomen.com/toptan", "x-default": URL } },
   openGraph: { title: "Islamic Gifts Wholesale from Istanbul – OBRNHOMEN", description: "Prayer mats, tasbih, Qurans and Ramadan, Hajj & Umrah gift sets for shops worldwide.", url: URL, locale: "en_US", type: "website" },
 };
 

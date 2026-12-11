@@ -10,6 +10,7 @@ export const UTILITY_LINKS = [
   { href: "/kargo-takip", label: "Sipariş Takip" },
   { href: "/en/wholesale", label: "English · Wholesale" },
   { href: "/fr", label: "Français · Grossiste" },
+  { href: "/ar", label: "العربية" },
 ];
 
 export const WHATSAPP_URL = "https://wa.me/905319556830";

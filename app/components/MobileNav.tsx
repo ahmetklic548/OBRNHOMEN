@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { EN_CATEGORIES } from "@/lib/en";
+import { AR_CATEGORIES } from "@/lib/ar";
 import { CATEGORIES } from "@/lib/categories";
 import { motion, AnimatePresence } from "framer-motion";
 import { UTILITY_LINKS } from "@/lib/storeNav";
@@ -14,11 +15,17 @@ export default function MobileNav() {
   const [group, setGroup] = useState<string | null>(null);
   const close = () => { setOpen(false); setGroup(null); };
   const pathname = usePathname();
-  const yabanci = pathname === "/en" || pathname === "/fr" || pathname.startsWith("/en/") || pathname.startsWith("/fr/");
+  const yabanci = /^\/(en|fr|ar)(\/|$)/.test(pathname);
+  const arapca = /^\/ar(\/|$)/.test(pathname);
   const enLinks: [string, string][] = [
     ["/en", "Home"], ["/en#catalogue", "Get the catalogue"], ["/en/wholesale", "How wholesale works"],
     ...CATEGORIES.filter((c) => EN_CATEGORIES[c.slug]).map((c): [string, string] => [`/en/collections/${c.slug}`, EN_CATEGORIES[c.slug].name]),
-    ["/fr", "Français"], ["/", "Türkçe"],
+    ["/ar", "العربية"], ["/fr", "Français"], ["/", "Türkçe"],
+  ];
+  const arLinks: [string, string][] = [
+    ["/ar", "الرئيسية"], ["/ar#catalogue", "احصل على الكتالوج"], ["/ar/wholesale", "كيف تتم طلبات الجملة"],
+    ...CATEGORIES.filter((c) => AR_CATEGORIES[c.slug]).map((c): [string, string] => [`/ar/collections/${c.slug}`, AR_CATEGORIES[c.slug].name]),
+    ["/en", "English"], ["/fr", "Français"], ["/", "Türkçe"],
   ];
 
   return (
@@ -52,8 +59,8 @@ export default function MobileNav() {
                   ×
                 </button>
               </div>
-              {yabanci && enLinks.map(([href, label]) => (
-                <Link key={href} href={href} onClick={close} className="flex items-center justify-between border-b border-stone-100 px-5 py-3.5 text-[15px] text-stone-800">
+              {yabanci && (arapca ? arLinks : enLinks).map(([href, label]) => (
+                <Link key={href} href={href} onClick={close} dir={arapca ? "rtl" : undefined} className="flex items-center justify-between border-b border-stone-100 px-5 py-3.5 text-[15px] text-stone-800">
                   {label} <span className="text-stone-400">›</span>
                 </Link>
               ))}

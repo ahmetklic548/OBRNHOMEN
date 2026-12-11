@@ -68,6 +68,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/en`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8, alternates: { languages: { "tr-TR": BASE_URL, en: `${BASE_URL}/en` } } },
     { url: `${BASE_URL}/en/wholesale`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8, alternates: { languages: { "tr-TR": `${BASE_URL}/toptan`, en: `${BASE_URL}/en/wholesale`, fr: `${BASE_URL}/fr` } } },
     { url: `${BASE_URL}/fr`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8, alternates: { languages: { "tr-TR": `${BASE_URL}/toptan`, en: `${BASE_URL}/en/wholesale`, fr: `${BASE_URL}/fr` } } },
+    { url: `${BASE_URL}/ar`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
+    { url: `${BASE_URL}/ar/wholesale`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.8 },
     { url: `${BASE_URL}/blog`, lastModified: new Date(), changeFrequency: "weekly" as const, priority: 0.7 },
     { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.5 },
     { url: `${BASE_URL}/returns`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.4 },

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { WHATSAPP_URL } from "@/lib/storeNav";
 
-type Dil = "en" | "fr";
+type Dil = "en" | "fr" | "ar";
 
 const T = {
   en: {
@@ -24,6 +24,15 @@ const T = {
     wa: "Écrire sur WhatsApp", not: "Vos données servent uniquement à répondre à votre demande.",
     hata: "Une erreur est survenue. Contactez-nous sur WhatsApp.",
   },
+  ar: {
+    ad: "الاسم *", firma: "الشركة / المتجر", ulke: "البلد *", eposta: "البريد الإلكتروني (يُرسل الكتالوج إليه) *",
+    whatsapp: "رقم واتساب", tur: "نوع النشاط", mesaj: "ما الذي تبحث عنه؟ (اختياري)",
+    turler: ["متجر", "متجر إلكتروني", "وكالة حج وعمرة", "مسجد / جمعية", "هدايا شركات", "أخرى"],
+    gonder: "أرسلوا لي الكتالوج", gonderiliyor: "جارٍ الإرسال…",
+    ok: "تم! الكتالوج في طريقه إلى بريدك الإلكتروني. إن لم تجده فتفقّد مجلد الرسائل غير المرغوبة والعروض. أرسل لنا رموز المنتجات عبر واتساب لتصلك الأسعار خلال 24 ساعة.",
+    wa: "راسلنا عبر واتساب", not: "نستخدم بياناتك للرد على طلبك فقط.",
+    hata: "حدث خطأ. يرجى التأكد من الاسم والبلد والبريد الإلكتروني، أو مراسلتنا عبر واتساب.",
+  },
 };
 
 const inp = "w-full rounded-md border border-stone-300 bg-white px-3.5 py-3 text-[16px] focus:border-black focus:outline-none";
@@ -42,7 +51,7 @@ export default function WholesaleLeadForm({ dil }: { dil: Dil }) {
     try {
       const r = await fetch("/api/wholesale-lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...f, dil }) });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) throw new Error(d.error || t.hata);
+      if (!r.ok) throw new Error(dil === "ar" ? t.hata : d.error || t.hata);
       setDurum("ok");
     } catch (err) {
       setHata((err as Error).message || t.hata);

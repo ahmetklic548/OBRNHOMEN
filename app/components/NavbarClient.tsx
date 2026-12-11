@@ -18,11 +18,21 @@ export default function NavbarClient() {
   const [scrolled, setScrolled] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const pathname = usePathname();
-  const yabanci = /^\/(en|fr)(\/|$)/.test(pathname);
-  const enHref = pathname.replace(/^\/products\//, "/en/products/").replace(/^\/koleksiyon\//, "/en/collections/");
-  const toEn = enHref === pathname ? "/en" : enHref;
-  const trHref = pathname.replace(/^\/en\/products\//, "/products/").replace(/^\/en\/collections\//, "/koleksiyon/");
-  const toTr = trHref === pathname ? "/" : trHref;
+  const yabanci = /^\/(en|fr|ar)(\/|$)/.test(pathname);
+  const dil = /^\/ar(\/|$)/.test(pathname) ? "ar" : yabanci ? "en" : "tr";
+  // Aynı sayfanın diğer dildeki karşılığı; yoksa o dilin ana sayfası
+  const karsilik = (hedef: "en" | "ar") => {
+    const yol = pathname
+      .replace(/^\/products\//, `/${hedef}/products/`)
+      .replace(/^\/koleksiyon\//, `/${hedef}/collections/`)
+      .replace(/^\/(en|ar)\/(products|collections|wholesale)/, `/${hedef}/$2`);
+    return yol.startsWith(`/${hedef}/`) ? yol : `/${hedef}`;
+  };
+  const toEn = dil === "en" ? pathname : karsilik("en");
+  const toAr = dil === "ar" ? pathname : karsilik("ar");
+  const trHref = pathname.replace(/^\/(en|ar)\/products\//, "/products/").replace(/^\/(en|ar)\/collections\//, "/koleksiyon/");
+  const toTr = !yabanci ? pathname : trHref === pathname ? "/" : trHref;
+  const secili = (d: string) => `px-2 py-1 ${dil === d ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`;
 
   useEffect(() => {
     // Başlık küçülünce (~80px) sayfa kayıyor; tek eşik (40px) bu yüzden sürekli aç-kapa yapıp
@@ -92,8 +102,9 @@ export default function NavbarClient() {
         {/* Sağ: arama, hesap, sepet */}
         <div className="flex items-center justify-end gap-1.5 sm:gap-3 md:gap-5">
           <div className="hidden shrink-0 overflow-hidden rounded-full border md:flex md:border border-stone-300 text-[12px] font-semibold" aria-label="Language">
-            <Link href={yabanci ? toTr : pathname} hrefLang="tr" className={`px-2 py-1 ${yabanci ? "text-stone-600 hover:bg-stone-100" : "bg-stone-900 text-white"}`}>TR</Link>
-            <Link href={yabanci ? pathname : toEn} hrefLang="en" className={`px-2 py-1 ${yabanci ? "bg-stone-900 text-white" : "text-stone-600 hover:bg-stone-100"}`}>EN</Link>
+            <Link href={toTr} hrefLang="tr" className={secili("tr")}>TR</Link>
+            <Link href={toEn} hrefLang="en" className={secili("en")}>EN</Link>
+            <Link href={toAr} hrefLang="ar" className={secili("ar")}>AR</Link>
           </div>
           <SearchBar />
           <FontSizeToggle />
@@ -103,7 +114,16 @@ export default function NavbarClient() {
       </div>
 
       {/* Kategori menüsü — gruplar; çok kategorili grup üzerine gelince/tıklayınca açılır */}
-      {yabanci && (
+      {dil === "ar" && (
+        <nav dir="rtl" lang="ar" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 border-y border-stone-200 bg-[#f1efea] px-4 py-2.5 text-[15px] text-stone-800">
+          <Link href="/ar" className="hover:text-[#b8902e]">الرئيسية</Link>
+          <Link href="/ar/wholesale" className="hover:text-[#b8902e]">الجملة</Link>
+          <Link href="/ar#catalogue" className="font-semibold text-[#8a6a1c] hover:underline">احصل على الكتالوج</Link>
+          <Link href="/en" className="hover:text-[#b8902e]">English</Link>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#b8902e]">واتساب</a>
+        </nav>
+      )}
+      {yabanci && dil !== "ar" && (
         <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 border-y border-stone-200 bg-[#f1efea] px-4 py-2.5 text-[14px] text-stone-800">
           <Link href="/en" className="hover:text-[#b8902e]">Home</Link>
           <Link href="/en/wholesale" className="hover:text-[#b8902e]">Wholesale</Link>

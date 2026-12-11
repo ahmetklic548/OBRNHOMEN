@@ -12,6 +12,7 @@ import LiveChatWidget from "@/app/components/LiveChatWidget";
 import TurkceOnly from "./components/TurkceOnly";
 import YabanciOnly from "./components/YabanciOnly";
 import EnFooter from "./components/EnFooter";
+import ArFooter from "./components/ArFooter";
 import NewsletterPopup from "@/app/components/NewsletterPopup";
 import ScrollToTop from "@/app/components/ScrollToTop";
 import RefCapture from "@/app/components/RefCapture";
@@ -171,7 +172,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </footer>
             </TurkceOnly>
-            <YabanciOnly><EnFooter /></YabanciOnly>
+            <YabanciOnly ar={<ArFooter />}><EnFooter /></YabanciOnly>
 
             <div className="site-widgets print-hidden">
               <TurkceOnly><LiveChatWidget /></TurkceOnly>
