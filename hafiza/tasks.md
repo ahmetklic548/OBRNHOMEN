@@ -141,3 +141,6 @@
 
 ## 2026-12-08
 - [x] Sekme/telefon/Google ikonu hilalden Kâbe işaretine çevrildi, canlıda (9a52806)
+
+## 2026-12-11
+- Arapça vitrin canlıda (fc009d8): /ar, /ar/wholesale, /ar/collections, /ar/products; TR/EN/AR düğmesi. Katalog maili /ar formundan İngilizce gider. Çeviriler ana dili Arapça biriyle kontrol edilmedi.

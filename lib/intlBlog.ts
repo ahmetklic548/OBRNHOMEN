@@ -42,6 +42,74 @@ export const INTL_UI: Record<IntlLang, {
 
 export const INTL_POSTS: IntlPost[] = [
   {
+    slug: "hajj-umrah-gift-sets-wholesale-from-turkey",
+    lang: "en",
+    title: "Hajj and Umrah Gift Sets Wholesale from Turkey",
+    excerpt: "Ready group packs for 20 to 100 pilgrims from Istanbul: what is inside, how to order, payment and handover.",
+    date: "2026-12-11",
+    readTime: "3",
+    content: `
+OBRNHOMEN is a store in Istanbul (Mahmutpaşa, Fatih) that supplies Hajj and Umrah gift sets to travel agencies, shops, mosques and families, in Turkey and abroad.
+
+## What is in a group set
+
+We offer ready packs for 20, 30, 40, 50 and 100 people. Contents differ from pack to pack and can include:
+- prayer mats
+- scarves for women
+- tasbih (prayer beads)
+- prayer caps for men
+- attar and rings
+
+Ask for the exact contents and current photos of the pack you choose.
+
+## Names and logos
+
+Name or logo printing and private-label packaging are available for gift sets, boxes and bags. Quantity, preparation time and price are confirmed in your quote.
+
+## How to order
+
+Send your country, the number of pilgrims and your date on WhatsApp (+90 531 955 68 30). You receive a proforma in USD or EUR within 24 hours. Payment is by international bank transfer: 50% deposit, balance before shipment.
+
+## Shipping
+
+We usually hand the goods to your forwarder in Istanbul. On request we can arrange shipping abroad, quoted separately. Import duties and taxes are paid by the buyer.
+    `,
+  },
+  {
+    slug: "coffrets-hajj-omra-en-gros-turquie",
+    lang: "fr",
+    title: "Coffrets cadeaux Hajj et Omra en gros depuis la Turquie",
+    excerpt: "Lots prêts pour 20 à 100 pèlerins depuis Istanbul : contenu, commande, paiement et remise des marchandises.",
+    date: "2026-12-11",
+    readTime: "3",
+    content: `
+OBRNHOMEN est un magasin à Istanbul (Mahmutpaşa, Fatih) qui fournit des coffrets cadeaux Hajj et Omra aux agences de voyage, boutiques, mosquées et familles, en Turquie et à l'étranger.
+
+## Que contient un lot de groupe
+
+Nous proposons des lots prêts pour 20, 30, 40, 50 et 100 personnes. Le contenu varie d'un lot à l'autre et peut comprendre :
+- des tapis de prière
+- des foulards pour femmes
+- des tasbihs (chapelets)
+- des calottes pour hommes
+- des parfums attar et des bagues
+
+Demandez le contenu exact et des photos récentes du lot choisi.
+
+## Noms et logos
+
+L'impression de noms ou de logos et l'emballage à votre marque sont possibles pour les coffrets, boîtes et sacs. La quantité, le délai et le prix sont confirmés dans votre devis.
+
+## Comment commander
+
+Envoyez votre pays, le nombre de pèlerins et la date souhaitée sur WhatsApp (+90 531 955 68 30). Vous recevez une facture proforma en USD ou EUR sous 24 heures. Paiement par virement international : 50 % d'acompte, le solde avant l'expédition.
+
+## Livraison
+
+Nous remettons généralement les marchandises à votre transitaire à Istanbul. Sur demande, nous organisons l'envoi à l'étranger, avec un devis séparé. Les droits et taxes d'importation sont à la charge de l'acheteur.
+    `,
+  },
+  {
     slug: "how-to-buy-prayer-mats-wholesale-from-turkey",
     lang: "en",
     title: "How to Buy Prayer Mats Wholesale from Turkey",

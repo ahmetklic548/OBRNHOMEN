@@ -95,7 +95,7 @@ export default function WholesalePage() {
           </details>
         ))}
         <p className="mt-8 text-[15px] text-stone-600">Shopping for yourself? See our <Link href="/en" className="underline">retail shop in English</Link>.</p>
-        <p className="mt-3 text-[15px] text-stone-600">Reading: <Link href="/en/blog/how-to-buy-prayer-mats-wholesale-from-turkey" className="underline">how to buy prayer mats wholesale from Turkey</Link> · <Link href="/en/blog" className="underline">all wholesale guides</Link>.</p>
+        <p className="mt-3 text-[15px] text-stone-600">Reading: <Link href="/en/blog/how-to-buy-prayer-mats-wholesale-from-turkey" className="underline">how to buy prayer mats wholesale from Turkey</Link> · <Link href="/en/blog/hajj-umrah-gift-sets-wholesale-from-turkey" className="underline">Hajj &amp; Umrah gift sets wholesale</Link> · <Link href="/en/blog" className="underline">all wholesale guides</Link>.</p>
       </section>
     </div>
   );
