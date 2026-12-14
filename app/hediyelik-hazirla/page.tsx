@@ -25,7 +25,7 @@ const ADIMLAR: { id: string; baslik: string; aciklama: string; sec: (c: string, 
 /** "Diğer" adımı başlıklara ayrılır: [sıra, başlık] — null ise adımda yok */
 function DIGER_BOLUM(c: string, s?: string): [number, string] | null {
   if (c === "Yasin & Dini Kitaplar" && s === "Yasin & Cüz") return [1, "Yasin & Cüz"];
-  if (c === "Hediyelik Setler" && s && ["Yasin & Tesbih Setleri", "Başörtü & Tesbih Setleri", "Mini Kuran & Tesbih Setleri", "Zikirmatik & Tesbih Setleri"].includes(s)) return [2, "Hazır hediyelik setler"];
+  if (c === "Hediyelik Setler" && s && ["Yasin & Tesbih Setleri", "Başörtü & Tesbih Setleri", "Mini Kuran & Tesbih Setleri", "Çanta & Orta Boy Kuran Setleri", "Zikirmatik & Tesbih Setleri"].includes(s)) return [2, "Hazır hediyelik setler"];
   if (c === "Zikirmatik") return [3, "Zikirmatik"];
   if (c === "Kur'an-ı Kerim" && s === "Cep Boy") return [4, "Cep boy Kur'an-ı Kerim"];
   if (c === "Hediyelik Eşya & Dekor" && s === "Çocuk Hediyelikleri") return [5, "Çocuklar için"];

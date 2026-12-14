@@ -20,7 +20,7 @@ export const AR_CATEGORIES: Record<string, { name: string; text: string }> = {
 };
 
 const SUB: Record<string, string> = {
-  "Orta Boy": "مصحف حجم متوسط", "Meal & Tefsir": "ترجمة وتفسير القرآن", "Seccade Setleri": "طقم هدية بسجادة صلاة",
+  "Orta Boy": "مصحف حجم متوسط", "Çanta Boy": "مصحف حجم الحقيبة (12 × 17 سم)", "Çanta & Orta Boy Kuran Setleri": "طقم هدية مصحف حجم الحقيبة والمتوسط", "Meal & Tefsir": "ترجمة وتفسير القرآن", "Seccade Setleri": "طقم هدية بسجادة صلاة",
   "Cami & Rahle Boy": "مصحف كبير (للمسجد أو الحامل)", "Yasin & Tesbih Setleri": "طقم هدية سورة يس ومسبحة",
   "Çift Parça Namaz Elbisesi": "ثوب صلاة من قطعتين", "Mini Kuran & Tesbih Setleri": "طقم هدية مصحف صغير ومسبحة",
   "Kadife, Tafta & Peluş Seccade": "سجادة صلاة", "İbadet & Namaz Setleri": "طقم هدية للصلاة", "Gelin & Damat Bohçası": "صُرّة هدايا للعروس والعريس",

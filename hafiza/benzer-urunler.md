@@ -1,9 +1,9 @@
-# Benzer / tekrar eden ürünler — 2026-10-28
+# Benzer / tekrar eden ürünler — 2026-12-14
 
 ## Benzer olabilecek ürünler (64) — kontrol edin, gereksizse admin panelinden silin
 - %100 benzer
-  - OBR-HED-0012 · 25 Adet Tesbih ve Yasin Kitabı Seti | Hac Umre Çeyiz Mevlüt Hediyeliği | Toplu Satış · 1299 TL
-  - OBR-HED-0077 · 50 Adet Tesbih ve Yasin Kitabı Seti | Hac Umre Çeyiz Mevlüt Hediyeliği | Toplu Satış – Beyaz · 2033.43 TL
+  - OBR-HED-0023 · 25 Adet Tesbih ve Yasin Kitabı Seti | Hac Umre Çeyiz Mevlüt Hediyeliği | Toplu Satış · 1299 TL
+  - OBR-HED-0024 · 50 Adet Tesbih ve Yasin Kitabı Seti | Hac Umre Çeyiz Mevlüt Hediyeliği | Toplu Satış – Beyaz · 2033.43 TL
 - %92 benzer
   - OBR-KUR-0025 · FN Orta Boy Bilgisayar Hatlı İri Yazılı Arapça Sıvama Kapak Kuran-ı Kerim - Bordo · 1299 TL
   - OBR-KUR-0026 · FN Orta Boy Bilgisayar Hatlı İri Yazılı Arapça Sıvama Kapak Kuran-ı Kerim Kabe · 1299 TL
@@ -104,50 +104,50 @@
   - OBR-KIT-0028 · Gölgeli Elif ba Arapça güzel yazı defteri · 148 TL
   - OBR-KIT-0035 · Yazılabilir Gölgeli Elif Ba - Arapça Güzel Yazı Defteri · 194.49 TL
 - %87 benzer
-  - OBR-HED-0040 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
-  - OBR-HED-0041 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
+  - OBR-HED-0052 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
+  - OBR-HED-0053 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
 - %87 benzer
-  - OBR-HED-0040 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
-  - OBR-HED-0042 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
+  - OBR-HED-0052 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
+  - OBR-HED-0054 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
 - %87 benzer
-  - OBR-HED-0040 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
-  - OBR-HED-0043 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
+  - OBR-HED-0052 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
+  - OBR-HED-0055 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
 - %87 benzer
-  - OBR-HED-0040 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
-  - OBR-HED-0044 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
+  - OBR-HED-0052 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
+  - OBR-HED-0056 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
 - %87 benzer
-  - OBR-HED-0040 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
-  - OBR-HED-0045 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
+  - OBR-HED-0052 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Beb · 449 TL
+  - OBR-HED-0057 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
 - %87 benzer
-  - OBR-HED-0041 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
-  - OBR-HED-0042 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
+  - OBR-HED-0053 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
+  - OBR-HED-0054 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
 - %87 benzer
-  - OBR-HED-0041 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
-  - OBR-HED-0043 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
+  - OBR-HED-0053 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
+  - OBR-HED-0055 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
 - %87 benzer
-  - OBR-HED-0041 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
-  - OBR-HED-0044 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
+  - OBR-HED-0053 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
+  - OBR-HED-0056 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
 - %87 benzer
-  - OBR-HED-0041 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
-  - OBR-HED-0045 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
+  - OBR-HED-0053 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Bor · 449 TL
+  - OBR-HED-0057 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
 - %87 benzer
-  - OBR-HED-0042 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
-  - OBR-HED-0043 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
+  - OBR-HED-0054 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
+  - OBR-HED-0055 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
 - %87 benzer
-  - OBR-HED-0042 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
-  - OBR-HED-0044 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
+  - OBR-HED-0054 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
+  - OBR-HED-0056 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
 - %87 benzer
-  - OBR-HED-0042 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
-  - OBR-HED-0045 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
+  - OBR-HED-0054 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Kre · 446 TL
+  - OBR-HED-0057 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
 - %87 benzer
-  - OBR-HED-0043 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
-  - OBR-HED-0044 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
+  - OBR-HED-0055 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
+  - OBR-HED-0056 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
 - %87 benzer
-  - OBR-HED-0043 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
-  - OBR-HED-0045 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
+  - OBR-HED-0055 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Lac · 499 TL
+  - OBR-HED-0057 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
 - %87 benzer
-  - OBR-HED-0044 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
-  - OBR-HED-0045 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
+  - OBR-HED-0056 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Pud · 499 TL
+  - OBR-HED-0057 · Orta Boy Bilgisayar Hatlı Arapça Kadife Kuran + Şeffaf Asetat Kutu + Cam İnci Tesbih Hediye Seti Siy · 444 TL
 - %87 benzer
   - OBR-KUR-0183 · Kuranı Kerim 7 Özellikli Arapça Satır Arası Türkçe Okunuş Kelime Anlamı Meal Tecvidli Cami Boy · 879.99 TL
   - OBR-KUR-0184 · Kuranı Kerim 7 Özellikli Arapça Satır Arası Türkçe Okunuş Kelime Anlamı Meal Tecvidli Orta Boy · 429.99 TL

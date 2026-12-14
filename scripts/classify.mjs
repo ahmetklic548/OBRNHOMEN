@@ -27,7 +27,7 @@ const ITEM_TYPES = [/tesbih|tespih/, /zikirmatik/, /yasin|cuz/, /kuran|kur an|mu
 const typeCount = (t) => ITEM_TYPES.filter((re) => re.test(t)).length;
 
 /** [kategori, alt grup, koşul] — ilk eşleşen kazanır */
-function classify(name, prevCategory) {
+export function classify(name, prevCategory) {
   const t = fold(name).replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ");
   const kisi = t.match(/(\d{2,3})\s*kisilik/);
   if (kisi && !/zemzem|kahve|fincan/.test(t)) {
@@ -68,7 +68,7 @@ function classify(name, prevCategory) {
 
   // Yayınevi Kur'anları (adında "Kur'an" geçmeyebilir)
   if (/yayin|mealli|tecvidli|okunuslu|bilgisayar hatli/.test(t) && !/tesbih|tespih|zikirmatik|yasin|cevsen|elif/.test(t)) {
-    return ["Kur'an-ı Kerim", /meal|tefsir/.test(t) ? "Meal & Tefsir" : /cep/.test(t) ? "Cep Boy" : /hafiz/.test(t) ? "Hafız Boy"
+    return ["Kur'an-ı Kerim", /meal|tefsir/.test(t) ? "Meal & Tefsir" : /canta boy/.test(t) ? "Çanta Boy" : /cep/.test(t) ? "Cep Boy" : /hafiz/.test(t) ? "Hafız Boy"
       : /orta ?boy/.test(t) ? "Orta Boy" : /cami|rahle/.test(t) ? "Cami & Rahle Boy" : "Diğer Kur'an-ı Kerimler"];
   }
 
@@ -79,7 +79,7 @@ function classify(name, prevCategory) {
   const hasGiftItem = /tesbih|tespih|zikirmatik|basortu|esarp|yazma|esans|seccade/.test(t); // sadece kitaplardan oluşan "30 cüz hatim seti" hediyelik set değildir
   if (typeCount(t) >= 2 && hasGiftItem && (isSetWord || bookPlusTesbih)) {
     const sub = /yasin|cuz/.test(t) ? "Yasin & Tesbih Setleri"
-      : /kuran|kur an/.test(t) ? "Mini Kuran & Tesbih Setleri"
+      : /kuran|kur an/.test(t) ? (/canta boy|orta boy|hafiz boy/.test(t) && !/mini/.test(t) ? "Çanta & Orta Boy Kuran Setleri" : "Mini Kuran & Tesbih Setleri")
       : /basortu|esarp|ortu|yazma/.test(t) ? "Başörtü & Tesbih Setleri"
       : /zikirmatik/.test(t) ? "Zikirmatik & Tesbih Setleri" : "Diğer Hediyelik Setler";
     return ["Hediyelik Setler", sub];
@@ -96,7 +96,8 @@ function classify(name, prevCategory) {
   if (/yasin|cuz/.test(t) && !/kuran|kur an/.test(t)) return ["Yasin & Dini Kitaplar", "Yasin & Cüz"];
   if (/kuran|kur an|mushaf|kerim/.test(t)) {
     const sub = /meal|tefsir|tercume/.test(t) ? "Meal & Tefsir"
-      : /cep boy|cep boyu|kucuk boy|canta boy/.test(t) ? "Cep Boy"
+      : /canta boy/.test(t) ? "Çanta Boy"
+      : /cep boy|cep boyu|kucuk boy/.test(t) ? "Cep Boy"
       : /hafiz/.test(t) ? "Hafız Boy"
       : /orta boy/.test(t) ? "Orta Boy"
       : /cami boy|rahle|buyuk boy|iri yazi|30 cuz/.test(t) ? "Cami & Rahle Boy" : "Diğer Kur'an-ı Kerimler";

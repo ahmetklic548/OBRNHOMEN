@@ -20,7 +20,7 @@ export const EN_CATEGORIES: Record<string, { name: string; text: string }> = {
 };
 
 const SUB: Record<string, string> = {
-  "Orta Boy": "Medium-Size Quran", "Meal & Tefsir": "Quran Translation & Tafsir", "Seccade Setleri": "Prayer Mat Gift Set",
+  "Orta Boy": "Medium-Size Quran", "Çanta Boy": "Bag-Size Quran (12 x 17 cm)", "Çanta & Orta Boy Kuran Setleri": "Bag & Medium-Size Quran Gift Set", "Meal & Tefsir": "Quran Translation & Tafsir", "Seccade Setleri": "Prayer Mat Gift Set",
   "Cami & Rahle Boy": "Large (Mosque / Lectern) Quran", "Yasin & Tesbih Setleri": "Yasin & Tasbih Gift Set",
   "Çift Parça Namaz Elbisesi": "Two-Piece Prayer Dress", "Mini Kuran & Tesbih Setleri": "Mini Quran & Tasbih Gift Set",
   "Kadife, Tafta & Peluş Seccade": "Prayer Mat", "İbadet & Namaz Setleri": "Prayer Gift Set", "Gelin & Damat Bohçası": "Bride & Groom Gift Bundle",
