@@ -4,7 +4,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCart, cartMeta } from "@/app/components/CartContext";
-import { unitPriceFor } from "@/lib/pricing";
+import { unitPriceFor, COD_ENABLED } from "@/lib/pricing";
 import { readRef } from "@/lib/refCode";
 import { isPack } from "@/lib/pack";
 
@@ -403,7 +403,7 @@ export default function HazirlaClient({ adimlar, poset }: { adimlar: Adim[]; pos
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                   <button onClick={sepeteEkle} disabled={posetSorulmadi} className="rounded-md bg-stone-900 px-5 py-3.5 text-[15px] font-medium text-white disabled:opacity-50">
                     Siparişi tamamla →
-                    <span className="block text-[12px] font-normal text-stone-300">Kendim ödeyeceğim (kart / kapıda)</span>
+                    <span className="block text-[12px] font-normal text-stone-300">Kendim ödeyeceğim (kart{COD_ENABLED && " / kapıda"})</span>
                   </button>
                   <a
                     aria-disabled={posetSorulmadi}

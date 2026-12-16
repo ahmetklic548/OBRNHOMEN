@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/app/components/Link";
 import LegalPage, { Items } from "@/app/components/LegalPage";
 import { SELLER, ORDER_TERMS, fill } from "@/lib/legal";
+import { COD_ENABLED } from "@/lib/pricing";
 
 const URL = "https://www.obrnhomen.com/on-bilgilendirme";
 
@@ -33,11 +34,11 @@ export default function Page() {
         },
         {
           title: "Ürün ve toplam fiyat",
-          body: <p>Sepetinizdeki ürünlerin adı, adedi (paket/adet), rengi, birim fiyatı ve vergiler dahil toplam tutarı ödeme sayfasındaki sipariş özetinde gösterilir. Kargo: {tl(ORDER_TERMS.kargoUcreti)} ({tl(ORDER_TERMS.ucretsizKargoUstu)} ve üzeri ücretsiz). Kapıda ödeme hizmet bedeli: {tl(ORDER_TERMS.kapidaOdemeBedeli)}.</p>,
+          body: <p>Sepetinizdeki ürünlerin adı, adedi (paket/adet), rengi, birim fiyatı ve vergiler dahil toplam tutarı ödeme sayfasındaki sipariş özetinde gösterilir. Kargo: {tl(ORDER_TERMS.kargoUcreti)} ({tl(ORDER_TERMS.ucretsizKargoUstu)} ve üzeri ücretsiz).{COD_ENABLED && <> Kapıda ödeme hizmet bedeli: {tl(ORDER_TERMS.kapidaOdemeBedeli)}.</>}</p>,
         },
         {
           title: "Ödeme",
-          body: <p>Kredi/banka kartıyla (PayTR güvenli ödeme, taksit seçenekleriyle) veya kapıda ödeme ile. Kart bilgileriniz bize ulaşmaz, saklanmaz.</p>,
+          body: <p>Kredi/banka kartıyla (PayTR güvenli ödeme, taksit seçenekleriyle){COD_ENABLED && " veya kapıda ödeme ile"}. Kart bilgileriniz bize ulaşmaz, saklanmaz.</p>,
         },
         {
           title: "Teslimat",

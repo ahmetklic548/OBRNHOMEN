@@ -7,7 +7,7 @@ import { useCart, cartMeta } from "./CartContext";
 import { trackView } from "./RecentlyViewed";
 import { trackViewItem, trackAddToCart, trackBeginCheckout } from "@/lib/analytics";
 import type { Product } from "@/lib/products";
-import { salePrice, unitPriceFor, tierPct } from "@/lib/pricing";
+import { salePrice, unitPriceFor, tierPct, COD_ENABLED } from "@/lib/pricing";
 import WholesaleBox from "./WholesaleBox";
 import TrendyolBadge from "./TrendyolBadge";
 import DeliveryCheck, { TrustBlock } from "./DeliveryCheck";
@@ -269,7 +269,7 @@ export default function ProductInfo({ product, aciklama }: { product: Product; a
 
       {/* Güven satırı — yazmaya gerek yok, sipariş sitede tamamlanır */}
       <p className="mb-6 rounded-md bg-[#f6f4ef] px-4 py-3 text-center text-[13px] leading-relaxed text-stone-700">
-        🔒 WhatsApp&apos;a yazmanıza gerek yok: &quot;Hemen Al&quot;a basın, adresinizi girin, kartla veya kapıda ödeyin. 2 dakikada tamam.
+        🔒 WhatsApp&apos;a yazmanıza gerek yok: &quot;Hemen Al&quot;a basın, adresinizi girin, kartla{COD_ENABLED && " veya kapıda"} ödeyin. 2 dakikada tamam.
       </p>
 
       {/* Paylaş */}

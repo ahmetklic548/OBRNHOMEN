@@ -4,6 +4,7 @@ import { setDocRest } from "@/lib/firestoreRest";
 import { computeOrder, readCustomer } from "@/lib/order";
 import { sendOrderEmails } from "@/lib/orderEmail";
 import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuAyir, ilkSiparisKuponuBirak, ilkSiparisKuponuKesinlestir, KUPON_MESAJLARI } from "@/lib/kuponKullanim";
+import { COD_ENABLED } from "@/lib/pricing";
 
 /**
  * Kapıda ödemeli sipariş. Tutar sunucuda hesaplanır (+70 ₺ kapıda ödeme bedeli).
@@ -11,6 +12,7 @@ import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuAyir, ilkSiparisKuponuBirak, ilkSip
  * admin paneli için en iyi çaba ile yazılır (yazılamazsa sipariş WhatsApp'ta yine eksiksizdir).
  */
 export async function POST(req: NextRequest) {
+  if (!COD_ENABLED) return NextResponse.json({ error: "Kapıda ödeme şu an kapalı. Lütfen kartla ödemeyi seçin." }, { status: 403 });
   if (sinirAsildi(req, "order-cod", 5, 10 * 60_000)) return NextResponse.json(COK_ISTEK, { status: 429 });
   let kuponAyrildi: { email: string; phone: string } | null = null;
   try {

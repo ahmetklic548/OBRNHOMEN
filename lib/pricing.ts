@@ -60,6 +60,9 @@ export const VALID_COUPONS: Record<string, number> = { HOSGELDIN10: 10 };
 /** Kapıda ödeme hizmet bedeli (kargo firmasının tahsilat ücreti) */
 export const COD_FEE = 70;
 
+/** Kapıda ödeme 16.12.2026'da geçici olarak kapatıldı (tahsilat süreci hazır değil). Açmak için true yap. */
+export const COD_ENABLED = false;
+
 /** discountRate: kupon/ortak kodunun indirim yüzdesi (kod çözümü lib/partners.ts resolveCoupon)
  *  indirimsiz: ara toplamın indirim dışı kısmı (indirimsizTutar) — kupon ona uygulanmaz */
 export function orderTotals(subtotal: number, discountRate: number, cod = false, indirimsiz = 0) {

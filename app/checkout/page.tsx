@@ -8,7 +8,7 @@ import { useAuth } from "@/app/components/AuthProvider";
 import { trackBeginCheckout } from "@/lib/analytics";
 import Hint from "@/app/components/Hint";
 import { WHATSAPP_URL } from "@/lib/storeNav";
-import { FREE_SHIPPING_OVER, COD_FEE, orderTotals, unitPriceFor, tierPct, indirimsizTutar } from "@/lib/pricing";
+import { FREE_SHIPPING_OVER, COD_FEE, orderTotals, unitPriceFor, tierPct, indirimsizTutar, COD_ENABLED } from "@/lib/pricing";
 import { readRef, clearRef } from "@/lib/refCode";
 import { saveLastOrder, type LastOrder } from "@/lib/lastOrder";
 import { qtyText } from "@/lib/pack";
@@ -262,7 +262,7 @@ export default function CheckoutPage() {
             {/* Left — Form */}
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="rounded-lg border border-[#e9d9a6] bg-[#fffbf0] px-4 py-3 text-[14px] leading-relaxed text-[#5c4710]">
-                <strong>Siparişiniz 2 adımda tamamlanır:</strong> ① Aşağıya bilgilerinizi yazın ② Kartla ya da kapıda ödemeyi seçip siparişi tamamlayın.
+                <strong>Siparişiniz 2 adımda tamamlanır:</strong> ① Aşağıya bilgilerinizi yazın ② {COD_ENABLED ? "Kartla ya da kapıda ödemeyi seçip siparişi tamamlayın." : "Kartla güvenli ödemeyle siparişi tamamlayın."}
                 Takıldığınız yerde <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="font-medium underline">WhatsApp&apos;tan yazın</a>, birlikte tamamlayalım.
               </div>
 
@@ -362,13 +362,13 @@ export default function CheckoutPage() {
               <fieldset>
                 <legend className="mb-2 flex items-center text-[15px] font-medium text-stone-800">
                   Nasıl ödemek istersiniz?
-                  <Hint>Kartla ödemede ödemeyi şimdi yaparsınız. Kapıda ödemede ürünü teslim alırken kargo görevlisine nakit veya kartla ödersiniz; kargo firması bunun için {COD_FEE} ₺ hizmet bedeli alır.</Hint>
+                  <Hint>Kartla ödemede ödemeyi şimdi yaparsınız.{COD_ENABLED && <> Kapıda ödemede ürünü teslim alırken kargo görevlisine nakit veya kartla ödersiniz; kargo firması bunun için {COD_FEE} ₺ hizmet bedeli alır.</>}</Hint>
                 </legend>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {([
                     ["kart", "💳 Kartla öde", "Kredi/banka kartı, 6 aya kadar taksit"],
                     ["kapida", "🚚 Kapıda öde", `Teslimatta nakit/kart · +${COD_FEE} ₺`],
-                  ] as const).map(([v, t, d]) => (
+                  ] as const).filter(([v]) => COD_ENABLED || v !== "kapida").map(([v, t, d]) => (
                     <label
                       key={v}
                       className="flex cursor-pointer items-start gap-3 rounded-lg border-2 bg-white p-4 transition-colors"
@@ -561,7 +561,7 @@ export default function CheckoutPage() {
                   Ödeme Yöntemleri
                 </p>
                 <p className="text-[13px] leading-relaxed text-stone-500">
-                  Kartla (PayTR güvenli ödeme, 6 aya kadar taksit) veya kapıda nakit/kart ile ödeyebilirsiniz.
+                  Kartla (PayTR güvenli ödeme, 6 aya kadar taksit){COD_ENABLED && " veya kapıda nakit/kart ile"} ödeyebilirsiniz.
                 </p>
               </div>
             </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "@/app/components/Link";
 import LegalPage, { Items } from "@/app/components/LegalPage";
 import { SELLER, ORDER_TERMS, fill } from "@/lib/legal";
+import { COD_ENABLED } from "@/lib/pricing";
 
 const URL = "https://www.obrnhomen.com/mesafeli-satis-sozlesmesi";
 
@@ -50,7 +51,7 @@ export default function Page() {
               <Items>{[
                 <>Kargo ücreti {tl(ORDER_TERMS.kargoUcreti)}'dir; {tl(ORDER_TERMS.ucretsizKargoUstu)} ve üzeri siparişlerde kargo ücretsizdir.</>,
                 <>Kartla ödemeler PayTR güvenli ödeme altyapısıyla alınır; kart bilgileri satıcı tarafından görülmez ve saklanmaz. Taksit seçenekleri ödeme ekranında gösterilir.</>,
-                <>Kapıda ödemede kargo firması {tl(ORDER_TERMS.kapidaOdemeBedeli)} hizmet bedeli alır; bu bedel sipariş özetinde gösterilir.</>,
+                ...(COD_ENABLED ? [<>Kapıda ödemede kargo firması {tl(ORDER_TERMS.kapidaOdemeBedeli)} hizmet bedeli alır; bu bedel sipariş özetinde gösterilir.</>] : []),
                 <>Kartla yapılan ödemelerde, ödemenin banka tarafından herhangi bir sebeple iptal edilmesi hâlinde satıcı teslim yükümlülüğünden kurtulur.</>,
               ]}</Items>
             </>

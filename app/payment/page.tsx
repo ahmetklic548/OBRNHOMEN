@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { COD_ENABLED } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Güvenli Ödeme Yöntemleri | OBRNHOMEN",
-  description: "Kredi kartı, banka kartı ve kapıda ödeme ile güvenli alışveriş. 256-bit SSL koruması, kart bilgisi saklanmaz. Kredi kartına 6 aya varan taksit imkânı.",
+  description: "Kredi kartı ve banka kartı ile güvenli alışveriş. 256-bit SSL koruması, kart bilgisi saklanmaz. Kredi kartına 6 aya varan taksit imkânı.",
   openGraph: {
     title: "Güvenli Ödeme Yöntemleri | OBRNHOMEN",
-    description: "256-bit SSL korumalı ödeme. Kredi kartı ve kapıda ödeme seçenekleri.",
+    description: "256-bit SSL korumalı ödeme. Kredi kartı ve banka kartı ile ödeme.",
     url: "https://www.obrnhomen.com/payment",
     type: "website",
   },
@@ -19,7 +20,7 @@ const sections = [
       <ul className="space-y-3">
         {[
           "Kredi kartı ve banka kartı (tüm bankalar)",
-          "Kapıda ödeme (+70 ₺ tahsilat bedeli)",
+          ...(COD_ENABLED ? ["Kapıda ödeme (+70 ₺ tahsilat bedeli)"] : []),
         ].map((item, i) => (
           <li key={i} className="flex gap-4 text-sm">
             <span className="flex-shrink-0 mt-0.5" style={{ color: "#c9a84c" }}>—</span>
