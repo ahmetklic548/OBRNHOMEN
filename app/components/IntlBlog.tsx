@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { INTL_UI, getPost, postsByLang, type IntlLang } from "@/lib/intlBlog";
 import { WHATSAPP_URL } from "@/lib/storeNav";
 

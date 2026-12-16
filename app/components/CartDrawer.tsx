@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { useCart } from "./CartContext";
 import { useWholesaleList } from "./WholesaleListContext";
 import Image from "next/image";

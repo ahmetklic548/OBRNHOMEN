@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { LEGAL_LINKS, LEGAL_UPDATED } from "@/lib/legal";
 
 export type LegalSection = { title: string; body: React.ReactNode };

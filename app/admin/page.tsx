@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { getAllProducts } from "@/lib/products";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 
 export default function AdminDashboard() {
   const [firestoreCount, setFirestoreCount] = useState<number | null>(null);

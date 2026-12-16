@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import Image from "next/image";
 import { useRef, useState, useEffect, startTransition } from "react";
 

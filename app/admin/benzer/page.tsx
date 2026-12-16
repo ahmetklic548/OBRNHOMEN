@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import pairs from "@/data/similar.json";

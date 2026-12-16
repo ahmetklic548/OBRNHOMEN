@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { IslamicStar, IslamicDivider } from "@/app/components/IslamicOrnament";
 import PurchaseTracker from "@/app/components/PurchaseTracker";
 import OrderConfirmation from "./OrderConfirmation";

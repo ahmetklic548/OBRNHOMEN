@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import type { Product } from "@/lib/products";
 
 interface Props {

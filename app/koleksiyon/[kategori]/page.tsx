@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { getProductsByCategory, toCard, type Product } from "@/lib/products";
 import { CATEGORIES, categoryBySlug } from "@/lib/categories";
 import { LANDINGS, landingBySlug, landingProducts, categorySeo, type SeoBlock } from "@/lib/seoContent";

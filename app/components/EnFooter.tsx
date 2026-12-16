@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { INSTAGRAM_URL, WHATSAPP_URL, CONTACT_EMAIL, STORE_ADDRESS } from "@/lib/storeNav";
 import { CATEGORIES } from "@/lib/categories";
 import { EN_CATEGORIES } from "@/lib/en";

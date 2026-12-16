@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { notFound } from "next/navigation";
 import { getProductBySlug, getAllSlugs, getProductsByCategory } from "@/lib/products";
 import { categoryByName } from "@/lib/categories";

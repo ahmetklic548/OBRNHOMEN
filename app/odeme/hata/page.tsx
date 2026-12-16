@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { IslamicStar } from "@/app/components/IslamicOrnament";
 
 export default function OdemeHata() {

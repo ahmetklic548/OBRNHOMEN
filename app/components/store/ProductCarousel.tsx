@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import type { Product } from "@/lib/products";
 import ProductCard from "./ProductCard";
 import { useHiddenSlugs } from "@/lib/hidden";

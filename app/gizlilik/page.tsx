@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import LegalPage, { Items } from "@/app/components/LegalPage";
 import CookieSettingsButton from "@/app/components/CookieSettingsButton";
 import { SELLER } from "@/lib/legal";

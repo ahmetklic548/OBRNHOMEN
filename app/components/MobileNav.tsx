@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { usePathname } from "next/navigation";
 import { EN_CATEGORIES } from "@/lib/en";
 import { AR_CATEGORIES } from "@/lib/ar";

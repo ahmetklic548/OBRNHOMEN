@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import WholesaleLeadForm from "@/app/components/WholesaleLeadForm";
 import { WHATSAPP_URL } from "@/lib/storeNav";
 

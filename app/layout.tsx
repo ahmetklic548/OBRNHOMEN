@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Lora } from "next/font/google";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { CartProvider } from "@/app/components/CartContext";
 import { AuthProvider } from "@/app/components/AuthProvider";
 import { WishlistProvider } from "@/app/components/WishlistContext";

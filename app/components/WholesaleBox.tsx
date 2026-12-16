@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Hint from "./Hint";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { WHOLESALE_TIERS, WHOLESALE_MIN_TOTAL, unitPriceFor, tierPct } from "@/lib/pricing";
 import { useWholesaleList, type WholesaleItem } from "./WholesaleListContext";
 import { isPack, unitWord, qtyText } from "@/lib/pack";

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 import { useWholesaleList, type WholesaleItem } from "@/app/components/WholesaleListContext";
 import { cartMeta } from "@/app/components/CartContext";
 import { WHOLESALE_MIN_TOTAL } from "@/lib/pricing";

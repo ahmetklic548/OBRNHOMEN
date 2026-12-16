@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { collection, getDocs, deleteDoc, doc, orderBy, query } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import Link from "next/link";
+import Link from "@/app/components/Link";
 
 interface FProduct {
   id: string;
