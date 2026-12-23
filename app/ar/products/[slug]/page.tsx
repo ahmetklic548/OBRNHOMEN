@@ -6,6 +6,8 @@ import { categoryByName } from "@/lib/categories";
 import { arName, arColor, arCategory, arDetails } from "@/lib/ar";
 import { WHATSAPP_URL } from "@/lib/storeNav";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }

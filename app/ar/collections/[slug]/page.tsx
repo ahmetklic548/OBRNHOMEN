@@ -6,6 +6,8 @@ import { getProductsByCategory } from "@/lib/products";
 import { CATEGORIES, categoryBySlug } from "@/lib/categories";
 import { AR_CATEGORIES, arName } from "@/lib/ar";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
 }

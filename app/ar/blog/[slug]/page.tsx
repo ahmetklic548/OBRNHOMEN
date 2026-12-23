@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { IntlBlogPost } from "@/app/components/IntlBlog";
 import { getPost, postsByLang } from "@/lib/intlBlog";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return postsByLang("ar").map((p) => ({ slug: p.slug }));
 }

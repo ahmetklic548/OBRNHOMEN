@@ -12,6 +12,8 @@ import ProductReviews from "@/app/components/ProductReviews";
 import { salePrice } from "@/lib/pricing";
 import { productSeoTitle, productSeoDescription } from "@/lib/seo";
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
 }

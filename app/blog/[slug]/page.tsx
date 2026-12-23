@@ -652,6 +652,8 @@ Hediyenin sunumu en az içeriği kadar önemlidir. Özel bayramlık ambalaj ve k
   },
 };
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return Object.keys(posts).map((slug) => ({ slug }));
 }
