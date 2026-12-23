@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sinirAsildi, COK_ISTEK } from "@/lib/rateLimit";
+import { bultenIptalLink } from "@/lib/bultenIptal";
 
 export async function POST(req: NextRequest) {
   if (sinirAsildi(req, "newsletter", 5, 10 * 60_000)) return NextResponse.json(COK_ISTEK, { status: 429 });
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
               Koleksiyonu Gör
             </a>
             <p style="font-size: 11px; color: #555; margin-top: 40px;">
-              Bu e-postayı almak istemiyorsanız <a href="#" style="color: #86868B;">aboneliğinizi iptal edebilirsiniz</a>.
+              Bu e-postayı almak istemiyorsanız <a href="${bultenIptalLink(email)}" style="color: #86868B;">aboneliğinizi iptal edebilirsiniz</a>.
             </p>
           </div>
         `,

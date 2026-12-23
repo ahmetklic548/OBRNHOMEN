@@ -54,7 +54,7 @@ const jsonLd = [
     priceRange: "₺₺",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Beyazıt Mah., Mahmutpaşa Yokuşu, Büyük Çorapçı Han D:219/10-1",
+      streetAddress: "Mercan Mah., Mahmutpaşa Yokuşu Cad., Büyük Çorapçı Han No:155 Z01",
       addressLocality: "Fatih",
       addressRegion: "İstanbul",
       postalCode: "34116",
