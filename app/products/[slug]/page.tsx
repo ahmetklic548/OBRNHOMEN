@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "@/app/components/Link";
 import { categoryHref } from "@/lib/categories";
 import type { Metadata } from "next";
-import { getAllSlugs, getProductBySlug, getProductsByCategory } from "@/lib/products";
+import { getAllProducts, getAllSlugs, getProductBySlug, getProductsByCategory } from "@/lib/products";
 import StackedImages from "@/app/components/StackedImages";
 import ProductInfo from "@/app/components/ProductInfo";
 import productInfo from "@/data/product-info.json";
@@ -10,9 +10,14 @@ import { TEXT_FIXES } from "@/lib/productCuration";
 import RecentlyViewed from "@/app/components/RecentlyViewed";
 import ProductReviews from "@/app/components/ProductReviews";
 import { salePrice } from "@/lib/pricing";
+import BirlikteAl, { type BirlikteItem } from "@/app/components/BirlikteAl";
 import { productSeoTitle, productSeoDescription } from "@/lib/seo";
 
 export const dynamicParams = false;
+
+/** Birlikte al: dağıtmalık set bileşenleri (Tafta seccade, inci tesbih, takke, misvak, yasin cüzü, yazma) */
+const TAMAMLAYICI_SKUS = ["OBR-SEC-0023", "OBR-TES-0006", "OBR-TAK-0001", "OBR-MIS-0005", "OBR-KIT-0007", "OBR-ESA-0012"];
+const TAMAMLAYICI_KATEGORILER = new Set(["Tesbih", "Seccade", "Hediyelik Setler", "Takke & Yüzük", "Misvak, Esans & Sürme", "Yasin & Dini Kitaplar", "Eşarp, Yazma & Örtü", "Hac Umre Kafile Setleri", "İhram & Hac Malzemeleri"]);
 
 export async function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -77,6 +82,18 @@ export default async function ProductPage({
     .filter(p => p.slug !== product.slug && p.inStock && p.images[0])
     .slice(0, 4);
 
+  // Birlikte al (paketli/dağıtmalık ürünlerde): kendisi + sadece farklı kategoriden 3 tamamlayıcı (aynı kategori "benzer ürünler"de zaten var)
+  const komple = getAllProducts();
+  const birlikte: BirlikteItem[] = TAMAMLAYICI_KATEGORILER.has(product.category) && product.inStock && (product.quantity ?? 1) > 1
+    ? [product, ...TAMAMLAYICI_SKUS
+        .map(sku => komple.find(p => p.sku === sku))
+        .filter((p): p is NonNullable<typeof p> => !!p && p.inStock && p.slug !== product.slug && p.category !== product.category && !!p.images[0])
+        .slice(0, 3)
+      ].map(p => ({ slug: p.slug, name: p.name, price: salePrice(p.price, p.slug), image: p.images[0] ?? "", code: p.sku ?? p.id,
+        variant: [p.color, p.size && p.size !== "Tek Ebat" ? p.size : null].filter(Boolean).join(" · ") || undefined,
+        packQty: (p.quantity ?? 1) > 1 ? p.quantity : undefined }))
+    : [];
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -140,6 +157,8 @@ export default async function ProductPage({
           </div>
         </div>
       </div>
+
+      {birlikte.length >= 3 && <BirlikteAl items={birlikte} />}
 
       {/* Ürün yorumları */}
       <ProductReviews slug={product.slug} name={product.name} trendyolUrl={ek?.u} />
