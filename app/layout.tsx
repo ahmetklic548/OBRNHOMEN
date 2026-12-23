@@ -17,6 +17,7 @@ import NewsletterPopup from "@/app/components/NewsletterPopup";
 import ScrollToTop from "@/app/components/ScrollToTop";
 import RefCapture from "@/app/components/RefCapture";
 import CookieConsent from "@/app/components/CookieConsent";
+import AdminPublishBar from "@/app/components/AdminPublishBar";
 import { LEGAL_LINKS, SELLER } from "@/lib/legal";
 import { CATEGORY_LINKS, UTILITY_LINKS, WHATSAPP_URL, INSTAGRAM_URL, STORE_ADDRESS, CONTACT_EMAIL } from "@/lib/storeNav";
 import "./globals.css";
@@ -180,6 +181,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <TurkceOnly><NewsletterPopup /></TurkceOnly>
             <RefCapture />
+            <AdminPublishBar />
           </AuthProvider>
           </WholesaleListProvider>
           </WishlistProvider>

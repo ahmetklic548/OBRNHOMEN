@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { doc, getDoc, setDoc, updateDoc, deleteField } from "firebase/firestore";
 import { db } from "@/lib/firebase";
-import { adminHeaders } from "@/lib/adminClient";
+import { publishSite } from "@/lib/siteEdits";
 import { useIsAdmin } from "./AdminProductTools";
 
 type Edit = { price?: number; name?: string; inStock?: boolean };
@@ -30,15 +30,7 @@ export default function AdminEditPanel({ sku, name, price, inStock }: { sku: str
 
   if (!isAdmin) return null;
 
-  const publish = async () => {
-    try {
-      const r = await fetch("/api/deploy", { method: "POST", headers: await adminHeaders() });
-      const j = await r.json().catch(() => ({}));
-      return r.ok ? "Yayın başlatıldı: 2-3 dakika içinde sitede görünür." : `Kaydedildi ama yayın başlatılamadı (${j.error ?? r.status}). Bir sonraki yayında uygulanır.`;
-    } catch {
-      return "Kaydedildi ama yayın başlatılamadı. Bir sonraki yayında uygulanır.";
-    }
-  };
+  const publish = async () => (await publishSite()).msg;
 
   const save = async () => {
     const price2 = Number(String(p).replace(",", "."));
