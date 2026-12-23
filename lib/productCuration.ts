@@ -36,9 +36,21 @@ function jelatinToTul(s: string): string {
     .replace(/jelatin/g, "tül kese");
 }
 
-export const TEXT_FIXES: Record<string, (s: string) => string> = Object.fromEntries(
-  TUL_KESE_SKUS.map((sku) => [sku, jelatinToTul]),
-);
+/** Trendyol başlıklarından gelen yazım hataları (Lüx, Dagitmalik) — 2026-12-23 rakip analizi sonrası. */
+const YAZIM_SKUS = ["OBR-HED-0033", "OBR-HED-0044", "OBR-HED-0059", "OBR-HED-0060", "OBR-HED-0061", "OBR-HED-0062", "OBR-HED-0063", "OBR-HED-0064", "OBR-HED-0065", "OBR-HED-0066", "OBR-HED-0071", "OBR-CEY-0001", "OBR-CEY-0015", "OBR-CEY-0035", "OBR-CEY-0078", "OBR-KAF-0002", "OBR-KAF-0003", "OBR-KAF-0009", "OBR-KAF-0010", "OBR-KUR-0042", "OBR-KIT-0041", "OBR-KIT-0042", "OBR-KIT-0043", "OBR-KIT-0044", "OBR-KIT-0045", "OBR-KIT-0046", "OBR-KIT-0047", "OBR-SEC-0009", "OBR-SEC-0010", "OBR-SEC-0011", "OBR-SEC-0012", "OBR-SEC-0013", "OBR-SEC-0014", "OBR-SEC-0021", "OBR-SEC-0022", "OBR-SEC-0023", "OBR-SEC-0037", "OBR-SEC-0054", "OBR-TES-0001", "OBR-TES-0003", "OBR-TES-0005", "OBR-TES-0006", "OBR-TES-0007", "OBR-TES-0008", "OBR-TES-0009", "OBR-TES-0010", "OBR-TES-0011", "OBR-TES-0012", "OBR-TES-0013", "OBR-TES-0014", "OBR-TES-0015", "OBR-TES-0016", "OBR-TES-0017", "OBR-TES-0018", "OBR-TES-0033", "OBR-TES-0036", "OBR-ESA-0006", "OBR-ESA-0012", "OBR-ESA-0013", "OBR-IHR-0001", "OBR-TAK-0003", "OBR-MIS-0003", "OBR-MIS-0008", "OBR-MIS-0009"];
+
+function yazimDuzelt(s: string): string {
+  return s
+    .replace(/\bL[uü]x\b/g, "Lüks")
+    .replace(/\bLUX\b/g, "LÜKS")
+    .replace(/Dag[ıi]tmal[ıi]k/g, "Dağıtmalık")
+    .replace(/Dağitmal[ıi]k/g, "Dağıtmalık");
+}
+
+export const TEXT_FIXES: Record<string, (s: string) => string> = {
+  ...Object.fromEntries(YAZIM_SKUS.map((sku) => [sku, yazimDuzelt])),
+  ...Object.fromEntries(TUL_KESE_SKUS.map((sku) => [sku, (s: string) => yazimDuzelt(jelatinToTul(s))])),
+};
 
 /**
  * Elle fiyat düzeltmesi (SKU → baz fiyat ₺). sync-trendyol products.json'ı ezdiği için burada tutulur.
@@ -106,4 +118,21 @@ export const PRICE_OVERRIDES: Record<string, number> = {
   "OBR-CEY-0071": 1999,
   // 15'li: 180 ₺/adet × 15 = 2.700 ₺ gösterilen
   "OBR-HED-0060": 2700,
+  // Aynı ürünün renk fiyatları tek fiyata çekildi (kullanıcı onayı A, 2026-12-23)
+  "OBR-HED-0005": 629,
+  "OBR-HED-0007": 629,
+  "OBR-HED-0008": 629,
+  "OBR-HED-0009": 629,
+  "OBR-HED-0010": 629,
+  "OBR-CEY-0002": 299,
+  "OBR-CEY-0050": 429,
+  "OBR-SEC-0003": 367,
+  "OBR-SEC-0004": 369.99,
+  "OBR-SEC-0016": 555,
+  "OBR-SEC-0018": 555,
+  "OBR-SEC-0019": 555,
+  "OBR-TES-0007": 299,
+  "OBR-TES-0015": 299,
+  "OBR-ESA-0001": 99,
+  "OBR-ESA-0003": 99,
 };

@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "@/app/components/Link";
 import { useWholesaleList, type WholesaleItem } from "@/app/components/WholesaleListContext";
-import { cartMeta } from "@/app/components/CartContext";
-import { WHOLESALE_MIN_TOTAL } from "@/lib/pricing";
+import { cartMeta, useCart } from "@/app/components/CartContext";
+import { WHOLESALE_MIN_TOTAL, unitPriceFor } from "@/lib/pricing";
 import { WHATSAPP_URL } from "@/lib/storeNav";
 import { prepare, searchProducts } from "@/lib/search";
 import { useHiddenSlugs } from "@/lib/hidden";
@@ -188,7 +188,7 @@ export default function ToptanClient({ products: allProducts, categories }: { pr
         <section aria-label="Hazır kafile paketleri" className="min-w-0 lg:col-span-2">
           <h2 className="text-lg" style={{ fontFamily: "var(--font-playfair), Georgia, serif", color: "#0a0a0a" }}>
             Hazır Kafile Paketleri
-            <Hint>Kişi sayısını seçip &ldquo;Listeye Ekle&rdquo;ye basın; paketteki her üründen herkese bir tane düşecek şekilde listenize eklenir. Sonra listede adetleri değiştirebilir, ürün ekleyip çıkarabilirsiniz.</Hint>
+            <Hint>Kişi sayısını seçin; paket tutarını görürsünüz. &ldquo;Sepete Ekle&rdquo; ile kartla hemen ödeyebilir, &ldquo;Listeye Ekle&rdquo; ile büyük alımlar için WhatsApp teklif listenize ekleyebilirsiniz. Paketteki her üründen herkese bir tane düşer.</Hint>
           </h2>
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             {PACKAGES.map(pk => <PackageCard key={pk.id} pk={pk} products={allProducts} onAdd={(slug, qty) => {
@@ -428,7 +428,7 @@ export default function ToptanClient({ products: allProducts, categories }: { pr
   );
 }
 
-const PEOPLE = [20, 30, 40, 50, 100];
+const PEOPLE = [10, 20, 30, 40, 50, 100];
 
 /** Hazır paket kartı: kişi sayısına göre her üründen kaç paket gerektiğini hesaplayıp listeye ekler */
 function PackageCard({
@@ -442,11 +442,24 @@ function PackageCard({
 }) {
   const [people, setPeople] = useState(40);
   const [added, setAdded] = useState(false);
+  const [bought, setBought] = useState(false);
+  const cart = useCart();
   const rows = pk.items
     .map(it => ({ ...it, p: products.find(x => x.slug === it.slug) }))
     .filter((r): r is typeof r & { p: ToptanProduct } => !!r.p);
   const packsFor = (p: ToptanProduct) => Math.ceil(people / Math.max(1, p.packQty ?? 1));
   const image = products.find(x => x.slug === pk.imageSlug)?.image ?? rows[0]?.p.image;
+
+  // Sepetteki kademeli birim fiyatla paket tutarı (ödemedeki hesapla aynı)
+  const packTotal = Math.round(rows.reduce((sum, r) => {
+    const n = packsFor(r.p);
+    return sum + unitPriceFor(r.p.price, n, r.p.slug) * n;
+  }, 0));
+  const addToCart = () => {
+    for (const r of rows) cart.add(toItem(r.p), packsFor(r.p));
+    setBought(true);
+    setTimeout(() => setBought(false), 4000);
+  };
 
   const addAll = () => {
     for (const r of rows) onAdd(r.p.slug, packsFor(r.p));
@@ -474,6 +487,10 @@ function PackageCard({
           ))}
         </ul>
         <div className="mt-auto pt-4">
+          <p className="mb-2 text-[13px] text-stone-600">
+            {people} kişilik paket tutarı: <strong className="text-stone-900">{packTotal.toLocaleString("tr-TR")} ₺</strong>
+            <span className="text-stone-400"> (kişi başı ≈ {Math.round(packTotal / people).toLocaleString("tr-TR")} ₺, toplu alım indirimi dahil)</span>
+          </p>
           <p className="mb-1.5 text-[13px] font-medium text-stone-700">Kaç kişilik?</p>
           <div className="mb-3 flex flex-wrap gap-1.5">
             {PEOPLE.map(n => (
@@ -496,6 +513,17 @@ function PackageCard({
           >
             {added ? "✓ Listeye eklendi" : `${people} Kişilik Paketi Listeye Ekle`}
           </button>
+          <button
+            type="button"
+            onClick={addToCart}
+            className="mt-2 w-full rounded-md border py-3 text-[14px] font-semibold"
+            style={bought ? { background: "#1f9d55", color: "#fff", borderColor: "#1f9d55" } : { borderColor: "#1a1208", color: "#1a1208", background: "#fff" }}
+          >
+            {bought ? "✓ Sepete eklendi" : `${people} Kişilik Paketi Sepete Ekle (kartla öde)`}
+          </button>
+          {bought && (
+            <Link href="/checkout" className="mt-2 block text-center text-[13px] font-medium text-stone-700 underline">Ödemeye geç →</Link>
+          )}
         </div>
       </div>
     </div>
