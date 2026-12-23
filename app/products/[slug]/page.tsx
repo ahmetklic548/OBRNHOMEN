@@ -10,6 +10,7 @@ import { TEXT_FIXES } from "@/lib/productCuration";
 import RecentlyViewed from "@/app/components/RecentlyViewed";
 import ProductReviews from "@/app/components/ProductReviews";
 import { salePrice } from "@/lib/pricing";
+import AdminEditPanel from "@/app/components/AdminEditPanel";
 import BirlikteAl, { type BirlikteItem } from "@/app/components/BirlikteAl";
 import { productSeoTitle, productSeoDescription } from "@/lib/seo";
 
@@ -145,6 +146,8 @@ export default async function ProductPage({
           )}
         </nav>
       </div>
+
+      {product.sku && <AdminEditPanel sku={product.sku} name={product.name} price={salePrice(product.price, product.slug)} inStock={product.inStock} />}
 
       {/* Main — stacked images left, sticky info right */}
       <div className="max-w-screen-xl mx-auto px-6 pb-16">

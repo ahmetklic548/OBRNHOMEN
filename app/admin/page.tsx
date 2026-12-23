@@ -47,6 +47,13 @@ export default function AdminDashboard() {
           Ürünleri Yönet
         </Link>
         <Link
+          href="/admin/duzenlemeler"
+          className="px-6 py-3 text-xs tracking-[0.2em] uppercase text-center border transition-colors hover:border-[#c9a84c]"
+          style={{ borderColor: "#e5e5e5", color: "#1D1D1F" }}
+        >
+          Fiyat Düzenlemeleri
+        </Link>
+        <Link
           href="/admin/urunler/yeni"
           className="px-6 py-3 text-xs tracking-[0.2em] uppercase text-center border transition-colors hover:border-[#c9a84c]"
           style={{ borderColor: "#e5e5e5", color: "#1D1D1F" }}

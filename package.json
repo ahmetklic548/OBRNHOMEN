@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "sync:trendyol": "node scripts/sync-trendyol.mjs",
-    "prebuild": "node scripts/sync-hidden.mjs",
+    "prebuild": "node scripts/sync-hidden.mjs && node scripts/sync-edits.mjs",
     "classify": "node scripts/classify.mjs"
   },
   "dependencies": {

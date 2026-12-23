@@ -1,6 +1,6 @@
 import productsData from "@/data/products.json";
 import priceMarkup from "@/data/price-markup.json";
-import { HIDDEN_SLUGS, COVER_IMAGE_INDEX, TEXT_FIXES, PRICE_OVERRIDES } from "@/lib/productCuration";
+import { HIDDEN_SLUGS, COVER_IMAGE_INDEX, TEXT_FIXES, PRICE_OVERRIDES, SITE_EDITS } from "@/lib/productCuration";
 import { CATEGORIES } from "@/lib/categories";
 import { HEDIYE_POSETI } from "@/lib/hediyePoseti";
 
@@ -43,10 +43,17 @@ function withTextFix(p: Product): Product {
   };
 }
 
+/** Admin'in sitede yaptığı ad / stok düzenlemesi (fiyat withPriceFix içinde) */
+function withSiteEdit(p: Product): Product {
+  const e = p.sku ? SITE_EDITS[p.sku] : undefined;
+  if (!e) return p;
+  return { ...p, name: e.name ?? p.name, inStock: e.inStock ?? p.inStock };
+}
+
 /** Tüm ürünler — ürün sayfaları gizli ürünlerde de açılsın diye */
 function withPriceFix(p: Product): Product {
   // Elle belirlenen fiyat önce; yoksa "Trendyol + %5" listesi (data/price-markup.json, 2026-12-07)
-  const price = p.sku ? PRICE_OVERRIDES[p.sku] ?? (priceMarkup as Record<string, number>)[p.sku] : undefined;
+  const price = p.sku ? SITE_EDITS[p.sku]?.price ?? PRICE_OVERRIDES[p.sku] ?? (priceMarkup as Record<string, number>)[p.sku] : undefined;
   return price ? { ...p, price } : p;
 }
 
@@ -56,7 +63,7 @@ function withCleanFeatures(p: Product): Product {
   return { ...p, features: p.features.filter((f) => !BOZUK_OZELLIK.test(f.trim())) };
 }
 
-const allProducts = [...(productsData as Product[]), HEDIYE_POSETI].map(withCleanFeatures).map(withCover).map(withTextFix).map(withPriceFix);
+const allProducts = [...(productsData as Product[]), HEDIYE_POSETI].map(withCleanFeatures).map(withCover).map(withTextFix).map(withPriceFix).map(withSiteEdit);
 /** Vitrinde görünenler — listeler, arama, sitemap, feed */
 const products = allProducts.filter((p) => !HIDDEN_SLUGS.has(p.slug));
 

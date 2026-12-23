@@ -8,6 +8,11 @@
  * ürün sayfası eski linkler kırılmasın diye açık kalır.
  */
 import siteHidden from "@/data/hidden.json";
+import siteEditsJson from "@/data/edits.json";
+
+/** Sitede admin'in yaptığı düzenlemeler (SKU → fiyat/ad/stok). scripts/sync-edits.mjs build öncesi Firestore'dan yazar. */
+export type SiteEdit = { price?: number; name?: string; inStock?: boolean };
+export const SITE_EDITS = siteEditsJson as Record<string, SiteEdit>;
 
 /** Admin'in sitede "Sil" ile kaldırdıkları (scripts/sync-hidden.mjs, build öncesi) + elle eklenenler */
 /** Vitrinde görünmez ama sipariş edilebilir: hediye poşeti sadece /hediyelik-hazirla özetinde eklenir */
