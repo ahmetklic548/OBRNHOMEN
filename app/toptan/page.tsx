@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WHOLESALE_LANGS } from "@/lib/intlAlt";
 import { getAllProducts, getAllCategories } from "@/lib/products";
 import { salePrice, WHOLESALE_MIN_TOTAL, WHOLESALE_TIERS } from "@/lib/pricing";
 import ToptanClient, { type ToptanProduct } from "./ToptanClient";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     description: "Ürünleri seçin, adetleri yazın, WhatsApp'tan toptan fiyat alın.",
     url: "https://www.obrnhomen.com/toptan",
   },
-  alternates: { canonical: "https://www.obrnhomen.com/toptan", languages: { "tr-TR": "https://www.obrnhomen.com/toptan", en: "https://www.obrnhomen.com/en/wholesale", fr: "https://www.obrnhomen.com/fr", "x-default": "https://www.obrnhomen.com/en/wholesale" } },
+  alternates: { canonical: "https://www.obrnhomen.com/toptan", languages: WHOLESALE_LANGS },
 };
 
 const MIN = WHOLESALE_MIN_TOTAL.toLocaleString("tr-TR");

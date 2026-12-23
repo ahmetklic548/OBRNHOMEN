@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
 import { notFound } from "next/navigation";
+import { collectionAlternates } from "@/lib/intlAlt";
 import { getProductsByCategory } from "@/lib/products";
 import { CATEGORIES, categoryBySlug } from "@/lib/categories";
 import { AR_CATEGORIES, arName } from "@/lib/ar";
@@ -10,8 +11,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const ar = AR_CATEGORIES[(await params).slug];
-  return ar ? { title: `${ar.name} بالجملة من إسطنبول`, description: ar.text } : {};
+  const slug = (await params).slug;
+  const ar = AR_CATEGORIES[slug];
+  return ar ? { title: `${ar.name} بالجملة من إسطنبول`, description: ar.text, alternates: collectionAlternates(slug, "ar") } : {};
 }
 
 export default async function ArCollectionPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WHOLESALE_LANGS } from "@/lib/intlAlt";
 import Link from "@/app/components/Link";
 import WholesaleLeadForm from "@/app/components/WholesaleLeadForm";
 import { WHATSAPP_URL } from "@/lib/storeNav";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   title: { absolute: "بيع الهدايا الإسلامية بالجملة من تركيا | سجاجيد ومسابح وهدايا رمضان والحج – OBRNHOMEN" },
   description:
     "مورّد جملة في إسطنبول لسجاجيد الصلاة والمسابح والمصاحف والعطور والإحرام وأطقم هدايا رمضان والعيد والحج والعمرة. بدون حدّ أدنى لإجمالي الطلب، طلبات متنوعة، وعلامة خاصة.",
-  alternates: { canonical: URL, languages: { ar: URL, en: "https://www.obrnhomen.com/en/wholesale", fr: "https://www.obrnhomen.com/fr", "tr-TR": "https://www.obrnhomen.com/toptan" } },
+  alternates: { canonical: URL, languages: WHOLESALE_LANGS },
   openGraph: { title: "هدايا إسلامية بالجملة من إسطنبول – OBRNHOMEN", description: "سجاجيد صلاة ومسابح ومصاحف وأطقم هدايا للمحلات حول العالم.", url: URL, locale: "ar_AR", type: "website" },
 };
 

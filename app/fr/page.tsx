@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WHOLESALE_LANGS } from "@/lib/intlAlt";
 import Link from "@/app/components/Link";
 import WholesaleLeadForm from "@/app/components/WholesaleLeadForm";
 import { WHATSAPP_URL } from "@/lib/storeNav";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     "coffret ramadan en gros", "coffret cadeau aid grossiste", "cadeaux hajj omra en gros", "fournisseur produits islamiques turquie",
     "grossiste islamique istanbul", "tapis de prière marque blanche",
   ],
-  alternates: { canonical: URL, languages: { fr: URL, en: "https://www.obrnhomen.com/en/wholesale", "tr-TR": "https://www.obrnhomen.com/toptan", "x-default": "https://www.obrnhomen.com/en/wholesale" } },
+  alternates: { canonical: URL, languages: WHOLESALE_LANGS },
   openGraph: { title: "Grossiste articles islamiques à Istanbul – OBRNHOMEN", description: "Tapis de prière, tasbihs, Corans et coffrets Ramadan, Hajj & Omra pour les boutiques.", url: URL, locale: "fr_FR", type: "website" },
 };
 

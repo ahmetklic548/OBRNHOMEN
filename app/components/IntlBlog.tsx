@@ -12,10 +12,10 @@ function renderContent(content: string) {
       const isLi = line.startsWith("- ");
       const inner = parts.map((p, j) => (j % 2 === 1 ? <strong key={j}>{p}</strong> : p));
       return isLi
-        ? <li key={i} className="text-sm leading-relaxed mb-1.5 ml-4 list-disc" style={{ color: "#555" }}>{inner}</li>
+        ? <li key={i} className="text-sm leading-relaxed mb-1.5 ms-4 list-disc" style={{ color: "#555" }}>{inner}</li>
         : <p key={i} className="text-sm leading-relaxed mb-3" style={{ color: "#444" }}>{inner}</p>;
     }
-    if (line.startsWith("- ") || /^\d+\. /.test(line)) return <li key={i} className="text-sm leading-relaxed mb-1.5 ml-4 list-disc" style={{ color: "#555" }}>{line.replace(/^(- |\d+\. )/, "")}</li>;
+    if (line.startsWith("- ") || /^\d+\. /.test(line)) return <li key={i} className="text-sm leading-relaxed mb-1.5 ms-4 list-disc" style={{ color: "#555" }}>{line.replace(/^(- |\d+\. )/, "")}</li>;
     if (line.trim() === "") return <div key={i} className="h-3" />;
     return <p key={i} className="text-sm leading-relaxed mb-3" style={{ color: "#555" }}>{line}</p>;
   });

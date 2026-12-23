@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/app/components/Link";
 import { notFound } from "next/navigation";
+import { collectionAlternates } from "@/lib/intlAlt";
 import { getProductsByCategory } from "@/lib/products";
 import { CATEGORIES, categoryBySlug } from "@/lib/categories";
 import { EN_CATEGORIES, enName } from "@/lib/en";
@@ -10,8 +11,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const en = EN_CATEGORIES[(await params).slug];
-  return en ? { title: `${en.name} Wholesale from Istanbul`, description: en.text } : {};
+  const slug = (await params).slug;
+  const en = EN_CATEGORIES[slug];
+  return en ? { title: `${en.name} Wholesale from Istanbul`, description: en.text, alternates: collectionAlternates(slug, "en") } : {};
 }
 
 export default async function EnCollectionPage({ params }: { params: Promise<{ slug: string }> }) {
