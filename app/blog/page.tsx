@@ -21,6 +21,14 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    slug: "ramazan-2027-hediye-rehberi",
+    title: "Ramazan 2027 Hediye Rehberi: İftar, Hatim ve Toplu Hediyelik",
+    excerpt: "Ramazan 2027 için iftar daveti, hatim programı ve toplu dağıtım hediyelik fikirleri; ne zaman sipariş verilmeli, kaç adet hesaplanmalı.",
+    category: "Rehber",
+    date: "2026-12-24",
+    readTime: "5 dk",
+  },
+  {
     slug: "hac-umre-hediyesi-nasil-secilir",
     title: "Hac ve Umre Hediyeliği Nasıl Seçilir?",
     excerpt: "Hac veya umreden dönen sevdiklerinize en anlamlı hediyeyi seçmek için bilmeniz gerekenler.",

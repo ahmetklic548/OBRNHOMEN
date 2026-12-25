@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getDirtyCount, onDirtyChange, publishSite } from "@/lib/siteEdits";
+import { watchPending, publishSite } from "@/lib/siteEdits";
 import { useIsAdmin } from "./AdminProductTools";
 
 /** Admin'e özel alt şerit: kaydedilmiş ama yayınlanmamış düzenleme varsa "Yayınla" düğmesi */
@@ -12,10 +12,9 @@ export default function AdminPublishBar() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    const sync = () => setN(getDirtyCount());
-    sync();
-    return onDirtyChange(sync);
-  }, []);
+    if (!isAdmin) return;
+    return watchPending((pending) => setN(pending));
+  }, [isAdmin]);
 
   if (!isAdmin || (n === 0 && !msg)) return null;
   const go = async () => {

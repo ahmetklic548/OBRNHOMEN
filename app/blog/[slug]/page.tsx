@@ -105,7 +105,7 @@ Mevlüt törenleri, doğum, ölüm yıl dönümü veya özel günlerde düzenlen
 
 ## Toplu Sipariş Avantajları
 
-50 adet ve üzeri siparişlerde özel fiyat ve ücretsiz kargo avantajından yararlanabilirsiniz. Mevlüt organizasyonunuzun tarihini ve ürün tercihlerinizi WhatsApp üzerinden iletmeniz yeterlidir.
+Adet arttıkça sepette kademeli indirim uygulanır, 2.000 ₺ ve üzeri siparişlerde kargo ücretsizdir. Mevlüt organizasyonunuzun tarihini ve ürün tercihlerinizi WhatsApp üzerinden iletmeniz yeterlidir.
     `,
     related: [
       { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
@@ -291,7 +291,7 @@ Toplu hediyelik genellikle şu durumlar için tercih edilir:
 **Adım 3:** 24 saat içinde özel toplu fiyat ve kargo koşullarınızı paylaşırız.
 **Adım 4:** Ödeme sonrası paketleme ve kargo takip numarası iletilir.
 
-50 adet ve üzeri siparişlerde **ücretsiz kargo** ve **özel fiyat** uygulanmaktadır. OBRNHOMEN WhatsApp: +90 531 955 68 30
+Adet arttıkça sepette kademeli indirim uygulanır; 2.000 ₺ ve üzeri siparişlerde **kargo ücretsizdir**. OBRNHOMEN WhatsApp: +90 531 955 68 30
     `,
     related: [
       { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
@@ -332,7 +332,7 @@ Nişan organizasyonlarında genellikle daha küçük ve sembolik hediyeler terci
 - Misvak seti
 - Küçük tesbih + kese
 
-50 adet ve üzeri toplu siparişlerde özel paketleme ve fiyat avantajı sunulmaktadır. Detaylar için WhatsApp: +90 531 955 68 30
+Toplu siparişlerde adet arttıkça kademeli indirim uygulanır. Detaylar için WhatsApp: +90 531 955 68 30
     `,
     related: [
       { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
@@ -487,7 +487,7 @@ Bayramlar, aile ve dostlarla bir araya gelme, sevinç paylaşma ve sevgi göster
 
 ## Toplu Bayram Hediyeliği
 
-Bayram ziyaretlerinizde misafir olduğunuz her eve ayrı hediye götürmek için toplu sipariş seçeneğini değerlendirebilirsiniz. OBRNHOMEN'de 10 adet ve üzeri siparişlerde özel fiyat uygulanmaktadır. Detaylar için WhatsApp: +90 531 955 68 30
+Bayram ziyaretlerinizde misafir olduğunuz her eve ayrı hediye götürmek için toplu sipariş seçeneğini değerlendirebilirsiniz. Adet arttıkça sepette kademeli indirim uygulanır; 2.000 ₺ ve üzeri siparişlerde kargo ücretsizdir. Detaylar için WhatsApp: +90 531 955 68 30
     `,
     related: [
       { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
@@ -525,7 +525,7 @@ Sünnet törenlerinde misafirlere dağıtılan hediyelikler genellikle şunlar o
 
 ## Kaç Adet Sipariş Verilmeli?
 
-Davetli sayısına göre hesaplama yapın ve %10 fazladan sipariş verin; son dakika davetliler için yedek bulundurmak önemlidir. OBRNHOMEN'de 50 adet ve üzeri siparişlerde ücretsiz kargo ve özel fiyat uygulanmaktadır. WhatsApp: +90 531 955 68 30
+Davetli sayısına göre hesaplama yapın ve %10 fazladan sipariş verin; son dakika davetliler için yedek bulundurmak önemlidir. OBRNHOMEN'de adet arttıkça sepette kademeli indirim uygulanır; 2.000 ₺ ve üzeri siparişlerde kargo ücretsizdir. WhatsApp: +90 531 955 68 30
     `,
     related: [
       { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
@@ -648,6 +648,63 @@ Hediyenin sunumu en az içeriği kadar önemlidir. Özel bayramlık ambalaj ve k
       { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
       { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
       { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
+    ],
+  },
+  "ramazan-2027-hediye-rehberi": {
+    title: "Ramazan 2027 Hediye Rehberi: İftar, Hatim ve Toplu Hediyelik",
+    excerpt: "Ramazan 2027 için iftar daveti, hatim programı ve toplu dağıtım hediyelik fikirleri; ne zaman sipariş verilmeli, kaç adet hesaplanmalı, hangi set ne için uygun.",
+    category: "Rehber",
+    date: "2026-12-24",
+    readTime: "5 dk",
+    content: `
+Ramazan ayı, paylaşmanın ve birlikte ibadet etmenin en yoğun yaşandığı zamandır. İftar davetleri, hatim ve mukabele programları, mahalle ve cami buluşmaları derken bu ay boyunca çok sayıda kişiye küçük bir hediye vermek isteyenlerin sayısı her yıl artıyor. Bu yazıda 2027 Ramazan'ına hazırlanırken hangi hediyenin ne için uygun olduğunu, ne zaman sipariş vermeniz gerektiğini ve kaç adet hesaplayacağınızı anlatıyoruz.
+
+## Ramazan 2027 Ne Zaman?
+
+2027 Ramazan'ı Şubat ayının ilk haftalarında başlıyor (yaklaşık 8 Şubat) ve Ramazan Bayramı Mart ayının ilk yarısına denk geliyor. Kesin günleri Diyanet takviminden kontrol edebilirsiniz. Önemli olan şu: Ramazan, Berat Kandili'nden (22 Ocak) birkaç hafta sonra geliyor, yani hediyelik siparişleri Ocak sonunda yoğunlaşmaya başlıyor.
+
+## Ramazan'da En Çok Tercih Edilen Hediyelikler
+
+**Yasin + Tesbih Seti:** Hatim ve mevlüt programlarında dağıtılan en klasik hediyedir. Kadife kaplı Yasin cüzü ve tesbih, tül kese içinde sunulduğunda hem şık görünür hem de kullanışlıdır. 10'lu paketler halinde tek renk veya karışık renk seçenekleri vardır.
+
+**Tesbih:** Ramazan boyunca zikir arttığı için tesbih her yaştan kişiye uygun, hiç yanlış olmayan bir hediyedir. Küçük ve hafif modeller dağıtım için, daha özenli modeller aile büyüklerine hediye için idealdir.
+
+**Seccade:** İftar davetine gittiğiniz ev sahibine ya da anne babaya vereceğiniz seccade, ay boyunca her namazda kullanılacağı için anlamlı bir hediyedir.
+
+**Namaz Örtüsü (Eşarp):** Hanım misafirler ve büyükler için düşünceli bir seçimdir. Seccade ile aynı renkte alınarak set hâline getirilebilir.
+
+**Kombine Hediyelik Setler:** Tesbih, seccade ve örtüden oluşan setler tek paket içinde hazır geldiği için seçim yapmayı kolaylaştırır.
+
+## Hangi Durumda Hangi Hediye?
+
+- **İftar davetine giderken:** Seccade veya tesbih seti (tek kişilik)
+- **Hatim ve mukabele programı:** 10'lu Yasin + tesbih setleri (kalabalık gruba uygun, toplu dağıtım için pratik)
+- **Cami, dernek veya mahalle iftarı:** Ekonomik tesbih setleri, toplu paketler
+- **Aile büyüklerine:** Seccade + namaz örtüsü seti
+- **Bayram öncesi:** Aynı ürünler, bayram ziyaretleri için
+
+## Ne Zaman Sipariş Vermeli?
+
+Ramazan'a yaklaştıkça sipariş yoğunluğu artar ve bazı renk ve modeller tükenebilir. Hatim veya iftar programınızın tarihi belliyse siparişi en az 10-15 gün önceden vermenizi öneririz. Böylece ürünleri elinize aldıktan sonra paketlemek ve dağıtım düzenlemek için zamanınız kalır.
+
+## Kaç Adet Sipariş Vermeli?
+
+Davetli sayısını belirleyin ve yaklaşık %10 fazlasını ekleyin. Son dakika gelen misafirler ve yedek için bu pay işinizi kolaylaştırır. 10 kişiden 100 kişiye kadar hazır paketlerimiz var ve bunları doğrudan sepetten kartla ödeyebilirsiniz. Farklı bir adet ya da karışım istiyorsanız WhatsApp'tan yazmanız yeterli.
+
+## Toplu Siparişte Nelere Dikkat Edilir?
+
+1. **Renk seçimi:** Tek renk set daha düzenli, karışık renk daha canlı görünür. Programınızın havasına göre karar verin.
+2. **Ambalaj:** Tül keseli paketler dağıtım için pratiktir, tek tek hediye paketine gerek kalmaz.
+3. **Teslim tarihi:** Programdan en az birkaç gün önce elinizde olacak şekilde planlayın.
+4. **Ürün kodu ve adet:** WhatsApp'tan yazarken ürün kodunu ve adedi söylemeniz işi hızlandırır.
+
+Ramazan hazırlığınız için ürünlerimizi inceleyebilir, toplu sipariş sorularınız için WhatsApp'tan bize ulaşabilirsiniz: +90 531 955 68 30
+    `,
+    related: [
+      { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
+      { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
+      { label: "Seccade Koleksiyonu", href: "/koleksiyon/seccade" },
+      { label: "Toplu Sipariş", href: "/toptan" },
     ],
   },
 };

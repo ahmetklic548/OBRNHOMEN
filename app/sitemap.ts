@@ -47,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "bebek-mevludu-hediyelik-fikirleri",
     "taziye-hediyesi-ne-verilir",
     "bayram-hediyesi-fikirleri",
+    "ramazan-2027-hediye-rehberi",
   ];
 
   const blogUrls = blogSlugs.map((slug) => ({
