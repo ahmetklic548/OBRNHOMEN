@@ -49,10 +49,10 @@ export function unitPriceFor(saleUnit: number, qty: number, slug?: string): numb
   return Math.round(saleUnit * (1 - tierPct(qty, slug) / 100) * 100) / 100;
 }
 
-export const SHIPPING_FEE       = 200;
+export const SHIPPING_FEE       = 350;
 export const FREE_SHIPPING_OVER = 2000;
 /** Toptan Sipariş sayfasında WhatsApp fiyat talebi için minimum liste tutarı (site fiyatlarıyla) */
-export const WHOLESALE_MIN_TOTAL = 30000;
+export const WHOLESALE_MIN_TOTAL = 0; // 2026-12-26: asgari liste tutari kaldirildi
 export const VALID_COUPONS: Record<string, number> = { HOSGELDIN10: 10 };
 
 /** Sepet toplamı (indirimli fiyatlarla) → kupon indirimi, kargo, ödenecek tutar.

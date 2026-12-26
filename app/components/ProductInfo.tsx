@@ -7,7 +7,7 @@ import { useCart, cartMeta } from "./CartContext";
 import { trackView } from "./RecentlyViewed";
 import { trackViewItem, trackAddToCart, trackBeginCheckout } from "@/lib/analytics";
 import type { Product } from "@/lib/products";
-import { salePrice, unitPriceFor, tierPct, COD_ENABLED } from "@/lib/pricing";
+import { salePrice, unitPriceFor, tierPct, COD_ENABLED, SHIPPING_FEE } from "@/lib/pricing";
 import WholesaleBox from "./WholesaleBox";
 import TrendyolBadge from "./TrendyolBadge";
 import DeliveryCheck, { TrustBlock } from "./DeliveryCheck";
@@ -171,7 +171,7 @@ export default function ProductInfo({ product, aciklama }: { product: Product; a
           {salePrice(product.price, product.slug).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺
         </p>
         <p className="mt-2 text-[13px] text-stone-500">
-          KDV dahil{product.quantity && product.quantity > 1 ? ` · paket fiyatı (${product.quantity} adet)` : ""} · Kargo 200 ₺, 2.000 ₺ ve üzeri bedava
+          KDV dahil{product.quantity && product.quantity > 1 ? ` · paket fiyatı (${product.quantity} adet)` : ""} · Kargo {SHIPPING_FEE} ₺, 2.000 ₺ ve üzeri bedava
         </p>
         {product.quantity && product.quantity > 1 && (
           <p className="mt-1 text-[14px] font-medium text-stone-700">
@@ -326,7 +326,7 @@ export default function ProductInfo({ product, aciklama }: { product: Product; a
         <Accordion title="Kargo & Teslimat">
           <div className="space-y-2">
             <p>2000 ₺ ve üzeri siparişlerde kargo ücretsizdir.</p>
-            <p>2000 ₺ altı siparişlerde 200 ₺ kargo ücreti uygulanır.</p>
+            <p>2000 ₺ altı siparişlerde {SHIPPING_FEE} ₺ kargo ücreti uygulanır.</p>
             <p>Stoktaki ürünler çoğunlukla 1–2 gün içinde kargoya verilir (en geç 3 iş günü).</p>
             <p>Çoğu sipariş 2–3 gün içinde elinizdedir; yoğun dönemlerde süre uzayabilir.</p>
             <p>Belirli bir tarihe (mevlit, davet, yolculuk) yetişmesi gerekiyorsa yukarıdan tarihi seçin veya bize yazın. Ertesi güne ihtiyacınız varsa sipariş vermeden önce WhatsApp&apos;tan yazın.</p>
