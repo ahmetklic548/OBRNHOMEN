@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { unitPriceFor } from "@/lib/pricing";
+export { cartMeta } from "./CartContext.meta";
 
 export interface CartItem {
   slug: string;
@@ -15,12 +16,6 @@ export interface CartItem {
   variant?: string;
   /** Paketteki adet (10'lu → 10); qty paket sayısıdır — lib/pack.ts */
   packQty?: number;
-}
-
-/** Sepete eklerken ürün kodu + renk/ebat bilgisini çıkarır */
-export function cartMeta(p: { id: string; sku?: string; color: string | null; size: string | null; quantity?: number }) {
-  const variant = [p.color, p.size && p.size !== "Tek Ebat" ? p.size : null].filter(Boolean).join(" · ");
-  return { code: p.sku ?? p.id, variant: variant || undefined, packQty: (p.quantity ?? 1) > 1 ? p.quantity : undefined };
 }
 
 interface CartCtx {

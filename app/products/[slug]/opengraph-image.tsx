@@ -48,7 +48,7 @@ export default async function Image({
               textTransform: "uppercase",
             }}
           >
-            OBRNHOMEN · {category}
+            {`OBRNHOMEN · ${category}`}
           </div>
           <div
             style={{

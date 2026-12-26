@@ -1,5 +1,5 @@
 "use client";
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -11,6 +11,7 @@ import Image from "next/image";
 import { unitPriceFor, tierPct, nextTier, orderTotals, QUOTE_FROM_QTY, FREE_SHIPPING_OVER } from "@/lib/pricing";
 import { isPack, unitWord } from "@/lib/pack";
 import DeliveryCheck, { TrustBlock } from "./DeliveryCheck";
+import SepetOneri from "./SepetOneri";
 
 const noopSubscribe = () => () => {};
 
@@ -43,6 +44,13 @@ export default function CartDrawer({
     onClose();
     router.push("/toptan");
   };
+
+  // Sepet açıkken indirim penceresi üstüne çıkmasın (NewsletterPopup bakar)
+  useEffect(() => {
+    if (!open) return;
+    document.body.dataset.sepetAcik = "1";
+    return () => { delete document.body.dataset.sepetAcik; };
+  }, [open]);
 
   // Header sticky/z-index'li bir katman; çekmece onun içinde kalırsa sohbet ve
   // yukarı-çık butonları üstüne biniyor — bu yüzden body'ye portal ile çiziliyor.
@@ -198,6 +206,7 @@ export default function CartDrawer({
                     </button>
                   </div>
                 )}
+                {shipping > 0 && <SepetOneri />}
                 <div className="mb-4"><DeliveryCheck compact /></div>
                 <div className="mb-4"><TrustBlock /></div>
 
@@ -220,9 +229,14 @@ export default function CartDrawer({
                   <span>{shipping === 0 ? "Bedava" : `${tl(shipping)} ₺`}</span>
                 </div>
                 {shipping > 0 && (
-                  <p className="text-[13px] mb-1" style={{ color: "#9a7a2c" }}>
-                    {tl(FREE_SHIPPING_OVER - total)} ₺ daha ekleyin, kargo bedava
-                  </p>
+                  <div className="mb-2">
+                    <p className="text-[13px] mb-1" style={{ color: "#9a7a2c" }}>
+                      {tl(FREE_SHIPPING_OVER - total)} ₺ daha ekleyin, kargo bedava
+                    </p>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+                      <div className="h-full" style={{ width: `${Math.min(100, (total / FREE_SHIPPING_OVER) * 100)}%`, background: "#c9a84c" }} />
+                    </div>
+                  </div>
                 )}
                 <div className="flex justify-between items-center mb-3">
                   <span className="text-[12px] tracking-[0.04em] uppercase" style={{ color: "#999" }}>Toplam</span>

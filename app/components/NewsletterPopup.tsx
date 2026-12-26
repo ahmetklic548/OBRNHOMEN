@@ -24,7 +24,12 @@ export default function NewsletterPopup() {
     let t: ReturnType<typeof setTimeout> | undefined;
     const start = () => {
       if (t || !readConsent()) return;
-      t = setTimeout(() => setVisible(true), 10000);
+      const show = () => {
+        // Sepet açıksa bekle
+        if (document.body.dataset.sepetAcik) t = setTimeout(show, 10000);
+        else setVisible(true);
+      };
+      t = setTimeout(show, 10000);
     };
     start();
     window.addEventListener(CONSENT_EVENT, start);
@@ -168,7 +173,7 @@ export default function NewsletterPopup() {
                     </p>
                   </div>
                   <p className="text-xs" style={{ color: "#999" }}>
-                    Sipariş sırasında bu kodu belirt, %10 indirim uygulayalım.
+                    Ödeme sayfasında &quot;İndirim kodu&quot; kutusuna yazın, %10 düşsün.
                   </p>
                 </div>
               )}
