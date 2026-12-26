@@ -251,7 +251,7 @@ Sünneti yaşatmak isteyenler için misvak, mütevazı ama değerli bir Ramazan 
 - **Seccade + Namaz Örtüsü Seti**
 - **Tesbih + Kuran Seti**
 
-Toplu Ramazan hediyeliği için OBRNHOMEN olarak özel fiyat ve paketleme imkânı sunuyoruz. Detaylar için WhatsApp: +90 531 955 68 30
+Toplu Ramazan hediyeliğinde adet arttıkça sepette kademeli indirim uygulanır. Detaylar için WhatsApp: +90 531 955 68 30
     `,
     related: [
       { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
@@ -369,7 +369,7 @@ Tesbih, namaz ve zikir için kullanılan bir ibadet aracı olmasının yanı sı
 2. **Estetik:** Renk ve tasarım uyumu, setin bir bütün olarak değerini artırır.
 3. **Kutulama:** Özel bir kutu veya kese içinde sunulan set hediye olarak da idealdir.
 
-OBRNHOMEN koleksiyonunda özelleştirilebilir çeyizlik tesbih ve seccade setleri mevcuttur. İstenilen renk, boyut ve ambalaj kombinasyonları için WhatsApp: +90 531 955 68 30
+OBRNHOMEN koleksiyonunda çeyizlik tesbih ve seccade setleri mevcuttur. Renk ve boyut seçenekleri için WhatsApp: +90 531 955 68 30
     `,
     related: [
       { label: "Tesbih Koleksiyonu", href: "/koleksiyon/tesbih" },
@@ -452,7 +452,7 @@ Kuran-ı Kerim, tefsirler ve İslami bilgi kitapları; hac, umre, mevlüt ve dü
 - **Gençler için:** Modern baskılı, Türkçe açıklamalı Kuran
 - **Yetişkinler için:** Büyük boy, deri ciltli klasik baskı
 
-OBRNHOMEN koleksiyonunda kaliteli din kitabı seçenekleri mevcuttur. Hediye paketleme için WhatsApp: +90 531 955 68 30
+OBRNHOMEN koleksiyonunda kaliteli din kitabı seçenekleri mevcuttur. Sorularınız için WhatsApp: +90 531 955 68 30
     `,
     related: [
       { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
@@ -479,7 +479,7 @@ Bayramlar, aile ve dostlarla bir araya gelme, sevinç paylaşma ve sevgi göster
 
 **Seccade:** Yeni bir seccade, aldığınız kişinin her namazda sizi hatırlamasını sağlar. Kadife veya özel dokuma modeller bayram hediyesi olarak idealdir.
 
-**Namaz Örtüsü:** Hanım büyükler için düşünceli bir hediyedir. Bayramlık renklerde özel ambalajlı setler çok tercih edilmektedir.
+**Namaz Örtüsü:** Hanım büyükler için düşünceli bir hediyedir. Bayramlık renklerdeki setler çok tercih edilmektedir.
 
 **Kombine Hediyelik Set:** Tesbih + misvak + namaz örtüsünden oluşan kombine setler hem kapsamlı hem de zarif bir seçimdir.
 
@@ -548,7 +548,7 @@ Bebek mevlüdü, yeni dünyaya gelen bir canın şükrü olarak düzenlenen ve a
 
 **Misvak Seti:** Küçük, şık ve anlamlı. Özellikle büyük davetli gruplarında ekonomik bir tercih olarak öne çıkar.
 
-**Namaz Örtüsü:** Hanım misafirler için ideal bir mevlüt hediyesidir. Açık renk ve zarif ambalajlı modeller tercih edilebilir.
+**Namaz Örtüsü:** Hanım misafirler için ideal bir mevlüt hediyesidir. Açık renkli, zarif modeller tercih edilebilir.
 
 **Dua Kartı + Tesbih Kombine:** Son yıllarda popülerleşen bu set, bebeğe yapılan duayı içeren bir kartla birlikte tesbih sunumunu kapsar.
 
@@ -562,7 +562,7 @@ Ziyarette bebeğe özel hediye götürmek isteyenler için:
 
 ## Kaç Kişilik Sipariş?
 
-Davetli sayısını belirleyin ve %15 fazladan sipariş verin. OBRNHOMEN'de bebek mevlüdü için özel renk ve ambalaj seçenekleri mevcuttur. WhatsApp: +90 531 955 68 30
+Davetli sayısını belirleyin ve %15 fazladan sipariş verin. Renk seçenekleri için WhatsApp: +90 531 955 68 30
     `,
     related: [
       { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
@@ -630,7 +630,7 @@ Bayramlar, sevdiklerimizle hasret giderme ve sevgi gösterme zamanlarıdır. Ram
 
 **Tesbih Seti (Kutulu):** Özel kutusunda sunulan inci veya akik tesbih seti, bayram hediyelerinin en klasiğidir.
 
-**Namaz Örtüsü:** Saten veya pamuklu, zarif ambalajlı namaz örtüleri hanım büyükler için ideal bir tercihtir.
+**Namaz Örtüsü:** Saten veya pamuklu, zarif namaz örtüleri hanım büyükler için ideal bir tercihtir.
 
 **Seccade:** Beş vakit namazda her gün kullanılacak kaliteli bir seccade, uzun yıllar hatırlanacak bir hediyedir.
 
@@ -640,9 +640,9 @@ Bayramlar, sevdiklerimizle hasret giderme ve sevgi gösterme zamanlarıdır. Ram
 
 **Kuran-ı Kerim (Deri Cilt):** Büyük boy, deri ciltli Kuran-ı Kerim, ömür boyu kullanılacak en değerli bayram armağanlarından biridir.
 
-## Bayram Hediyesinde Ambalaj Önemi
+## Bayram Hediyesinde Sunum Önemi
 
-Hediyenin sunumu en az içeriği kadar önemlidir. Özel bayramlık ambalaj ve kurdele seçimi, hediyenizi çok daha anlamlı kılar. OBRNHOMEN'de tüm siparişlerde özel hediye ambalajı seçeneği mevcuttur. Detaylar için WhatsApp: +90 531 955 68 30
+Hediyenin sunumu en az içeriği kadar önemlidir. Kendi seçeceğiniz bir kutu veya kurdeleyle sunmak hediyenizi çok daha anlamlı kılar. Detaylar için WhatsApp: +90 531 955 68 30
     `,
     related: [
       { label: "Hediyelik Setler", href: "/koleksiyon/hediyelik-setler" },
