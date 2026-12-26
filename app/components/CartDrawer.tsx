@@ -8,7 +8,7 @@ import Link from "@/app/components/Link";
 import { useCart } from "./CartContext";
 import { useWholesaleList } from "./WholesaleListContext";
 import Image from "next/image";
-import { unitPriceFor, tierPct, nextTier, QUOTE_FROM_QTY } from "@/lib/pricing";
+import { unitPriceFor, tierPct, nextTier, orderTotals, QUOTE_FROM_QTY, FREE_SHIPPING_OVER } from "@/lib/pricing";
 import { isPack, unitWord } from "@/lib/pack";
 import DeliveryCheck, { TrustBlock } from "./DeliveryCheck";
 
@@ -29,6 +29,8 @@ export default function CartDrawer({
   const tl = (n: number) => n.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   // Toptan fiyat talebi sepetten değil /toptan sayfasından (min. tutarlı) yapılır
   const bigOrder = count >= QUOTE_FROM_QTY;
+  // Kargo sepette de görünsün; kupon ödeme sayfasında uygulanır
+  const { shipping, grandTotal } = orderTotals(total, 0);
   // Paketli ilanlarda (10'lu…) toplam ürün adedi = paket × paketteki adet
   const units = items.reduce((s, i) => s + i.qty * (i.packQty ?? 1), 0);
   const wholesale = useWholesaleList();
@@ -89,6 +91,7 @@ export default function CartDrawer({
               </button>
             </div>
 
+            <div className="flex-1 min-h-0 overflow-y-auto">
             {/* Toptan alıcıları ayrı akışa yönlendir */}
             <Link
               href="/toptan"
@@ -100,7 +103,7 @@ export default function CartDrawer({
             </Link>
 
             {/* Items */}
-            <div className="flex-1 overflow-y-auto px-6 py-4 space-y-5">
+            <div className="px-6 py-4 space-y-5">
               {items.length === 0 ? (
                 <div className="text-center py-16 flex flex-col items-center gap-4">
                   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e5e5e5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
@@ -180,22 +183,8 @@ export default function CartDrawer({
               )}
             </div>
 
-            {/* Footer */}
             {items.length > 0 && (
-              <div className="px-6 py-6 border-t" style={{ borderColor: "#efefef" }}>
-                <div className="flex justify-between items-center mb-5">
-                  <span className="text-[12px] tracking-[0.04em] uppercase" style={{ color: "#999" }}>Toplam</span>
-                  <span
-                    style={{
-                      fontSize: "1.4rem",
-                      fontWeight: 400,
-                      fontFamily: "var(--font-playfair, 'Playfair Display'), Georgia, serif",
-                      color: "#0a0a0a",
-                    }}
-                  >
-                    {tl(total)} ₺
-                  </span>
-                </div>
+              <div className="px-6 pb-4 border-t pt-4" style={{ borderColor: "#efefef" }}>
                 {bigOrder && (
                   <div className="text-[13px] leading-snug mb-4 px-3 py-2.5" style={{ background: "#fffbf0", color: "#7a5f1a" }}>
                     Büyük bir sipariş gibi görünüyor — toptan alıcıysanız daha iyi fiyat verebiliriz.
@@ -209,16 +198,6 @@ export default function CartDrawer({
                     </button>
                   </div>
                 )}
-                <button
-                  onClick={() => { onClose(); router.push("/checkout"); }}
-                  className="block w-full py-4 text-[13px] tracking-[0.04em] uppercase text-center transition-opacity hover:opacity-75 mb-3"
-                  style={{ background: "#0a0a0a", color: "#ffffff" }}
-                >
-                  Siparişi Tamamla →
-                </button>
-                <p className="-mt-1 mb-3 text-center text-[13px] text-stone-500">
-                  Bir sonraki adımda adres ve kart bilgilerinizi gireceksiniz.
-                </p>
                 <div className="mb-4"><DeliveryCheck compact /></div>
                 <div className="mb-4"><TrustBlock /></div>
 
@@ -229,6 +208,45 @@ export default function CartDrawer({
                 >
                   Sepeti Temizle
                 </button>
+              </div>
+            )}
+            </div>
+
+            {/* Footer: her zaman görünür, kısa tutulur */}
+            {items.length > 0 && (
+              <div className="px-6 py-4 border-t" style={{ borderColor: "#efefef" }}>
+                <div className="flex justify-between text-[13px] mb-1 text-stone-500">
+                  <span>Kargo</span>
+                  <span>{shipping === 0 ? "Bedava" : `${tl(shipping)} ₺`}</span>
+                </div>
+                {shipping > 0 && (
+                  <p className="text-[13px] mb-1" style={{ color: "#9a7a2c" }}>
+                    {tl(FREE_SHIPPING_OVER - total)} ₺ daha ekleyin, kargo bedava
+                  </p>
+                )}
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-[12px] tracking-[0.04em] uppercase" style={{ color: "#999" }}>Toplam</span>
+                  <span
+                    style={{
+                      fontSize: "1.4rem",
+                      fontWeight: 400,
+                      fontFamily: "var(--font-playfair, 'Playfair Display'), Georgia, serif",
+                      color: "#0a0a0a",
+                    }}
+                  >
+                    {tl(grandTotal)} ₺
+                  </span>
+                </div>
+                <button
+                  onClick={() => { onClose(); router.push("/checkout"); }}
+                  className="block w-full py-4 text-[13px] tracking-[0.04em] uppercase text-center transition-opacity hover:opacity-75"
+                  style={{ background: "#0a0a0a", color: "#ffffff" }}
+                >
+                  Siparişi Tamamla →
+                </button>
+                <p className="mt-2 text-center text-[13px] text-stone-500">
+                  Bir sonraki adımda adres ve kart bilgilerinizi gireceksiniz.
+                </p>
               </div>
             )}
           </motion.div>

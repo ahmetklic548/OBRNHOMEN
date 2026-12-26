@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, Lora } from "next/font/google";
 import Link from "@/app/components/Link";
 import { CartProvider } from "@/app/components/CartContext";
@@ -187,6 +188,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </WishlistProvider>
         </CartProvider>
         <CookieConsent />
+        <Analytics />
       </body>
     </html>
   );
