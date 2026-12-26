@@ -100,7 +100,7 @@ export default function ToptanClient({ products: allProducts, categories }: { pr
   }, [prepared, products, cat, q]);
 
   const remaining = Math.max(0, WHOLESALE_MIN_TOTAL - list.total);
-  const progress = Math.min(100, (list.total / WHOLESALE_MIN_TOTAL) * 100);
+  const progress = WHOLESALE_MIN_TOTAL > 0 ? Math.min(100, (list.total / WHOLESALE_MIN_TOTAL) * 100) : 100;
   const missing = [
     !form.name.trim() && "Ad Soyad",
     !form.city.trim() && "Şehir",
@@ -355,11 +355,13 @@ export default function ToptanClient({ products: allProducts, categories }: { pr
             <div className="border-t px-5 py-4" style={{ borderColor: "#efefef" }}>
               <div className="flex items-center text-[15px] font-medium text-stone-800">
                 Toptan teklif için listeniz
-                <Hint>Toptan fiyat verebilmemiz için listenin belirli bir büyüklükte olması gerekir. Çubuk dolunca &ldquo;Fiyat Al&rdquo; düğmesi açılır. Fiyatınızı WhatsApp&apos;tan size özel iletiriz.</Hint>
+                <Hint>Listenizi WhatsApp&apos;tan bize gönderin; toptan fiyatınızı size özel yazılı iletiriz.</Hint>
               </div>
-              <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-stone-100">
-                <div className="h-full transition-all" style={{ width: `${progress}%`, background: remaining ? "#c9a84c" : "#1f9d55" }} />
-              </div>
+              {WHOLESALE_MIN_TOTAL > 0 && (
+                <div className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-stone-100">
+                  <div className="h-full transition-all" style={{ width: `${progress}%`, background: remaining ? "#c9a84c" : "#1f9d55" }} />
+                </div>
+              )}
               <p className="mt-1.5 text-[13px]" style={{ color: remaining ? "#9a7a2c" : "#1f9d55" }}>
                 {remaining
                   ? `%${Math.round(progress)} doldu — birkaç ürün ya da adet daha ekleyin`

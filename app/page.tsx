@@ -7,7 +7,6 @@ import ProductCarousel from "@/app/components/store/ProductCarousel";
 import Testimonials from "@/app/components/Testimonials";
 import IntroSplash from "@/app/components/IntroSplash";
 import { INTRO_PREPAINT_SCRIPT } from "@/lib/intro";
-import { WHOLESALE_MIN_TOTAL } from "@/lib/pricing";
 import { categoryHref } from "@/lib/categories";
 import TrendyolBadge from "@/app/components/TrendyolBadge";
 
@@ -265,7 +264,6 @@ export default function Home() {
           </h2>
           <p className="mt-5 max-w-md text-sm text-white/80">
             Farklı ürünleri istediğiniz adette seçin, listenizi gönderin, size özel toptan fiyat iletelim.
-            <span className="mt-1 block text-[12px] text-white/60">Minimum liste tutarı {WHOLESALE_MIN_TOTAL.toLocaleString("tr-TR")} ₺</span>
           </p>
           <Link
             href="/toptan"

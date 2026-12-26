@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { WHOLESALE_LANGS } from "@/lib/intlAlt";
 import { getAllProducts, getAllCategories } from "@/lib/products";
-import { salePrice, WHOLESALE_MIN_TOTAL, WHOLESALE_TIERS } from "@/lib/pricing";
+import { salePrice, WHOLESALE_TIERS } from "@/lib/pricing";
 import ToptanClient, { type ToptanProduct } from "./ToptanClient";
 import { CONTACT_EMAIL, STORE_ADDRESS } from "@/lib/storeNav";
 
 export const metadata: Metadata = {
   title: "Toptan Sipariş | Hac Umre, Mevlüt, Dernek ve Mağazalara Toptan Hediyelik",
   description:
-    `Hac/umre kafileleri, mevlüt ve düğün, cami/dernek ve hediyelik mağazaları için toptan tesbih, seccade ve hediyelik set. Ürünleri seçin, adetleri yazın, WhatsApp'tan toptan fiyat alın. Minimum ${WHOLESALE_MIN_TOTAL.toLocaleString("tr-TR")} ₺.`,
+    `Hac/umre kafileleri, mevlüt ve düğün, cami/dernek ve hediyelik mağazaları için toptan tesbih, seccade ve hediyelik set. Ürünleri seçin, adetleri yazın, WhatsApp'tan toptan fiyat alın. Asgari tutar yok.`,
   keywords: [
     "toptan tesbih", "toptan seccade", "toptan hac hediyeliği", "toptan umre hediyeliği",
     "mevlüt hediyeliği toptan", "toplu hediyelik", "kafile hediyesi", "toptan zikirmatik",
@@ -21,11 +21,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.obrnhomen.com/toptan", languages: WHOLESALE_LANGS },
 };
 
-const MIN = WHOLESALE_MIN_TOTAL.toLocaleString("tr-TR");
 
 // Ekranda görünen sorular ile arama motoru / yapay zeka verisi aynı listeden üretilir
 const SSS: [string, string][] = [
-  ["Minimum sipariş", `Liste tutarı en az ${MIN} ₺. Karışık ürün seçebilirsiniz.`],
+  ["Minimum sipariş", "Asgari sipariş tutarı yoktur. Karışık ürün seçebilirsiniz; adet arttıkça fiyat avantajı büyür."],
   ["Toplu alım indirimi", `Aynı üründen alınan pakete göre kademeli indirim: ${WHOLESALE_TIERS.map((t) => `${t.min}+ paket %${t.pct}`).join(", ")}. Net fiyat, listeniz WhatsApp'a ulaştığında size yazılı verilir.`],
   ["Numune", "Karar vermeden önce ürün görmek isterseniz WhatsApp'tan yazın; Eminönü mağazamızda ürünleri yerinde görebilirsiniz."],
   ["İsme özel / logolu baskı", "Hediyelik set, kutu ve poşetlerde isim veya logo baskısı ile özel paketleme yapılır. İsim listesini ya da logonuzu WhatsApp'tan gönderin; adet, hazırlık süresi ve fiyat teklifte yazılı netleşir. İsme özel hazırlanan ürünler üretime alındıktan sonra iade edilemez."],

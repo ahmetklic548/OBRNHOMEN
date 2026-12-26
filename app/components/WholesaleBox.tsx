@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Hint from "./Hint";
 import Link from "@/app/components/Link";
-import { WHOLESALE_TIERS, WHOLESALE_MIN_TOTAL, unitPriceFor, tierPct } from "@/lib/pricing";
+import { WHOLESALE_TIERS, unitPriceFor, tierPct } from "@/lib/pricing";
 import { useWholesaleList, type WholesaleItem } from "./WholesaleListContext";
 import { isPack, unitWord, qtyText } from "@/lib/pack";
 
@@ -74,7 +74,7 @@ export default function WholesaleBox({
           <p className="text-[12px] tracking-[0.04em] uppercase mb-1" style={{ color: "#9a7a2c" }}>Toptan alıcı mısınız?</p>
           <p className="text-[13px] leading-snug" style={{ color: "#3b2c08" }}>
             Hac/umre kafilesi, mevlüt, cami/dernek veya mağaza için alıyorsanız ürünleri <strong>Toptan Listenize</strong> ekleyin,
-            listeniz {tl(WHOLESALE_MIN_TOTAL)} ₺&apos;yi geçince WhatsApp&apos;tan özel fiyat alın.
+            listenizi WhatsApp&apos;tan gönderip özel fiyat alın.
           </p>
         </div>
         <div className="px-4 pb-4 flex flex-col gap-2">
