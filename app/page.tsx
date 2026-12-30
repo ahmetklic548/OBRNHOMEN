@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import RecentlyViewed from "@/app/components/RecentlyViewed";
 import { getAllProducts, getProductsByCategory, getProductBySlug, toCard, type Product } from "@/lib/products";
-import HeroSlider, { type HeroSlide } from "@/app/components/store/HeroSlider";
+import { type HeroSlide } from "@/app/components/store/HeroSlider";
 import ProductCarousel from "@/app/components/store/ProductCarousel";
 import Testimonials from "@/app/components/Testimonials";
 import IntroSplash from "@/app/components/IntroSplash";
@@ -247,7 +247,19 @@ export default function Home() {
         })}
       </nav>
 
-      <HeroSlider slides={HERO_SLIDES} compact />
+      {/* Üç vitrin kartı — fotoğraflar kare, kırpılmadan */}
+      <section className="mx-auto flex max-w-[1200px] snap-x gap-4 overflow-x-auto px-4 pb-4 md:grid md:grid-cols-3 md:overflow-visible md:px-6">
+        {HERO_SLIDES.map((s, i) => (
+          <Link key={s.title} href={s.href} className="group relative block aspect-square w-[82%] shrink-0 snap-start overflow-hidden rounded-2xl bg-[#efece6] md:w-auto">
+            <Image src={s.images[0]} alt="" fill priority={i === 0} sizes="(max-width: 768px) 82vw, 400px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#e9d48f]">{s.subtitle}</p>
+              <p className="mt-1.5 text-2xl leading-tight" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>{s.title}</p>
+            </div>
+          </Link>
+        ))}
+      </section>
 
       <TrustBar />
 

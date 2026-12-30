@@ -11,7 +11,7 @@ export interface HeroSlide {
   images: string[]; // 3 görsel: yan yana kolaj
 }
 
-export default function HeroSlider({ slides, compact }: { slides: HeroSlide[]; compact?: boolean }) {
+export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export default function HeroSlider({ slides, compact }: { slides: HeroSlide[]; c
   const go = (dir: 1 | -1) => setActive((a) => (a + dir + slides.length) % slides.length);
 
   return (
-    <section className={`relative w-full overflow-hidden bg-[#1a1208] ${compact ? "h-[48vw] max-h-[420px] min-h-[260px]" : "h-[62vw] max-h-[680px] min-h-[380px]"}`}>
+    <section className="relative h-[62vw] max-h-[680px] min-h-[380px] w-full overflow-hidden bg-[#1a1208]">
       {slides.map((s, i) => (
         <Link
           key={s.title}
