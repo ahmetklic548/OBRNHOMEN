@@ -1,30 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DELIVERY } from "@/lib/delivery";
+import { DELIVERY, isHoliday, isShipDay } from "@/lib/delivery";
 
-/** Pazar ve sabit resmi tatillerde kargo yok (ay-gün). Dini bayramlar hesaba katılmaz. */
-const TATIL = new Set(["1-1", "4-23", "5-1", "5-19", "7-15", "8-30", "10-29"]);
-
+/** n'inci kargo günü; arada tatil atlandıysa tatil=true */
 function addShipDays(from: Date, days: number) {
   const d = new Date(from);
+  let tatil = false;
   for (let left = days; left > 0; ) {
     d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0 && !TATIL.has(`${d.getMonth() + 1}-${d.getDate()}`)) left--;
+    if (isShipDay(d)) left--;
+    else if (isHoliday(d)) tatil = true;
   }
-  return d;
+  return { d, tatil };
 }
 
 const fmt = (d: Date) => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
 
 /** Ürün sayfası teslim kutusu — sitede yazan sürelerle aynı: 1–2 günde kargoda, çoğu sipariş 2–3 günde ulaşır */
 export default function DeliveryBox() {
-  const [range, setRange] = useState<[string, string] | null>(null);
+  const [range, setRange] = useState<{ from: string; to: string; tatil: boolean } | null>(null);
 
   useEffect(() => {
     const now = new Date();
     // eslint-disable-next-line react-hooks/set-state-in-effect -- tarih yalnızca istemcide doğru
-    setRange([fmt(addShipDays(now, 2)), fmt(addShipDays(now, 3))]);
+    const ilk = addShipDays(now, 2), son = addShipDays(now, 3);
+    setRange({ from: fmt(ilk.d), to: fmt(son.d), tatil: son.tatil });
   }, []);
 
   return (
@@ -34,9 +35,10 @@ export default function DeliveryBox() {
       </p>
       {range && (
         <p>
-          📦 Tahmini teslimat: <strong className="font-semibold text-stone-900">{range[0]} – {range[1]}</strong>
+          📦 Tahmini teslimat: <strong className="font-semibold text-stone-900">{range.from} – {range.to}</strong>
         </p>
       )}
+      {range?.tatil && <p className="text-[13px] text-amber-800">Araya resmi tatil girdiği için teslimat uzuyor.</p>}
     </div>
   );
 }

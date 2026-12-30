@@ -1,7 +1,8 @@
 import Link from "@/app/components/Link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { getProductsByCategory, getProductBySlug, type Product } from "@/lib/products";
+import RecentlyViewed from "@/app/components/RecentlyViewed";
+import { getAllProducts, getProductsByCategory, getProductBySlug, toCard, type Product } from "@/lib/products";
 import HeroSlider, { type HeroSlide } from "@/app/components/store/HeroSlider";
 import ProductCarousel from "@/app/components/store/ProductCarousel";
 import Testimonials from "@/app/components/Testimonials";
@@ -163,6 +164,11 @@ const BULK_BANNER_IMAGES = imagesOf(
   "20-kisilik-hac-umre-hediyelik-seti-seccade-yazma-tesbih-takke-esans-yuzuk",
   "mini-kuran-tesbih-seti-20-li-mevlut-hediyesi-altin",
 );
+const BANNERS = [
+  { title: "Kafile ve toptan", text: "Listenizi gönderin, size özel fiyat alın", href: "/toptan" },
+  { title: "İsme özel hediyeler", text: "İsim yazdırılan ürünleri görün", href: "/koleksiyon?q=isme%20%C3%B6zel" },
+  { title: "Hediyenizi hazırlayın", text: "Hac ve umre dönüşü için adım adım seçin", href: "/hediyelik-hazirla" },
+];
 const SECCADE_BANNER = getProductBySlug("10-adet-tafta-pamuk-osmanli-seccade-namazlik-karma-renk-hac-umre-mevlut-hediyelik-dagitmal");
 
 export default function Home() {
@@ -172,6 +178,14 @@ export default function Home() {
   const kitap = available("Kur'an-ı Kerim");
   const elbise = available("Namaz Elbisesi & Tesettür");
   const picks = picksFor(["Hediyelik Setler", "Seccade", "Tesbih", "Kur'an-ı Kerim", "Namaz Elbisesi & Tesettür", "Çeyiz & Bohça Setleri"], 15);
+
+  // yalnız gerçek yorumu olan ürünler, yorum sayısına göre
+  const begenilen = getAllProducts()
+    .filter((p) => p.inStock && p.images[0])
+    .map(toCard)
+    .filter((p) => p.reviewCount)
+    .sort((a, b) => (b.reviewCount ?? 0) - (a.reviewCount ?? 0))
+    .slice(0, 15);
 
   return (
     <>
@@ -217,7 +231,23 @@ export default function Home() {
         </div>
       </section>
 
-      <HeroSlider slides={HERO_SLIDES} />
+      {/* Yuvarlak kategori kısayolları */}
+      <nav aria-label="Kategoriler" className="mx-auto flex max-w-[1500px] gap-4 overflow-x-auto px-4 py-4 md:justify-center md:gap-7 md:px-6">
+        {CATEGORY_TILES.map(({ cat, label, slug }) => {
+          const p = getProductBySlug(slug) ?? available(cat)[0];
+          if (!p) return null;
+          return (
+            <Link key={label} href={catHref(cat)} className="group w-[76px] shrink-0 text-center md:w-24">
+              <span className="relative mx-auto block h-[72px] w-[72px] overflow-hidden rounded-full border-2 border-[#c9a84c] bg-[#efece6] md:h-[88px] md:w-[88px]">
+                <Image src={img(p)} alt="" fill sizes="96px" className="object-cover transition-transform duration-500 group-hover:scale-110" />
+              </span>
+              <span className="mt-2 block text-[12px] leading-tight text-stone-800">{label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
+      <HeroSlider slides={HERO_SLIDES} compact />
 
       <TrustBar />
 
@@ -225,56 +255,28 @@ export default function Home() {
         <TrendyolBadge />
       </div>
 
-      <ProductCarousel title="Sizin İçin Seçtiklerimiz" products={picks} href="/koleksiyon" />
+      <ProductCarousel title="Sizin İçin Seçtiklerimiz" products={picks.map(toCard)} href="/koleksiyon" />
 
-      {/* Kategori kartları */}
-      <section className="pb-12">
-        <div className="mx-auto grid max-w-[1500px] grid-cols-4 gap-3 px-4 md:grid-cols-8 md:gap-4 md:px-6">
-          {CATEGORY_TILES.map(({ cat, label, slug }) => {
-            const p = getProductBySlug(slug) ?? available(cat)[0];
-            if (!p) return null;
-            return (
-              <Link key={label} href={catHref(cat)} className="group block text-center">
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#efece6]">
-                  <Image src={img(p)} alt={label} fill sizes="(max-width: 768px) 25vw, 12vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                </div>
-                <p className="mt-3 text-[12px] text-stone-800 md:text-[13px]">{label} ›</p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+      {begenilen.length >= 5 && <ProductCarousel title="En Çok Değerlendirilenler" products={begenilen} />}
 
-      {/* Toplu sipariş banner */}
-      <section className="relative h-[52vw] max-h-[560px] min-h-[320px] overflow-hidden bg-[#1a1208]">
-        <div className="absolute inset-0 grid grid-cols-3 opacity-80">
-          {BULK_BANNER_IMAGES.map((src, i) => (
-            <div key={i} className="relative">
-              <Image src={src} alt="" fill sizes="34vw" className="object-cover" />
+      <RecentlyViewed currentSlug="" />
+
+      {/* Üçlü tanıtım kutuları */}
+      <section className="mx-auto grid max-w-[1500px] gap-4 px-4 py-4 md:grid-cols-3 md:px-6">
+        {BANNERS.map((b, i) => (
+          <Link key={b.title} href={b.href} className="group relative block h-44 overflow-hidden rounded-xl bg-[#1a1208] md:h-52">
+            {BULK_BANNER_IMAGES[i] && (
+              <Image src={BULK_BANNER_IMAGES[i]} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105" />
+            )}
+            <div className="relative flex h-full flex-col justify-end p-5 text-white">
+              <p className="text-2xl" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>{b.title}</p>
+              <p className="mt-1 text-[13px] text-white/85">{b.text} →</p>
             </div>
-          ))}
-        </div>
-        <div className="absolute inset-0 bg-black/45" />
-        <div className="relative flex h-full flex-col items-center justify-center px-6 text-center text-white">
-          <p className="mb-3 text-[11px] uppercase tracking-[0.4em] text-[#e9d48f]">Mevlüt · Hac · Umre · Düğün</p>
-          <h2 className="text-4xl uppercase leading-none md:text-7xl" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
-            Toplu Hediyelikte
-            <br />
-            <span className="text-[#e9d48f]">Obrnhomen</span>
-          </h2>
-          <p className="mt-5 max-w-md text-sm text-white/80">
-            Farklı ürünleri istediğiniz adette seçin, listenizi gönderin, size özel toptan fiyat iletelim.
-          </p>
-          <Link
-            href="/toptan"
-            className="mt-7 bg-white px-8 py-3 text-[13px] uppercase tracking-[0.15em] text-black transition-colors hover:bg-[#e9d48f]"
-          >
-            Toptan Sipariş Ver
           </Link>
-        </div>
+        ))}
       </section>
 
-      <ProductCarousel title="Hediyelik Setler" products={hediyelik.slice(0, 15)} href={catHref("Hediyelik Setler")} />
+      <ProductCarousel title="Hediyelik Setler" products={hediyelik.slice(0, 15).map(toCard)} href={catHref("Hediyelik Setler")} />
 
       {/* Seccade banner */}
       {SECCADE_BANNER && (
@@ -294,10 +296,10 @@ export default function Home() {
         </section>
       )}
 
-      <ProductCarousel title="Seccade" products={seccade.slice(0, 15)} href={catHref("Seccade")} />
-      <ProductCarousel title="Tesbih" products={tesbih.slice(0, 15)} href={catHref("Tesbih")} />
-      <ProductCarousel title="Namaz Elbisesi" products={elbise.slice(0, 15)} href={catHref("Namaz Elbisesi & Tesettür")} />
-      <ProductCarousel title="Kur'an-ı Kerim" products={kitap.slice(0, 15)} href={catHref("Kur'an-ı Kerim")} />
+      <ProductCarousel title="Seccade" products={seccade.slice(0, 15).map(toCard)} href={catHref("Seccade")} />
+      <ProductCarousel title="Tesbih" products={tesbih.slice(0, 15).map(toCard)} href={catHref("Tesbih")} />
+      <ProductCarousel title="Namaz Elbisesi" products={elbise.slice(0, 15).map(toCard)} href={catHref("Namaz Elbisesi & Tesettür")} />
+      <ProductCarousel title="Kur'an-ı Kerim" products={kitap.slice(0, 15).map(toCard)} href={catHref("Kur'an-ı Kerim")} />
 
       <Testimonials />
     </>

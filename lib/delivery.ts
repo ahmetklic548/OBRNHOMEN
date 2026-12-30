@@ -23,7 +23,34 @@ export const DELIVERY = {
 export const MIN_DAYS_LIKELY = 2;
 export const MIN_DAYS_SAFE = 3;
 
-/** Bugünden hedef tarihe kaç kargo günü var: pazartesi–cumartesi sayılır, pazar sayılmaz. */
+/** Sabit resmi tatiller (ay-gün) */
+const RESMI_TATIL = new Set(["1-1", "4-23", "5-1", "5-19", "7-15", "8-30", "10-29"]);
+const HICRI = new Intl.DateTimeFormat("en-US-u-ca-islamic-umalqura", { month: "numeric", day: "numeric", timeZone: "UTC" });
+
+function hicri(d: Date) {
+  const parts = HICRI.formatToParts(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())));
+  const al = (t: string) => Number(parts.find((p) => p.type === t)?.value);
+  return { ay: al("month"), gun: al("day") };
+}
+
+/**
+ * Resmi tatil mi? Dini bayramlar hicri takvimden (Umm al-Qura) kendiliğinden hesaplanır, arifeler dahil.
+ * 2027 tarihleri Diyanet takvimiyle tutuyor; sonraki yıllarda ay görünümü yüzünden 1 gün kayma olabilir.
+ */
+export function isHoliday(d: Date): boolean {
+  if (RESMI_TATIL.has(`${d.getMonth() + 1}-${d.getDate()}`)) return true;
+  const { ay, gun } = hicri(d);
+  const yarin = hicri(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1));
+  return (
+    (ay === 10 && gun <= 3) || (yarin.ay === 10 && yarin.gun === 1) || // Ramazan Bayramı + arife
+    (ay === 12 && gun >= 9 && gun <= 13) // Kurban arifesi + bayramı
+  );
+}
+
+/** Kargo günü: pazartesi–cumartesi, resmi tatil değil */
+export const isShipDay = (d: Date) => d.getDay() !== 0 && !isHoliday(d);
+
+/** Bugünden hedef tarihe kaç kargo günü var: pazar ve resmi tatiller sayılmaz. */
 export function businessDaysUntil(target: Date, from: Date = new Date()): number {
   const a = new Date(from.getFullYear(), from.getMonth(), from.getDate());
   const b = new Date(target.getFullYear(), target.getMonth(), target.getDate());
@@ -32,7 +59,7 @@ export function businessDaysUntil(target: Date, from: Date = new Date()): number
   const d = new Date(a);
   while (d < b) {
     d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0) n++; // pazar kargo yok
+    if (isShipDay(d)) n++; // pazar ve tatilde kargo yok
   }
   return n;
 }
