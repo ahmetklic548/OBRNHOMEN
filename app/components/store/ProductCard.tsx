@@ -44,7 +44,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
   return (
     <div className="group relative flex h-full flex-col">
       <AdminProductTools slug={product.slug} name={product.name} compact />
-      <Link href={`/products/${product.slug}`} className="block">
+      <Link href={`/products/${product.slug}`} className="mb-3 block">
         <div className="relative aspect-square overflow-hidden rounded-md bg-[#efece6]">
           {product.images[0] && (
             <Image
@@ -110,7 +110,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         <button
           onClick={quickAdd}
           aria-label={`${product.name} sepete ekle`}
-          className="mt-3 w-full rounded-md border py-2.5 text-[13px] font-medium transition-colors"
+          className="mt-auto w-full rounded-md border py-2.5 text-[13px] font-medium transition-colors"
           style={added
             ? { background: "#f0fdf4", borderColor: "#16a34a", color: "#16a34a" }
             : { background: "#0a0a0a", borderColor: "#0a0a0a", color: "#fff" }}
