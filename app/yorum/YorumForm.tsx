@@ -30,7 +30,7 @@ export default function YorumForm({ o, s, t }: { o: string; s: string; t: string
           <button key={i} type="button" aria-label={`${i} yıldız`} onClick={() => setRating(i)} className="text-3xl leading-none" style={{ color: i <= rating ? "#c9a84c" : "#e5e7eb" }}>★</button>
         ))}
       </div>
-      <input required maxLength={60} placeholder="Adınız (ör. Ayşe K.)" value={name} onChange={(e) => setName(e.target.value)} className="w-full border px-4 py-2.5 text-sm" />
+      <input required maxLength={60} autoComplete="name" placeholder="Adınız (ör. Ayşe K.)" value={name} onChange={(e) => setName(e.target.value)} className="w-full border px-4 py-2.5 text-sm" />
       <textarea required minLength={5} maxLength={1000} rows={4} placeholder="Ürün nasıldı? Kalite, paketleme, teslimat…" value={text} onChange={(e) => setText(e.target.value)} className="w-full border px-4 py-2.5 text-sm resize-none" />
       {durum === "hata" && <p className="text-sm text-red-600">{mesaj}</p>}
       <button disabled={durum === "gonderiliyor"} className="px-6 py-3 text-[12px] tracking-[0.15em] uppercase text-white disabled:opacity-50" style={{ background: "#1D1D1F" }}>

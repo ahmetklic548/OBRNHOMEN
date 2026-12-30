@@ -212,7 +212,7 @@ export default function SearchBar() {
                 <div>
                   <p className="px-4 pt-3 pb-1 text-[10px] tracking-[0.2em] uppercase" style={{ color: "#86868B" }}>Son Aramalar</p>
                   {history.map(h => (
-                    <div key={h} onClick={() => pick(h)} className="flex items-center justify-between px-4 py-2 cursor-pointer hover:bg-stone-50">
+                    <div key={h} role="button" tabIndex={0} onClick={() => pick(h)} onKeyDown={e => { if (e.target === e.currentTarget && e.key === "Enter") pick(h); }} className="flex items-center justify-between px-4 py-2 cursor-pointer hover:bg-stone-50">
                       <span className="text-sm" style={{ color: "#1D1D1F" }}>{h}</span>
                       <button onClick={e => deleteHistory(e, h)} className="opacity-30 hover:opacity-70" aria-label={`${h} sil`}>
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

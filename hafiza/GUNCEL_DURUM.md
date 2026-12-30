@@ -75,3 +75,17 @@
 - `data/feed-titles.json`: 10 ürüne kısa feed başlığı (sadece feed, site sayfaları aynı).
 - Bulgu: Merchant Kasım 148 tıklama/72,6 bin gösterim (TO %0,2). Sesli seccade (2.499,99 ₺) ve gölgeli rahle Kur'an (1.299,99 ₺) piyasanın 2-4 katı; fiyat kararı patronda BEKLİYOR. Fotoğraflar Trendyol CDN'den (dsmcdn), değişim için yeni foto lazım.
 - Takip: 1-2 hafta sonra Merchant Center'da tıklama/TO ve "onaylanmamış" ürün sayısını karşılaştır.
+
+## 2026-12-14 — Kur'an kategorileri + Vercel depolama (CANLIDA, commit 981335f)
+- Çanta boy Kur'an ve çanta/orta boy Kur'an setleri "Mini Kuran" altından ayrıldı: `scripts/classify.mjs` (export classify), yeni alt kategoriler "Çanta Boy" (Kur'an-ı Kerim) ve "Çanta & Orta Boy Kuran Setleri" (Hediyelik Setler); `data/categories.json`, `lib/en.ts`, `lib/ar.ts`, `app/hediyelik-hazirla/page.tsx` güncellendi. 21 üründe sadece alt kategori değişti (HED-0034..0040, 0052..0057, KUR-0202..0208, KUR-0211); SKU, fiyat, stok aynı.
+- Vercel ak-5bd55798 Deployment Storage dolmuştu: 7 eski deployment silindi (quentr, fitness-coach, obrnhomen eski, vitrin-studio); her projenin en yeni ve tüm obrnhomen-rucd deployment'ları duruyor. Deploy sonrası ana sayfa, /toptan, /koleksiyon 200.
+- AÇIK: `?alt=Çanta Boy` URL'si sunucu tarafında filtrelemiyor gibi (başka KUR ürünleri de görünüyor), menüden elle kontrol edilecek.
+- Katalog kodu (PM-05, HS-23...) ↔ site SKU (OBR-...) eşleştirme için `Desktop\Claude\02 Skill ve Araçlar\kod-ara\kod.py` aracı var. Siteye kod eşleme eklenmedi; kullanıcı kararı: yanıtlarda kodlar parantezle açıklanacak.
+- OBR-HED-0035 (Furkan Neşriyat, çanta boy bilgisayar hatlı kadife Kur'an seti, 499 ₺): Hafs/Osmani bilgisi üründe yok, elle teyit gerekiyor (Kuveyt müşterisi sordu).
+
+## 2026-12-26 — Sepet düzeltmesi + analitik (CANLIDA, commit abad499)
+- Sepet çekmecesi: ürün listesi ezilmesi düzeltildi; kargo, "bedava kargoya X ₺" ve toplam sepette.
+- Vercel Web Analytics açıldı (`app/layout.tsx`).
+- Kargo ücreti 200 → 350 ₺ (patron onayı 26.12), canlıda.
+- Vercel ISR Reads 1,04M / 1M (limit aşıldı). Reklam şimdilik başlatılmayacak (patron kararı).
+- Sepette bedava kargo çubuğu + 'Yanına ekleyin' önerileri (/api/sepet-oneri), indirim penceresi sepet açıkken çıkmıyor, paylaşım görseli hatası giderildi (CANLIDA).

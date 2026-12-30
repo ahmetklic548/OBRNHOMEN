@@ -78,13 +78,14 @@ export default function HesapPage() {
 
         <div className="space-y-5">
           {[
-            { key: "name",    label: "Ad Soyad",        type: "text" },
-            { key: "phone",   label: "Telefon",          type: "tel"  },
-          ].map(({ key, label, type }) => (
+            { key: "name",    label: "Ad Soyad",        type: "text", auto: "name" },
+            { key: "phone",   label: "Telefon",          type: "tel",  auto: "tel" },
+          ].map(({ key, label, type, auto }) => (
             <div key={key}>
               <label className="block text-[10px] tracking-[0.3em] uppercase text-stone-400 mb-2">{label}</label>
               <input
                 type={type}
+                autoComplete={auto}
                 value={form[key as keyof typeof form]}
                 onChange={e => setForm(f => ({ ...f, [key]: e.target.value }))}
                 className="w-full border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 focus:outline-none focus:border-[#c9a84c] transition-colors"
@@ -98,7 +99,7 @@ export default function HesapPage() {
               rows={3}
               value={form.address}
               onChange={e => setForm(f => ({ ...f, address: e.target.value }))}
-              placeholder="Mahalle, cadde, no, ilçe, şehir"
+              autoComplete="street-address" placeholder="Mahalle, cadde, no, ilçe, şehir"
               className="w-full border border-stone-200 bg-white px-4 py-3 text-sm text-stone-800 focus:outline-none focus:border-[#c9a84c] transition-colors resize-none"
             />
           </div>

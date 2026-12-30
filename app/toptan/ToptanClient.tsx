@@ -372,13 +372,13 @@ export default function ToptanClient({ products: allProducts, categories }: { pr
             {/* Bilgiler */}
             <div className="space-y-3 border-t px-5 py-4" style={{ borderColor: "#efefef" }}>
               <p className="text-[13px] uppercase tracking-[0.04em]" style={{ color: "#9a7a2c" }}>3 · Bilgileriniz</p>
-              <input className={field} style={{ borderColor: tried && !form.name.trim() ? "#dc2626" : "#e0e0e0" }} placeholder="Ad Soyad *" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
-              <input className={field} style={{ borderColor: tried && !form.city.trim() ? "#dc2626" : "#e0e0e0" }} placeholder="Şehir *" value={form.city} onChange={e => setForm(f => ({ ...f, city: e.target.value }))} />
+              <input className={field} style={{ borderColor: tried && !form.name.trim() ? "#dc2626" : "#e0e0e0" }} autoComplete="name" placeholder="Ad Soyad *" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
+              <input className={field} style={{ borderColor: tried && !form.city.trim() ? "#dc2626" : "#e0e0e0" }} autoComplete="address-level2" placeholder="Şehir *" value={form.city} onChange={e => setForm(f => ({ ...f, city: e.target.value }))} />
               <select className={field} style={{ borderColor: tried && !form.type ? "#dc2626" : "#e0e0e0", color: form.type ? "#0a0a0a" : "#999" }} value={form.type} onChange={e => setForm(f => ({ ...f, type: e.target.value }))}>
                 <option value="">Müşteri tipi *</option>
                 {CUSTOMER_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
               </select>
-              <input className={field} style={{ borderColor: "#e0e0e0" }} placeholder="Firma / Kurum adı (isteğe bağlı)" value={form.org} onChange={e => setForm(f => ({ ...f, org: e.target.value }))} />
+              <input className={field} style={{ borderColor: "#e0e0e0" }} autoComplete="organization" placeholder="Firma / Kurum adı (isteğe bağlı)" value={form.org} onChange={e => setForm(f => ({ ...f, org: e.target.value }))} />
               <label className="block">
                 <span className="mb-1 block text-[13px] text-stone-400">Ne zamana lazım? (isteğe bağlı)</span>
                 <input type="date" className={field} style={{ borderColor: "#e0e0e0" }} value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} />

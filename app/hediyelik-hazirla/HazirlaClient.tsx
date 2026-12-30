@@ -389,8 +389,8 @@ export default function HazirlaClient({ adimlar, poset }: { adimlar: Adim[]; pos
                       <p className="text-[15px] font-medium text-stone-900">Listenizi tamamlayın</p>
                       <p className="text-[13px] text-stone-500">Sitede ödeme yapmazsınız; ödemeyi {kafileBilgi?.ad} kafilesine yaparsınız.</p>
                       <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                        <input value={umreciAd} onChange={(e) => setUmreciAd(e.target.value)} maxLength={120} placeholder="Adınız soyadınız" className="rounded-md border border-stone-300 px-3 py-2.5 text-[15px]" />
-                        <input value={umreciTel} onChange={(e) => setUmreciTel(e.target.value)} maxLength={40} inputMode="tel" placeholder="Telefon (05xx…)" className="rounded-md border border-stone-300 px-3 py-2.5 text-[15px]" />
+                        <input value={umreciAd} onChange={(e) => setUmreciAd(e.target.value)} maxLength={120} autoComplete="name" placeholder="Adınız soyadınız" className="rounded-md border border-stone-300 px-3 py-2.5 text-[15px]" />
+                        <input value={umreciTel} onChange={(e) => setUmreciTel(e.target.value)} maxLength={40} type="tel" inputMode="tel" autoComplete="tel" placeholder="Telefon (05xx…)" className="rounded-md border border-stone-300 px-3 py-2.5 text-[15px]" />
                       </div>
                       {gonderim.durum === "hata" && <p className="mt-2 text-[13px] text-red-600">{gonderim.mesaj}</p>}
                       <button onClick={listeyiGonder} disabled={gonderim.durum === "gidiyor" || posetSorulmadi} className="mt-3 w-full rounded-md bg-stone-900 px-5 py-3.5 text-[15px] font-medium text-white disabled:opacity-60">

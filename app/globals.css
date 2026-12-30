@@ -138,3 +138,6 @@ html.text-buyuk body { zoom: 1.15; }
 /* /hediyelik-hazirla: kendi alt çubuğu var → yüzen düğmeler gizli; Yol 1 (kafile modu) → site menüsü/altlığı da gizli */
 html[data-hazirla] .site-widgets,
 html[data-kafile-modu] .site-chrome { display: none !important; }
+
+/* Klavye ile gezinirken odak halkası görünsün (katmansız: outline-none sınıflarını ezer) */
+:focus-visible { outline: 2px solid #c9a84c; outline-offset: 2px; }
