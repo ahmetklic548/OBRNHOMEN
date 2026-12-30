@@ -1,3 +1,5 @@
+import aileler from "@/data/aileler.json";
+import { getReviews, reviewSummary } from "@/lib/reviews";
 import productsData from "@/data/products.json";
 import priceMarkup from "@/data/price-markup.json";
 import { HIDDEN_SLUGS, COVER_IMAGE_INDEX, TEXT_FIXES, PRICE_OVERRIDES, SITE_EDITS } from "@/lib/productCuration";
@@ -5,6 +7,10 @@ import { CATEGORIES } from "@/lib/categories";
 import { HEDIYE_POSETI } from "@/lib/hediyePoseti";
 
 export interface Product {
+  /** yalnız liste kartında (toCard) */
+  rating?: number;
+  reviewCount?: number;
+  variantCount?: number;
   id: string;
   slug: string;
   name: string;
@@ -101,7 +107,20 @@ export function getCategoryPreview(category: string, count = 3): Product[] {
   return products.filter((p) => p.category === category && p.inStock).slice(0, count);
 }
 
+/** SKU → aynı ürünün vitrindeki renk/model sayısı */
+const AILE_BOYU = new Map(
+  (aileler as { skus: string[] }[]).flatMap((a) => {
+    const n = a.skus.filter((s) => products.some((p) => p.sku === s)).length;
+    return n > 1 ? a.skus.map((s) => [s, n] as const) : [];
+  })
+);
+
 /** Liste/kart için hafif ürün — istemciye açıklama ve tüm görseller gönderilmesin */
 export function toCard(p: Product): Product {
-  return { ...p, features: [], metaDescription: "", images: p.images.slice(0, 1) };
+  const sum = reviewSummary(getReviews(p.slug));
+  return {
+    ...p, features: [], metaDescription: "", images: p.images.slice(0, 1),
+    ...(sum ? { rating: sum.avg, reviewCount: sum.count } : {}),
+    ...(p.sku && AILE_BOYU.has(p.sku) ? { variantCount: AILE_BOYU.get(p.sku) } : {}),
+  };
 }

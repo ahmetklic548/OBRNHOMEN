@@ -12,6 +12,24 @@ type Sort = "onerilen" | "fiyat-artan" | "fiyat-azalan";
 /** "Tümü" görünümünde her kategoriden gösterilecek ürün sayısı */
 const PREVIEW = 8;
 
+/** Dağınık renk yazımlarını (KAHVERENGİ, "Bordo - 12 adet", "Saks Mavi") ana renge toplar */
+const RENKLER: [string, string, RegExp][] = [
+  ["Beyaz", "#ffffff", /beyaz/], ["Krem & Bej", "#e8dcc0", /krem|bej|vizon/], ["Siyah", "#111111", /siyah/],
+  ["Gri", "#9ca3af", /gri|füme|gümüş/], ["Yeşil", "#2f855a", /yeşil|haki/], ["Mavi", "#2b6cb0", /mavi|lacivert/],
+  ["Pembe", "#f4a7b9", /pembe|pudra|foşya/], ["Mor", "#7c3aed", /mor|eflatun|mürdüm/], ["Kırmızı & Bordo", "#9b1c31", /kırmızı|bordo/],
+  ["Kahverengi", "#7b4a2b", /kahve/], ["Altın", "#c9a84c", /altın|gold/],
+  ["Karışık renk", "conic-gradient(red, orange, yellow, green, blue, purple, red)", /karışık|karma|çok renkli/],
+];
+const renkleri = (p: Product) => {
+  const c = (p.color ?? "").toLocaleLowerCase("tr-TR");
+  return c ? RENKLER.filter(([, , re]) => re.test(c)).map(([ad]) => ad) : [];
+};
+const FIYATLAR: [string, number, number][] = [
+  ["250 ₺ altı", 0, 250], ["250 – 500 ₺", 250, 500], ["500 – 1.000 ₺", 500, 1000],
+  ["1.000 – 2.000 ₺", 1000, 2000], ["2.000 ₺ ve üzeri", 2000, Infinity],
+];
+const isimliMi = (p: Product) => /isme özel|isimli/.test(p.name.toLocaleLowerCase("tr-TR").replace(/ısim/g, "isim"));
+
 /**
  * Koleksiyon ve kategori sayfası ürün listesi.
  * products.json kategori → alt grup → benzer ad sırasıyla dizili (scripts/subcategories.mjs);
@@ -34,6 +52,12 @@ export default function ProductGrid({
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState<Sort>("onerilen");
   const { toggle, has } = useWishlist();
+  const [colors, setColors] = useState<string[]>([]);
+  const [fiyat, setFiyat] = useState<number | null>(null);
+  const [isimli, setIsimli] = useState(false);
+  const [panel, setPanel] = useState(false);
+  const filtering = colors.length > 0 || fiyat !== null || isimli;
+  const clearFilters = () => { setColors([]); setFiyat(null); setIsimli(false); };
 
   // Üst arama çubuğu /koleksiyon?q=… ile, arama önerileri ?alt=… ile gelir
   useEffect(() => {
@@ -76,17 +100,23 @@ export default function ProductGrid({
     let base = searching ? searchProducts(prepared, search) : products;
     if (category) base = base.filter((p) => p.category === category);
     if (sub) base = base.filter((p) => (p.subcategory ?? "Diğer") === sub);
+    if (colors.length) base = base.filter((p) => renkleri(p).some((r) => colors.includes(r)));
+    if (fiyat !== null) {
+      const [, min, max] = FIYATLAR[fiyat];
+      base = base.filter((p) => salePrice(p.price) >= min && salePrice(p.price) < max);
+    }
+    if (isimli) base = base.filter(isimliMi);
     if (sort !== "onerilen") {
       base = [...base].sort((a, b) =>
         sort === "fiyat-artan" ? salePrice(a.price) - salePrice(b.price) : salePrice(b.price) - salePrice(a.price)
       );
     }
     return base;
-  }, [prepared, products, search, searching, category, sub, sort]);
+  }, [prepared, products, search, searching, category, sub, sort, colors, fiyat, isimli]);
 
   // Gruplama: arama/fiyat sıralamasında düz liste; aksi halde başlıklar
   const groups = useMemo(() => {
-    if (searching || sort !== "onerilen") return [{ key: "", title: "", items: list, total: list.length }];
+    if (searching || filtering || sort !== "onerilen") return [{ key: "", title: "", items: list, total: list.length }];
     const by = category ? "subcategory" : "category";
     const map = new Map<string, Product[]>();
     for (const p of list) {
@@ -100,7 +130,7 @@ export default function ProductGrid({
       items: by === "category" ? items.slice(0, PREVIEW) : items,
       total: items.length,
     }));
-  }, [list, searching, sort, category]);
+  }, [list, searching, filtering, sort, category]);
 
   const pickCategory = (cat: string | null) => {
     setActive(cat);
@@ -145,6 +175,9 @@ export default function ProductGrid({
             <option value="fiyat-artan">Fiyat: düşükten yükseğe</option>
             <option value="fiyat-azalan">Fiyat: yüksekten düşüğe</option>
           </select>
+          <button type="button" onClick={() => setPanel((v) => !v)} aria-expanded={panel} className={`${chip(filtering)} lg:hidden`}>
+            Filtrele
+          </button>
           <span className="ml-auto text-[11px] uppercase tracking-widest text-stone-400">{list.length} ürün</span>
         </div>
 
@@ -171,6 +204,34 @@ export default function ProductGrid({
         )}
       </div>
 
+      <div className="lg:grid lg:grid-cols-[210px_1fr] lg:items-start lg:gap-8">
+      <aside className={`${panel ? "block" : "hidden"} mb-8 space-y-6 text-[14px] text-stone-700 lg:sticky lg:top-[220px] lg:mb-0 lg:block lg:max-h-[calc(100vh-240px)] lg:overflow-y-auto`}>
+        {filtering && <button type="button" onClick={clearFilters} className="text-[13px] underline">Filtreleri temizle</button>}
+        <fieldset>
+          <legend className="mb-2 font-semibold text-stone-900">Renk</legend>
+          {RENKLER.map(([ad, renk]) => (
+            <label key={ad} className="flex cursor-pointer items-center gap-2 py-1">
+              <input type="checkbox" checked={colors.includes(ad)} onChange={() => setColors((c) => (c.includes(ad) ? c.filter((x) => x !== ad) : [...c, ad]))} />
+              <span className="h-4 w-4 rounded-full border border-stone-300" style={{ background: renk }} />
+              {ad}
+            </label>
+          ))}
+        </fieldset>
+        <fieldset>
+          <legend className="mb-2 font-semibold text-stone-900">Fiyat</legend>
+          {FIYATLAR.map(([ad], k) => (
+            <label key={ad} className="flex cursor-pointer items-center gap-2 py-1">
+              <input type="checkbox" checked={fiyat === k} onChange={() => setFiyat(fiyat === k ? null : k)} />
+              {ad}
+            </label>
+          ))}
+        </fieldset>
+        <label className="flex cursor-pointer items-center gap-2 font-medium">
+          <input type="checkbox" checked={isimli} onChange={() => setIsimli(!isimli)} />
+          İsme özel ürünler
+        </label>
+      </aside>
+      <div className="min-w-0">
       {searching && (
         <p className="mb-6 text-sm text-stone-600">
           &ldquo;{search}&rdquo; için <strong>{list.length}</strong> sonuç{category ? ` · ${category}` : ""}
@@ -180,7 +241,7 @@ export default function ProductGrid({
       {list.length === 0 ? (
         <div className="py-20 text-center">
           <p className="text-sm text-stone-500">Aradığınız kriterlere uygun ürün bulunamadı.</p>
-          <button onClick={() => { setSearch(""); setSub(null); }} className="mt-4 text-xs underline text-stone-600">Filtreleri temizle</button>
+          <button onClick={() => { setSearch(""); setSub(null); clearFilters(); }} className="mt-4 text-xs underline text-stone-600">Filtreleri temizle</button>
         </div>
       ) : (
         <div className="space-y-14">
@@ -198,7 +259,7 @@ export default function ProductGrid({
                   )}
                 </div>
               )}
-              <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-4 xl:grid-cols-4">
                 {g.items.map((product) => (
                   <div key={product.id} className="group relative">
                     <ProductCard product={product} />
@@ -218,6 +279,8 @@ export default function ProductGrid({
           ))}
         </div>
       )}
+      </div>
+      </div>
     </div>
   );
 }

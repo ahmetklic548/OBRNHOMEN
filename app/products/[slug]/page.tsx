@@ -3,7 +3,8 @@ import Link from "@/app/components/Link";
 import { categoryHref } from "@/lib/categories";
 import type { Metadata } from "next";
 import { getAllProducts, getAllSlugs, getProductBySlug, getProductsByCategory } from "@/lib/products";
-import StackedImages from "@/app/components/StackedImages";
+import ProductGallery from "@/app/components/ProductGallery";
+import { getReviews, reviewSummary } from "@/lib/reviews";
 import ProductInfo from "@/app/components/ProductInfo";
 import productInfo from "@/data/product-info.json";
 import { TEXT_FIXES } from "@/lib/productCuration";
@@ -158,37 +159,24 @@ export default async function ProductPage({
 
       {/* Main — stacked images left, sticky info right */}
       <div className="max-w-screen-xl mx-auto px-6 pb-16">
-        <div className="lg:grid lg:grid-cols-[3fr_2fr] lg:gap-16 xl:gap-24 items-start">
-          <div className="mb-12 lg:mb-0">
-            <StackedImages images={product.images} name={product.name} />
+        <div className="lg:grid lg:grid-cols-2 lg:gap-12 xl:gap-16 items-start">
+          <div className="mb-8 lg:mb-0 lg:sticky lg:top-32">
+            <ProductGallery key={product.slug} images={product.images} name={product.name} />
           </div>
-          <div className="lg:sticky lg:top-24">
-            <ProductInfo product={product} aciklama={aciklama} />
+          <div>
+            <ProductInfo
+              product={product}
+              aciklama={aciklama}
+              yorum={reviewSummary(getReviews(product.slug))}
+              renkler={aileUyeleri.length > 1 ? aileUyeleri.map(p => ({
+                slug: p.slug,
+                image: p.images[0],
+                label: [p.color, p.size && p.size !== "Tek Ebat" ? p.size : null].filter(Boolean).join(" · ") || p.name,
+              })) : []}
+            />
           </div>
         </div>
       </div>
-
-      {aileUyeleri.length > 1 && (
-        <div id="renkler" className="max-w-screen-xl mx-auto px-6 pb-16 scroll-mt-24">
-          <p className="text-[11px] tracking-[0.4em] uppercase font-medium mb-6" style={{ color: "#86868B" }}>
-            Bu ürünün diğer renk ve modelleri
-          </p>
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
-            {aileUyeleri.map(p => {
-              const secili = p.slug === product.slug;
-              const etiket = [p.color, p.size && p.size !== "Tek Ebat" ? p.size : null].filter(Boolean).join(" · ") || p.name;
-              return (
-                <Link key={p.slug} href={`/products/${p.slug}`} className="group" aria-current={secili ? "page" : undefined}>
-                  <div className="relative aspect-square rounded-2xl overflow-hidden mb-2" style={{ background: "#F5F5F7", outline: secili ? "2px solid #1D1D1F" : "none", outlineOffset: 2 }}>
-                    <img src={p.images[0]} alt={p.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
-                  </div>
-                  <p className="text-[11px] font-medium line-clamp-2 text-center" style={{ color: "#1D1D1F" }}>{etiket}</p>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
       {birlikte.length >= 3 && <BirlikteAl items={birlikte} />}
 

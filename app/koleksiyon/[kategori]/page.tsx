@@ -118,7 +118,7 @@ export default async function KategoriPage({ params }: { params: Promise<{ kateg
         <p className="mt-2 text-[13px] text-stone-500">{page.products.length} ürün</p>
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 py-8">
+      <div className="mx-auto max-w-7xl px-6 py-8">
         <ProductGrid products={page.products.map(toCard)} categories={[]} />
       </div>
 

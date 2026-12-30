@@ -9,6 +9,7 @@ import { trackViewItem, trackAddToCart, trackBeginCheckout } from "@/lib/analyti
 import type { Product } from "@/lib/products";
 import { salePrice, unitPriceFor, tierPct, COD_ENABLED, SHIPPING_FEE } from "@/lib/pricing";
 import WholesaleBox from "./WholesaleBox";
+import DeliveryBox from "./DeliveryBox";
 import TrendyolBadge from "./TrendyolBadge";
 import DeliveryCheck, { TrustBlock } from "./DeliveryCheck";
 import AdminProductTools, { useIsAdmin } from "./AdminProductTools";
@@ -82,7 +83,14 @@ function Accordion({ title, children }: { title: string; children: React.ReactNo
 }
 
 /* ── Main component ───────────────────────────────────────── */
-export default function ProductInfo({ product, aciklama }: { product: Product; aciklama?: string }) {
+export default function ProductInfo({ product, aciklama, yorum, renkler = [] }: {
+  product: Product;
+  aciklama?: string;
+  /** Gerçek yorum özeti (yoksa yıldız gösterilmez) */
+  yorum?: { avg: number; count: number } | null;
+  /** Aynı ürünün diğer renk/modelleri */
+  renkler?: { slug: string; image: string; label: string }[];
+}) {
   const { add } = useCart();
   const router   = useRouter();
   const [added, setAdded] = useState(false);
@@ -123,6 +131,9 @@ export default function ProductInfo({ product, aciklama }: { product: Product; a
   // Paketli ilan (10'lu…): sayaç paket sayar, toplam adet yanında yazılır
   const pack = isPack(product.quantity) ? product.quantity! : undefined;
 
+  // ödeme sayfasındaki isim alanıyla aynı kural
+  const isimli = /isme özel|isimli/.test(product.name.toLocaleLowerCase("tr-TR").replace(/ısim/g, "isim"));
+
   const handleAdd = () => {
     add({ slug: product.slug, name: product.name, price: unit, image: product.images[0] ?? "", ...cartMeta(product) }, qty);
     trackAddToCart({ slug: product.slug, name: product.name, price: unit, category: product.category });
@@ -155,6 +166,14 @@ export default function ProductInfo({ product, aciklama }: { product: Product; a
         {product.name}
       </h1>
 
+      {yorum && (
+        <p className="mb-3 flex items-center gap-2 text-[14px] text-stone-600">
+          <span className="text-[#c9a84c]" aria-hidden="true">{"★".repeat(Math.round(yorum.avg))}</span>
+          <strong className="text-stone-900">{yorum.avg.toLocaleString("tr-TR")}</strong>
+          <span>({yorum.count} değerlendirme)</span>
+        </p>
+      )}
+
       {/* Ürün kodu + paket */}
       <div className="mb-5 flex flex-wrap items-center gap-3 text-[13px] text-stone-500">
         {product.sku && (
@@ -179,6 +198,29 @@ export default function ProductInfo({ product, aciklama }: { product: Product; a
           </p>
         )}
       </div>
+
+      {/* Renk / model küçük resimleri */}
+      {renkler.length > 1 && (
+        <div id="renkler" className="mb-5 scroll-mt-32">
+          <p className="mb-2 text-[14px] text-stone-500">
+            Renk / model: <strong className="font-medium text-stone-900">{renkler.find(r => r.slug === product.slug)?.label}</strong>
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {renkler.map(r => (
+              <Link
+                key={r.slug}
+                href={`/products/${r.slug}`}
+                title={r.label}
+                aria-label={r.label}
+                aria-current={r.slug === product.slug ? "page" : undefined}
+                className={`h-20 w-16 overflow-hidden rounded-lg border-2 bg-[#F5F5F7] ${r.slug === product.slug ? "border-[#9a7a2c]" : "border-transparent hover:border-stone-300"}`}
+              >
+                <img src={r.image} alt="" loading="lazy" className="h-full w-full object-cover" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Özellikler */}
       {(product.color || product.size) && (
@@ -229,16 +271,17 @@ export default function ProductInfo({ product, aciklama }: { product: Product; a
             </p>
           </div>
 
+          <div className="grid grid-cols-2 gap-3">
           <button
             onClick={handleBuy}
-            className="w-full py-4 text-[13px] tracking-[0.04em] uppercase font-medium text-white transition-opacity duration-200 hover:opacity-75"
+            className="rounded-lg w-full py-4 text-[13px] tracking-[0.04em] uppercase font-medium text-white transition-opacity duration-200 hover:opacity-75"
             style={{ background: "#0a0a0a" }}
           >
             Hemen Al
           </button>
           <button
             onClick={handleAdd}
-            className="w-full py-4 text-[13px] tracking-[0.04em] uppercase font-medium transition-all duration-200 border"
+            className="rounded-lg w-full py-4 text-[13px] tracking-[0.04em] uppercase font-medium transition-all duration-200 border"
             style={
               added
                 ? { background: "#f0fdf4", color: "#16a34a", borderColor: "#16a34a" }
@@ -247,6 +290,14 @@ export default function ProductInfo({ product, aciklama }: { product: Product; a
           >
             {added ? "Sepete Eklendi ✓" : "Sepete Ekle"}
           </button>
+          </div>
+
+          <DeliveryBox />
+          {isimli && (
+            <p className="rounded-lg bg-[#f6f4ef] px-4 py-3 text-[14px] text-stone-700">
+              ✎ Bu ürün isme özel. Yazılacak ismi <strong>ödeme adımında</strong> girersiniz.
+            </p>
+          )}
 
           {/* Toptan satış — adet kademeleri + WhatsApp teklif */}
           <WholesaleBox

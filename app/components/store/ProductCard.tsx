@@ -66,6 +66,12 @@ export default function ProductCard({ product, priority = false }: { product: Pr
         <h3 className="mt-3 line-clamp-2 text-[14px] font-normal leading-snug text-stone-900" style={{ fontFamily: "inherit" }}>
           {product.name}
         </h3>
+        {product.rating && (
+          <p className="mt-1 text-[12px] text-stone-500">
+            <span className="text-[#c9a84c]">★</span> {product.rating.toLocaleString("tr-TR")} ({product.reviewCount})
+          </p>
+        )}
+        {product.variantCount && <p className="mt-1 text-[12px] text-[#9a7a2c]">{product.variantCount} renk / model</p>}
         <p className="mt-1.5 flex items-center gap-2 text-[17px] font-semibold text-stone-900">
           <span>{formatTL(pendingPrice ?? price)}</span>
           {pendingPrice != null && <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-medium text-amber-800">yayın bekliyor</span>}
@@ -79,6 +85,7 @@ export default function ProductCard({ product, priority = false }: { product: Pr
             >✎</button>
           )}
         </p>
+        {price >= 2000 && <p className="mt-0.5 text-[12px] font-medium text-emerald-700">Kargo bedava</p>}
         {product.sku && <p className="mt-0.5 text-[11px] text-stone-400">Kod: {product.sku}</p>}
       </Link>
 
