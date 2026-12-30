@@ -89,3 +89,10 @@
 - Kargo ücreti 200 → 350 ₺ (patron onayı 26.12), canlıda.
 - Vercel ISR Reads 1,04M / 1M (limit aşıldı). Reklam şimdilik başlatılmayacak (patron kararı).
 - Sepette bedava kargo çubuğu + 'Yanına ekleyin' önerileri (/api/sepet-oneri), indirim penceresi sepet açıkken çıkmıyor, paylaşım görseli hatası giderildi (CANLIDA).
+
+## 2026-12-30 — Trendyol benzeri tasarım + kafile/güvenlik (CANLIDA, e456a39)
+- Ürün sayfası: galeri (küçük resimli), renk küçük resimleri, teslim kutusu (resmi + dini tatil atlanır, lib/delivery.ts), telefonda sabit satın alma çubuğu.
+- Liste: renk/fiyat/isme özel filtresi; kartta yorum puanı, renk sayısı, kargo bedava.
+- Ana sayfa: yuvarlak kategoriler, üç kare vitrin kartı, ince güven satırı, en çok değerlendirilenler, son bakılanlar, üçlü tanıtım. Koyu toptan şeridi kaldırıldı.
+- KAF-0014..0019, set açıklamaları, güvenlik başlıkları, 404 yönlendirmeleri.
+- Kontrol edilecek: indirim penceresinin telefonda görünümü (düzeltildi, gözle görülmedi).
