@@ -25,9 +25,9 @@ export default function KoleksiyonPage() {
   return (
     <div className="min-h-screen" style={{ background: "#ffffff" }}>
       {/* Header */}
-      <div className="pt-10 pb-10 px-6" style={{ background: "#fafaf8", borderBottom: "1px solid #efefef" }}>
+      <div className="px-6 py-4 md:py-10" style={{ background: "#fafaf8", borderBottom: "1px solid #efefef" }}>
         <div className="max-w-6xl mx-auto">
-          <p className="text-[9px] tracking-[0.55em] uppercase mb-4" style={{ color: "#c9a84c" }}>
+          <p className="hidden text-[9px] tracking-[0.55em] uppercase mb-4 md:block" style={{ color: "#c9a84c" }}>
             OBRNHOMEN
           </p>
           <h1
@@ -49,7 +49,7 @@ export default function KoleksiyonPage() {
       </div>
 
       {/* Grid */}
-      <div className="max-w-7xl mx-auto px-6 py-12">
+      <div className="max-w-7xl mx-auto px-6 py-4 md:py-12">
         <ProductGrid products={products.map(toCard)} categories={categories} />
       </div>
     </div>

@@ -141,3 +141,9 @@ html[data-kafile-modu] .site-chrome { display: none !important; }
 
 /* Klavye ile gezinirken odak halkası görünsün (katmansız: outline-none sınıflarını ezer) */
 :focus-visible { outline: 2px solid #c9a84c; outline-offset: 2px; }
+
+/* Ürün sayfasında alttaki satın alma çubuğu varken yüzen düğmeler yukarı kayar */
+@media (max-width: 1023px) {
+  body:has(#alt-al-bar) .yuzen { margin-bottom: 4.5rem; }
+  body:has(#alt-al-bar) footer { padding-bottom: 5rem; }
+}

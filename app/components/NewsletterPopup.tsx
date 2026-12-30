@@ -138,7 +138,7 @@ export default function NewsletterPopup() {
                       value={email}
                       onChange={e => setEmail(e.target.value)}
                       autoComplete="email" placeholder="E-posta adresin"
-                      className="flex-1 px-4 py-3 text-sm outline-none border focus:border-black transition-colors"
+                      className="min-w-0 flex-1 px-4 py-3 text-sm outline-none border focus:border-black transition-colors"
                       style={{ borderColor: "#e0e0e0", color: "#0a0a0a" }}
                     />
                     <button

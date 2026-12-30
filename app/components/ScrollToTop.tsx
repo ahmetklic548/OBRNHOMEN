@@ -22,7 +22,7 @@ export default function ScrollToTop() {
           transition={{ duration: 0.25 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Yukarı çık"
-          className="fixed bottom-24 right-6 z-50 w-9 h-9 flex items-center justify-center transition-opacity hover:opacity-70"
+          className="yuzen fixed bottom-24 right-6 z-50 w-9 h-9 flex items-center justify-center transition-opacity hover:opacity-70"
           style={{ background: "#0a0a0a", color: "#ffffff" }}
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

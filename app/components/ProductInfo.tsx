@@ -156,6 +156,22 @@ export default function ProductInfo({ product, aciklama, yorum, renkler = [] }: 
         </div>
       )}
 
+      {/* Telefonda alta sabit satın alma çubuğu */}
+      {product.inStock && !isHiddenForCustomer && (
+        <div id="alt-al-bar" className="fixed inset-x-0 bottom-0 z-[55] flex items-center gap-2 border-t border-stone-200 bg-white px-3 py-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] lg:hidden" style={{ paddingBottom: "max(0.625rem, env(safe-area-inset-bottom))" }}>
+          <p className="min-w-0 shrink-0 text-[15px] font-semibold leading-tight text-stone-900">
+            {(unitPriceFor(unit, qty, product.slug) * qty).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₺
+            <span className="block text-[11px] font-normal text-stone-500">{qtyText(qty, pack)}</span>
+          </p>
+          <button type="button" onClick={handleAdd} className="ml-auto flex-1 rounded-lg border border-black py-3 text-[14px] font-medium text-black">
+            {added ? "Eklendi ✓" : "Sepete Ekle"}
+          </button>
+          <button type="button" onClick={handleBuy} className="flex-1 rounded-lg bg-black py-3 text-[14px] font-medium text-white">
+            Hemen Al
+          </button>
+        </div>
+      )}
+
       {/* Kategori */}
       <p className="mb-3 text-[13px] text-[#9a7a2c]">
         {product.category}{product.subcategory ? ` · ${product.subcategory}` : ""}

@@ -3,7 +3,8 @@
  * Son kontrol: 2026-11-26 → 9,2
  */
 export const TRENDYOL_STORE_URL = "https://www.trendyol.com/sr?mid=639975";
-const SCORE = "9,2";
+export const TRENDYOL_SCORE = "9,2";
+const SCORE = TRENDYOL_SCORE;
 
 export default function TrendyolBadge({ compact = false }: { compact?: boolean }) {
   return (

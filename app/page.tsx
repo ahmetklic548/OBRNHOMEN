@@ -9,7 +9,7 @@ import Testimonials from "@/app/components/Testimonials";
 import IntroSplash from "@/app/components/IntroSplash";
 import { INTRO_PREPAINT_SCRIPT } from "@/lib/intro";
 import { categoryHref } from "@/lib/categories";
-import TrendyolBadge from "@/app/components/TrendyolBadge";
+import { TRENDYOL_STORE_URL, TRENDYOL_SCORE } from "@/app/components/TrendyolBadge";
 
 export const metadata: Metadata = {
   title: "OBRNHOMEN | El İşi Tesbih, Seccade & Hac Umre Hediyeliği",
@@ -203,34 +203,6 @@ export default function Home() {
 
       <h1 className="sr-only">OBRNHOMEN — El İşi Tesbih, Seccade ve Hac Umre Hediyelikleri</h1>
 
-      {/* Toptan alıcılar — ilk ekranda görünsün diye slider'ın üstünde */}
-      <section className="bg-[#1a1208] text-white">
-        <div className="mx-auto flex max-w-[1500px] flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:gap-6 md:px-6">
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.35em] text-[#e9d48f]">Hac · Umre · Mevlüt hediyelikleri</p>
-            <p className="mt-1 text-[15px] md:text-lg" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
-              Seç, sepete ekle, kartla güvenle öde. 1–2 günde kargoda, çoğu sipariş 2–3 günde elinizde.
-            </p>
-          </div>
-          <ol className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-white/80">
-            <li><span className="text-[#e9d48f]">①</span> Ürünü seçin</li>
-            <li><span className="text-[#e9d48f]">②</span> Sepete ekleyin</li>
-            <li><span className="text-[#e9d48f]">③</span> Kartla ödeyin</li>
-          </ol>
-          <div className="flex flex-wrap items-center gap-3 self-start md:self-auto">
-            <Link
-              href="/koleksiyon"
-              className="bg-[#e9d48f] px-6 py-2.5 text-[12px] uppercase tracking-[0.15em] text-black transition-colors hover:bg-white"
-            >
-              Alışverişe Başla
-            </Link>
-            <Link href="/toptan" className="text-[12px] text-white/70 underline underline-offset-4 hover:text-white">
-              Toptan alım
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* Yuvarlak kategori kısayolları */}
       <nav aria-label="Kategoriler" className="mx-auto flex max-w-[1500px] gap-4 overflow-x-auto px-4 py-4 md:justify-center md:gap-7 md:px-6">
         {CATEGORY_TILES.map(({ cat, label, slug }) => {
@@ -262,10 +234,6 @@ export default function Home() {
       </section>
 
       <TrustBar />
-
-      <div className="mx-auto flex max-w-[1500px] justify-center px-4 pb-8 md:px-6">
-        <TrendyolBadge />
-      </div>
 
       <ProductCarousel title="Sizin İçin Seçtiklerimiz" products={picks.map(toCard)} href="/koleksiyon" />
 
@@ -318,23 +286,20 @@ export default function Home() {
   );
 }
 
+/** Tek ince güven satırı: kargo, iade, ödeme, Trendyol puanı */
 function TrustBar() {
-  const items = [
-    { t: "Ücretsiz Kargo", d: "2000 ₺ üzeri siparişlerde" },
-    { t: "14 Gün İade", d: "İade garantisi" },
-    { t: "Güvenli Ödeme", d: "PayTR altyapısı ile" },
-    { t: "WhatsApp Destek", d: "Her gün 07:00–19:00 (Pazar 10:00–19:00)" },
-  ];
   return (
-    <section className="border-b border-stone-200 bg-white">
-      <div className="mx-auto grid max-w-[1500px] grid-cols-2 gap-y-4 px-4 py-5 md:grid-cols-4 md:px-6">
-        {items.map(({ t, d }) => (
-          <div key={t} className="text-center">
-            <p className="text-[13px] font-semibold uppercase tracking-wide text-stone-900">{t}</p>
-            <p className="text-[12px] text-stone-500">{d}</p>
-          </div>
-        ))}
-      </div>
+    <section className="border-y border-stone-200 bg-[#fafaf8]">
+      <ul className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-center gap-x-6 gap-y-1 px-4 py-2.5 text-[12px] text-stone-700 md:text-[13px]">
+        <li>🚚 2.000 ₺ üzeri ücretsiz kargo</li>
+        <li>↩️ 14 gün iade</li>
+        <li>🔒 PayTR güvenli ödeme</li>
+        <li>
+          <a href={TRENDYOL_STORE_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#b85a0c] hover:underline">
+            ★ Trendyol Mağaza Puanı {TRENDYOL_SCORE} / 10
+          </a>
+        </li>
+      </ul>
     </section>
   );
 }
