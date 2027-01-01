@@ -147,6 +147,29 @@ export async function sendOrderEmails(o: OrderEmailData): Promise<{ magaza: bool
   return { magaza: m.status === "fulfilled" && m.value, musteri: c.status === "fulfilled" && c.value };
 }
 
+/** Kart ödemesi başarısız olunca SADECE mağaza kutusuna uyarı — müşteri aynı gün aranabilsin. Hata fırlatmaz. */
+export async function sendPaymentFailedNotice(o: {
+  orderId: string;
+  name: string;
+  phone: string;
+  email?: string;
+  total: number | null;
+  urunler: { name: string; qty: number }[];
+  sebep: string;
+}): Promise<boolean> {
+  const tutar = o.total === null ? "tutar okunamadı" : tl(o.total);
+  const urunler = o.urunler.map((u) => `<li>${esc(u.name)} × ${esc(u.qty)}</li>`).join("");
+  return send({
+    to: process.env.ORDER_NOTIFY_EMAIL || "obrnhomen.destek@gmail.com",
+    reply_to: validEmail(o.email) ? o.email : undefined,
+    subject: `⚠️ Ödeme başarısız: ${o.name || o.orderId} — ${tutar}`,
+    html: `<p><b>Bir müşteri ödemeyi tamamlayamadı.</b> Aynı gün aramanız iyi olur.</p>
+<p>Ad: ${esc(o.name) || "-"}<br>Telefon: ${esc(o.phone) || "-"}<br>E-posta: ${esc(o.email) || "-"}<br>Tutar: ${tutar}<br>Sebep: ${esc(o.sebep) || "belirtilmedi"}<br>Sipariş no: ${esc(o.orderId)}</p>
+<ul>${urunler}</ul>
+<p style="color:#888;font-size:12px">Müşteri sonradan tekrar deneyip ödemiş olabilir; aramadan önce yeni sipariş maili var mı bakın.</p>`,
+  });
+}
+
 /** Mağazaya serbest bildirim (ör. yeni kafile listesi). Hata fırlatmaz. */
 export async function sendStoreNotice(subject: string, html: string): Promise<boolean> {
   return send({ to: NOTIFY_TO, subject, html });

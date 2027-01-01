@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
       { source: "/:lang(en|ar)/products/simli-goblen-namaz-seccade:ek((?:-namazlik)?_?\\d*)", destination: "/:lang/collections/seccade", permanent: true },
       { source: "/:lang(en|ar)/collections/battal-boy-seccade:ek(\\d*)", destination: "/:lang/collections/seccade", permanent: true },
       { source: "/:lang(en|ar)/collections/yasin-tesbih-seti:ek(\\d*)", destination: "/:lang/collections/tesbih", permanent: true },
+      { source: "/koleksiyon/Hediyelik%20Set", destination: "/koleksiyon/hediyelik-setler", permanent: true },
       { source: "/koleksiyon/Hediyelik", destination: "/koleksiyon/hediyelik-setler", permanent: true },
       { source: "/favicon.ico", destination: "/icon.svg", permanent: false },
     ];

@@ -96,3 +96,9 @@
 - Ana sayfa: yuvarlak kategoriler, üç kare vitrin kartı, ince güven satırı, en çok değerlendirilenler, son bakılanlar, üçlü tanıtım. Koyu toptan şeridi kaldırıldı.
 - KAF-0014..0019, set açıklamaları, güvenlik başlıkları, 404 yönlendirmeleri.
 - Kontrol edilecek: indirim penceresinin telefonda görünümü (düzeltildi, gözle görülmedi).
+
+## 1 Ocak 2027 yayını
+- Kart ödemesi başarısız olunca obrnhomen.destek'e uyarı maili (ad, telefon, tutar, PayTR sebebi): `app/api/paytr-notify`, `lib/orderEmail.ts`.
+- İsme özel ürün sayfasında isim önizlemesi, yazılan isim ödeme sayfasına taşınıyor: `app/components/IsimOnizleme.tsx`.
+- `/koleksiyon/Hediyelik%20Set` yönlendirmesi.
+- Analiz: son başarılı sipariş 18.12; 31.12'de 20.535 TL'lik ödeme 3 kez başarısız. Katalog bildirimleri destek kutusuna geliyor.

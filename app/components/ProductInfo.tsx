@@ -10,6 +10,7 @@ import type { Product } from "@/lib/products";
 import { salePrice, unitPriceFor, tierPct, COD_ENABLED, SHIPPING_FEE } from "@/lib/pricing";
 import WholesaleBox from "./WholesaleBox";
 import DeliveryBox from "./DeliveryBox";
+import IsimOnizleme from "./IsimOnizleme";
 import TrendyolBadge from "./TrendyolBadge";
 import DeliveryCheck, { TrustBlock } from "./DeliveryCheck";
 import AdminProductTools, { useIsAdmin } from "./AdminProductTools";
@@ -309,11 +310,7 @@ export default function ProductInfo({ product, aciklama, yorum, renkler = [] }: 
           </div>
 
           <DeliveryBox />
-          {isimli && (
-            <p className="rounded-lg bg-[#f6f4ef] px-4 py-3 text-[14px] text-stone-700">
-              ✎ Bu ürün isme özel. Yazılacak ismi <strong>ödeme adımında</strong> girersiniz.
-            </p>
-          )}
+          {isimli && <IsimOnizleme />}
 
           {/* Toptan satış — adet kademeleri + WhatsApp teklif */}
           <WholesaleBox

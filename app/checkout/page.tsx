@@ -43,6 +43,13 @@ export default function CheckoutPage() {
   const [giftNote, setGiftNote] = useState("");
   const [isimNotu, setIsimNotu] = useState("");
   const [isimsiz, setIsimsiz] = useState(false);
+  /* Ürün sayfasındaki önizlemede yazılan isim buraya hazır gelir */
+  useEffect(() => {
+    try {
+      const kayitli = localStorage.getItem("obrnhomen-isim");
+      if (kayitli) setIsimNotu((v) => v || kayitli);
+    } catch {}
+  }, []);
   /** İsme özel / isimli ürün varsa isim alanı zorunlu */
   const isimliUrunler = items.filter((i) => /isme özel|isimli/.test(i.name.toLocaleLowerCase("tr-TR").replace(/ısim/g, "isim")));
   const [sending, setSending] = useState(false);

@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { getDocRest, setDocRest, deleteDocRest } from "@/lib/firestoreRest";
-import { sendOrderEmails } from "@/lib/orderEmail";
+import { sendOrderEmails, sendPaymentFailedNotice } from "@/lib/orderEmail";
 import { smsIcAnahtar } from "@/lib/icAnahtar";
 import { ILK_SIPARIS_KUPONU, ilkSiparisKuponuKesinlestir, ilkSiparisKuponuBirak } from "@/lib/kuponKullanim";
+
+/** Aynı siparişte art arda gelen başarısız denemeler için tek uyarı (sunucu örneği açık kaldıkça) */
+const uyarilan = new Set<string>();
 
 export async function POST(req: NextRequest) {
   try {
@@ -140,10 +143,25 @@ export async function POST(req: NextRequest) {
       console.error(`PayTR ödeme başarısız: ${merchant_oid} — durum: ${status}`);
       // Başarısız ödeme HOSGELDIN10 rezervasyonunu serbest bırakır (kupon yanmaz)
       try {
-        const info = (await getDocRest(`siparisTakip/${merchant_oid}`)) as { email?: string; phone?: string; coupon?: string | null } | null;
+        const info = (await getDocRest(`siparisTakip/${merchant_oid}`)) as { name?: string; email?: string; phone?: string; total?: number; items?: unknown; coupon?: string | null } | null;
         if (info?.coupon === ILK_SIPARIS_KUPONU) await ilkSiparisKuponuBirak(info.email ?? "", info.phone ?? "");
+
+        if (!uyarilan.has(merchant_oid)) {
+          uyarilan.add(merchant_oid);
+          const items = (Array.isArray(info?.items) ? info.items : []) as { slug?: string; name: string; qty: number }[];
+          const gitti = await sendPaymentFailedNotice({
+            orderId: merchant_oid,
+            name: info?.name ?? "",
+            phone: info?.phone ?? "",
+            email: info?.email,
+            total: typeof info?.total === "number" ? info.total : null,
+            urunler: items.filter((i) => i.slug !== "kargo"),
+            sebep: params.get("failed_reason_msg") ?? "",
+          });
+          if (!gitti) uyarilan.delete(merchant_oid);
+        }
       } catch (err) {
-        console.error("Kupon rezervasyonu bırakılamadı:", err);
+        console.error("Başarısız ödeme işlenemedi:", err);
       }
     }
 
